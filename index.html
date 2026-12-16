@@ -320,6 +320,36 @@ header[data-period="夜深"] b:nth-of-type(odd){display:none}
 #pool.bite:before{transform:translateY(10px)}
 @media(prefers-reduced-motion:no-preference){#pool:not(.bite):before{animation:bob .72s ease-in-out infinite alternate}}
 @keyframes bob{to{transform:translateY(5px) rotate(-15deg)}}
+#days .harvest:after{top:auto;bottom:1px;left:3px;width:8px;height:5px}
+#days .dayflag{top:1px;left:1px;font:10px/12px "Microsoft YaHei",sans-serif}
+#days .selected .dayflag{background:#fff9ea;color:#435d3f;border-radius:6px;min-width:13px;box-shadow:0 0 0 1px #df8a68}
+#days .selected .work{color:#a2422c}
+#days .selected em{top:1px;right:2px}
+#days .moodpoint{bottom:2px;right:4px}
+#days .out:has(.dayflag){opacity:.63}
+#days button:has(.dayflag){padding-top:4px}
+#tools button{min-height:40px}
+#journal .tabs button{flex:1;padding:11px 4px}
+#journal input[type=checkbox]{accent-color:#608155;height:19px;width:19px;vertical-align:middle}
+#journal .jhead{position:sticky;top:-22px;z-index:1;background:#fffdf5;padding-block:3px}
+#journal .jhead strong{font-size:19px}
+#journal .jhead button,#pastime .jhead button{flex:none}
+#journal #files img{max-height:42dvh;object-fit:contain}
+#journal #files audio{width:100%;min-height:48px}
+#journal .jline{padding:6px 0;border-bottom:1px dashed #e4caad}
+#items button{min-width:52px}
+#journal button.go{min-height:44px}
+#pastime button:not(:disabled){min-height:40px}
+#tools button:active,#journal button:active,#pastime button:active{background:#f6d9bb;color:#70391d}
+@media(max-width:365px){
+#days button{height:48px}
+#days button:has(.dayflag){padding-top:6px}
+#journal,#pastime{padding:16px}
+#journal .jhead{top:-16px}
+#journal .jhead strong{font-size:17px}
+#tools{gap:3px}
+#lifeToast{font-size:13px}
+}
 </style>
 <body>
 <header><div id="light"></div><h1>桃溪小记</h1><span>一日一页，慢慢写。</span></header>
@@ -334,7 +364,7 @@ header[data-period="夜深"] b:nth-of-type(odd){display:none}
 </article>
 </main>
 <dialog><form><h3></h3><textarea maxlength="6000"></textarea>
-<label id="yearly" hidden><input type="checkbox" id="repeat"> 每年同一天提醒我（公历）</label>
+<label id="yearly" hidden><input type="checkbox" id="repeat"> 每年同日提醒（闰日遇平年为 2 月 28 日）</label>
 <div id="deadline">
 <label for="due">截止时间（可选）</label><button type="button" id="clearDue">清除</button>
 <input type="datetime-local" id="due">
@@ -378,10 +408,10 @@ function moon(d){
  return n===10?'初十':n===20?'二十':n===30?'三十':['初','十','廿'][Math.floor(n/10)]+'一二三四五六七八九'[n%10-1]
 }
 const read=d=>JSON.parse(demoStore.getItem(key(d)))||{tasks:[],special:'',note:''}
-function commit(data){
+function commit(data,target=day){
  try{
- if(data.tasks.length||data.special||data.note)demoStore.setItem(key(day),JSON.stringify(data))
- else demoStore.removeItem(key(day))
+ if(data.tasks.length||data.special||data.note)demoStore.setItem(key(target),JSON.stringify(data))
+ else demoStore.removeItem(key(target))
  }catch{alert('保存失败，请检查浏览器存储空间。');return}
  $('dialog').close()
  render()
@@ -466,10 +496,10 @@ if(task)data.tasks.forEach((t,index)=>{
  })
  }
 }
-function edit(field,title,index){
- const data=read(day),task=field==='tasks',input=$('textarea')
+function edit(field,title,index,target=day){
+ const data=read(target),task=field==='tasks',input=$('textarea')
  const old=task?data.tasks[index]?.text:data[field]
- $('h3').textContent=$('#date').textContent+' · '+title
+ $('h3').textContent=target.getFullYear()+'年'+(target.getMonth()+1)+'月'+target.getDate()+'日'+' · '+title
  input.value=old||''
  input.rows=field==='note'?7:2
  input.placeholder=fields.find(f=>f[0]===field)[2]
@@ -487,7 +517,7 @@ function edit(field,title,index){
  if(task)data.tasks.splice(index,1)
  else data[field]=''
  if(field==='special')delete data.repeat
- commit(data)
+ commit(data,target)
  }
  $('form').onsubmit=e=>{
  e.preventDefault()
@@ -509,17 +539,19 @@ function edit(field,title,index){
   if(!item.id)item.id=Date.now()+'-'+Math.random().toString(36).slice(2)
   if(!old)data.tasks.push(item)
  }
- commit(data)
+ commit(data,target)
  }
  $('dialog').showModal()
  input.focus()
 }
 $('#cancel').onclick=()=>$('dialog').close()
 $('#week').innerHTML=[...weeks].map(w=>'<span>'+w+'</span>').join('')
+let requestedDay
 function move(offset){
  const d=new Date(day.getFullYear(),day.getMonth()+offset+1,0)
- d.setDate(Math.min(day.getDate(),d.getDate()))
- selectDay(d)
+ requestedDay??=day.getDate()
+ d.setDate(Math.min(requestedDay,d.getDate()))
+ selectDay(d,true)
 }
 $('#prev').onclick=()=>move(-1)
 $('#next').onclick=()=>move(1)
@@ -560,7 +592,8 @@ function bloom(target,hearts=false){
   animation.onfinish=animation.oncancel=()=>spark.remove()
  }
 }
-function selectDay(d){
+function selectDay(d,keepDay=false){
+ if(!keepDay)requestedDay=undefined
  const dir=Math.sign(d-day)
  const change=d.getMonth()!==day.getMonth()||d.getFullYear()!==day.getFullYear()
  day=d
@@ -626,7 +659,7 @@ function schedule(){
    t.notified=true
    dirty=true
   }
-  if(dirty)demoStore.setItem(k,JSON.stringify(data))
+  if(dirty){try{demoStore.setItem(k,JSON.stringify(data))}catch{alerts.push('存储已满，请备份数据。')}}
  }
  document.querySelectorAll('[data-time]').forEach(el=>el.classList.toggle('late',Number(el.dataset.time)<=now))
  if(alerts.length){
@@ -1113,7 +1146,6 @@ const dbKey='taoxi.journal.v1'
 const life=()=>JSON.parse(demoStore.getItem('taoxi.life.v1')||'{}')
 const load=()=>JSON.parse(demoStore.getItem(dbKey)||'{"pages":{}}')
 let db=load()
-const pad=n=>String(n).padStart(2,'0')
 const parse=k=>{const [y,m,d]=k.slice(6).split('-').map(Number);return new Date(y,m-1,d)}
 const fmt=d=>(d.getMonth()+1)+'月'+d.getDate()+'日'
 const listDays=()=>Array.from({length:new Date(day.getFullYear(),day.getMonth()+1,0).getDate()},(_,i)=>new Date(day.getFullYear(),day.getMonth(),i+1))
@@ -1174,6 +1206,9 @@ function refresh(){
  for(const b of $('#days').children){
   const d=parse(b.dataset.date),item=page(d),m=settings.moods?.[key(d)],shift=work(d)
   const recurring=matches(events,d).length
+  const normal=daily(d)
+  const details=[d.toLocaleDateString('zh-CN'),shift===undefined?'':shift?'上班':'休息',m!=null&&settings.profile?.feel!==false?labels[m]:'',recurring?'周年纪念':'',normal.special?'特别日子':'',normal.tasks.length?'有待办':'',item.photo||item.audio||normal.note?'有日记':'',item.ledger?.length?'有账单':'',b.classList.contains('harvest')?'可收菜':'']
+  b.setAttribute('aria-label',details.filter(Boolean).join(' '))
   b.querySelectorAll('.dayflag,.moodpoint').forEach(n=>n.remove())
   if(shift!==undefined){
    const badge=document.createElement('span');badge.className='dayflag '+(shift?'work':'off')
@@ -1182,13 +1217,12 @@ function refresh(){
   if(m!=null&&settings.profile?.feel!==false){
    const dot=document.createElement('span');dot.className='moodpoint';dot.style.background=colors[m];dot.title=labels[m];b.append(dot)
   }
-  const normal=daily(d)
   b.querySelector('em').textContent=recurring||normal.special?'✿':normal.note||normal.tasks.length||item.photo||item.audio||item.ledger?.length?'●':''
  }
  const ann=$('#annives');ann.replaceChildren()
  for(const {date,text} of matches(events,day)){
   btn(ann,'✿ '+text+' · '+(day.getFullYear()-date.getFullYear())+' 周年 ›',()=>{
-   selectDay(date);edit('special','修改每年提醒')
+   edit('special','每年提醒',undefined,date)
   })
  }
  const item=page()
@@ -1248,7 +1282,7 @@ function report(){
  const moods=ds.map(d=>settings.moods?.[key(d)]).filter(m=>m!=null)
  const {income,spent,balance}=sums()
  const id=day.getFullYear()+'-'+(day.getMonth()+1),goal=db.goals?.[id]||0
- show(day.getFullYear()+' 年 '+(day.getMonth()+1)+' 月 · 月报','<p>完成 '+done+' / '+tasks.length+' 件待办　·　留下 '+notes.length+' 天日记</p><h4>心情足迹 · '+moods.length+' 天</h4><div id="bars"></div><h4>本月账本</h4><p>收入 '+money(income)+'　支出 '+money(spent)+'<br>结余 '+money(balance)+'</p><form id="goal"><input type="number" min="0" max="99999999" step=".01" placeholder="本月存钱目标（元）" required><button>设目标</button></form><div id="progress"></div><div id="revisit"></div><button id="exportAll">备份到本机</button>')
+ show(day.getFullYear()+' 年 '+(day.getMonth()+1)+' 月 · 月报','<p>完成 '+done+' / '+tasks.length+' 件待办　·　留下 '+notes.length+' 天日记</p><h4>心情足迹 · '+moods.length+' 天</h4><div id="bars"></div><h4>本月账本</h4><p>收入 '+money(income)+'　支出 '+money(spent)+'<br>结余 '+money(balance)+'</p><form id="goal"><input type="number" min="0" max="99999999" step=".01" placeholder="本月存钱目标（元）" required><button>设目标</button></form><div id="progress"></div><div id="revisit"></div><button id="exportAll">备份与恢复</button>')
  labels.forEach((name,i)=>{
   const n=moods.filter(m=>m===i).length
   $('#bars').insertAdjacentHTML('beforeend','<div>'+name+'<span><u style="background:'+colors[i]+';width:'+n/Math.max(moods.length,1)*100+'%"></u></span>'+n+' 天</div>')
@@ -1260,13 +1294,99 @@ function report(){
  $('#goal').onsubmit=e=>{e.preventDefault();if(update((p,n)=>(n.goals??={})[id]=Math.round(+$('#goal input').value*100)))report()}
  if(notes.length)$('#revisit').innerHTML='<h4>回看日记</h4>'
  for(const d of notes)btn($('#revisit'),fmt(d)+' · '+(daily(d).note.slice(0,18)||'照片或语音'),()=>{panel.close();selectDay(d);$('article').scrollIntoView()})
- $('#exportAll').onclick=()=>{
-  if(!confirm('备份包含日记、附件和私密周期等明文数据。请妥善保管，不要转发。'))return
-  const entries=Object.fromEntries(Object.keys(demoStore).filter(k=>/^taoxi[:.]/.test(k)).map(k=>[k,demoStore.getItem(k)]))
+ $('#exportAll').onclick=backup
+}
+function backup(){
+ show('备份与恢复','<p>包含所有月份的日历、账本、附件、设置和小院。文件是明文，请妥善保管。只导入自己导出的文件。</p><label><input type="checkbox" id="privateData"> 备份包含私密周期记录</label><button id="downloadData" class="go">下载备份</button><label>从本机恢复<input type="file" accept=".json,application/json" id="importData"></label><p id="importMsg" role="status"></p>')
+ const owned=k=>/^taoxi:\d{1,5}-\d{1,2}-\d{1,2}$/.test(k)||[dbKey,gardenKey,'taoxi.life.v1','taoxi.welcome.v1'].includes(k)
+ const snapshot=()=>Object.fromEntries(Object.keys(demoStore).filter(owned).map(k=>[k,demoStore.getItem(k)]))
+ $('#downloadData').onclick=()=>{
+  const entries=snapshot()
+  const include=$('#privateData').checked
+  if(!include&&entries[dbKey]){
+   const records=JSON.parse(entries[dbKey])
+   for(const [k,v] of Object.entries(records.pages)){
+    delete v.cycle
+    if(!Object.keys(v).length)delete records.pages[k]
+   }
+   entries[dbKey]=JSON.stringify(records)
+  }
   const a=document.createElement('a')
-  a.href=URL.createObjectURL(new Blob([JSON.stringify({format:'taoxi-1',entries})],{type:'application/json'}))
-  a.download='桃溪小记-'+id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+  a.href=URL.createObjectURL(new Blob([JSON.stringify({format:'taoxi-2',include,entries})],{type:'application/json'}))
+  a.download='桃溪小记-'+key(new Date()).slice(6)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
  }
+ const msg=$('#importMsg')
+ $('#importData').onchange=async e=>{
+  const file=e.target.files[0]
+  if(!file)return
+  e.target.value=''
+  const valid=v=>{if(!v)throw Error()}
+  const object=v=>v&&typeof v==='object'&&!Array.isArray(v)
+  const text=v=>typeof v==='string'
+  const integer=v=>Number.isSafeInteger(v)&&v>=0
+  const dateKey=k=>/^taoxi:\d{1,5}-\d{1,2}-\d{1,2}$/.test(k)&&key(parse(k))===k
+  try{
+   valid(file.size<=18*1024*1024)
+   const {format,entries,include}=JSON.parse(await file.text())
+   valid(format==='taoxi-2'&&object(entries)&&typeof include==='boolean'&&entries[gardenKey])
+   for(const [k,raw] of Object.entries(entries)){
+    valid(owned(k)&&text(raw))
+    if(k==='taoxi.welcome.v1'){valid(raw==='1');continue}
+    const v=JSON.parse(raw)
+    valid(object(v))
+    if(k===dbKey){
+     valid(object(v.pages)&&(v.cn===undefined||typeof v.cn==='boolean'))
+     for(const [id,item] of Object.entries(v.pages)){
+      valid(dateKey(id)&&object(item)&&(item.shift==null||typeof item.shift==='boolean'))
+      if(item.photo)valid(text(item.photo)&&/^data:image\/jpeg;base64,/.test(item.photo))
+      if(item.audio)valid(text(item.audio)&&/^data:audio\/[a-z0-9.+_-]+;base64,/i.test(item.audio))
+      if(item.ledger!=null)valid(Array.isArray(item.ledger)&&item.ledger.every(r=>Number.isSafeInteger(r.cents)&&text(r.memo)&&integer(r.id)))
+      if(item.cycle)valid(include&&['开始','经期中','结束'].includes(item.cycle.phase)&&text(item.cycle.memo))
+     }
+     if(v.goals!=null)valid(object(v.goals)&&Object.values(v.goals).every(integer))
+    }else if(k===gardenKey){
+     valid(Array.isArray(v.basket)&&v.basket.length===4&&v.basket.every(integer))
+     valid(Array.isArray(v.beds)&&v.beds.length===3&&v.beds.every(b=>b===null||integer(b.crop)&&b.crop<4&&integer(b.start)&&integer(b.bonus??0)))
+     if(v.play!=null){
+      const x=v.play
+      valid([x.fish,x.meals,x.flowers,x.wear,x.seed??0].every(integer)&&Array.isArray(x.visits)&&x.visits.every(dateKey))
+     }
+    }else if(k==='taoxi.life.v1'){
+     const a=v.prefs
+     valid([a.start,a.end].every(t=>text(t)&&/^([01]\d|2[0-3]):[0-5]\d$/.test(t))&&a.start!==a.end)
+     valid(integer(a.pay)&&a.pay>0&&a.pay<=31&&Array.isArray(a.days)&&a.days.length&&a.days.every(n=>integer(n)&&n<7))
+     valid(Array.isArray(a.intervals)&&a.intervals.length===3&&a.intervals.every(integer))
+     valid(object(v.moods)&&Object.values(v.moods).every(n=>integer(n)&&n<6)&&object(v.last))
+     valid(Array.isArray(v.earned)&&v.earned.every(text)&&[v.owned,v.placed].every(l=>Array.isArray(l)&&l.every(n=>integer(n)&&n<3)))
+     if(v.profile)valid(text(v.profile.name)&&v.profile.name.length<=6&&text(v.profile.birth))
+    }else{
+     valid(dateKey(k)&&text(v.note)&&text(v.special)&&Array.isArray(v.tasks))
+     for(const t of v.tasks)valid(text(t.text)&&typeof t.done==='boolean'&&(t.due==null||integer(t.due)&&t.due<253402300800000))
+    }
+   }
+   if(!msg.isConnected||!panel.open)return
+   const before=snapshot()
+   const old=load(),next=JSON.parse(entries[dbKey]||'{"pages":{}}')
+   if(!include){
+    for(const [k,v] of Object.entries(old.pages))if(v.cycle)(next.pages[k]??={}).cycle=v.cycle
+    entries[dbKey]=JSON.stringify(next)
+   }
+   if(!confirm('将用备份替换当前日历、账本、附件、设置及小院。'+(include?'周期记录也会替换。':'原有周期记录保留。')+'建议先下载当前备份，确定恢复吗？'))return
+   function replace(values){
+    for(const k of Object.keys(demoStore).filter(owned))demoStore.removeItem(k)
+    for(const [k,v] of Object.entries(values))demoStore.setItem(k,v)
+   }
+   try{replace(entries)}catch{
+    replace(before)
+    msg.textContent='存储空间不足，已恢复原有记录。';return
+   }
+   topWindowReload()
+  }catch{msg.textContent='未能导入，请选择本版导出的完整 JSON 备份。'}
+ }
+}
+function topWindowReload(){
+ if(window.parent!==window&&location.href==='about:srcdoc')window.parent.location.reload()
+ else location.reload()
 }
 $('#report').onclick=report
 function media(){
@@ -1281,6 +1401,8 @@ function media(){
  const target=key(day),status=$('#fileStatus')
  async function attach(file,field){
   if(!file)return
+  if(page()[field]&&!confirm('将覆盖当天已有附件，确定替换吗？'))return
+  status.textContent='正在处理附件…'
   try{
    if(field==='photo'){
     if(!file.type.startsWith('image/'))throw Error()
@@ -1293,7 +1415,10 @@ function media(){
     bitmap.close()
    }else if(!file.type.startsWith('audio/')||file.size>500000)throw Error()
    const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)})
-   if(status.isConnected&&panel.open&&target===key(day)&&update(p=>p[field]=data))media()
+   if(status.isConnected&&panel.open&&target===key(day)){
+    if(update(p=>p[field]=data))media()
+    else status.textContent='保存失败，原附件未更改。'
+   }
   }catch{status.textContent='文件过大或格式不支持，请换一个文件。'}
  }
  $('#pic').onchange=e=>attach(e.target.files[0],'photo')
@@ -1362,7 +1487,7 @@ function tell(text,persist=false){
  clearTimeout(toastTimer)
  toast.textContent=text+'  ×'
  toast.hidden=false
- if(!persist)toastTimer=setTimeout(()=>toast.hidden=true,4500)
+ toastTimer=setTimeout(()=>toast.hidden=true,persist?14000:4500)
 }
 function respond(act,line,pose,celebrate=false){
  clearTimeout(actTimer)
