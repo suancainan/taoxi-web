@@ -274,6 +274,52 @@ header[data-period="夜深"] b:nth-of-type(odd){display:none}
 #hours .times{margin-bottom:9px}
 @media(max-width:350px){#hours .intro{font-size:13px}#weekdays span{width:31px}#hours select{padding:6px}}
 @media(prefers-reduced-motion:no-preference){.intro img{animation:nod 4s infinite}}
+#journalBar{margin-left:auto}
+#journalBar button{font:14px sans-serif;color:#687b43;width:48px}
+#today{margin-left:3px}
+#tools,.tabs,#goal{display:flex;gap:6px}
+#tools button{background:#f3efdf;color:#71523d;flex:1;font-size:13px;min-height:36px;border-radius:12px}
+#tools button:last-child{flex:1.4}
+#annives button{display:block;color:#af4c41;text-align:left;padding:5px;overflow-wrap:anywhere}
+#dayTools{margin:10px 0}
+.dayflag{position:absolute;top:0;left:0;font:10px sans-serif;color:#638153}
+.dayflag.work{color:#ae6345}
+.selected .dayflag{color:white}
+.moodpoint{position:absolute;right:3px;bottom:4px;width:6px;height:6px;border:1px solid #fff;border-radius:100%}
+#journal,#pastime{max-height:90dvh;overflow:auto;font-size:15px}
+.jhead,.jline,#bars div{display:flex;align-items:center;justify-content:space-between;gap:8px;overflow-wrap:anywhere}
+#journal button,#pastime button{border-radius:13px;background:#f7ecda;padding:10px;margin:4px 0;font-size:14px;overflow-wrap:anywhere}
+#journal button.chosen,#pastime button.chosen,#journal button.go{background:#638259;color:white}
+#journal .go{width:100%}
+#journal .jhead button,#pastime .jhead button{font-size:22px;padding:6px;width:38px}
+#journal input:not([type=checkbox]),#journal select,#pastime select{padding:10px;min-width:0;border:1px solid #ebd5ba;background:#fffdf7;color:#664839;border-radius:10px;font:16px sans-serif;width:100%;margin:5px 0}
+#journal .tabs select{width:35%}
+#journal p,#pastime p,#progress{font:14px/1.6 sans-serif;color:#77553e}
+#journal textarea{margin-top:9px}
+#journal label{display:block;padding:10px 0}
+#journal .jline button,#goal button{flex:none}
+#journal h4{margin:14px 0 7px}
+#bars div{font-size:13px;margin:7px 0}
+#bars span{background:#f1e8d8;flex:1;height:9px;border-radius:8px}
+#bars u{display:block;height:100%;border-radius:8px}
+#history button,#revisit button,#exportAll{display:block;width:100%}
+#files img,#files audio{display:block;width:100%;border-radius:15px}
+#yearly:not([hidden]){display:block;margin:10px 0}
+#yearly input{accent-color:#708856}
+@media(max-width:365px){nav strong{font-size:16px}nav button{width:30px}#today{width:48px}#journalBar button{width:38px}#tools button{font-size:12px}}
+#pot{position:absolute;bottom:16%;right:0;width:12%;pointer-events:none;z-index:3}
+#pot svg{width:100%;height:auto;padding:0}
+#pastime .wear,#recipes{display:flex;gap:5px;flex-wrap:wrap}
+#pastime .playGrid{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+#pastime button:disabled{opacity:.55}
+#pastime .friend{border-radius:16px;background:#f1f4dc;padding:13px;margin-top:7px;color:#4d6542}
+#pastime progress{width:100%;display:block;accent-color:#d97462}
+#pastime small{display:block;color:#866247;line-height:1.6;margin-top:9px}
+#pastime #pool{background:linear-gradient(#c7ece0,#87c7c0);border-radius:14px;padding:14px;color:#345d58}
+#pool:before{content:"";display:inline-block;width:8px;height:21px;margin-right:12px;border-radius:15px;background:linear-gradient(#d65942 50%,white 50%)}
+#pool.bite:before{transform:translateY(10px)}
+@media(prefers-reduced-motion:no-preference){#pool:not(.bite):before{animation:bob .72s ease-in-out infinite alternate}}
+@keyframes bob{to{transform:translateY(5px) rotate(-15deg)}}
 </style>
 <body>
 <header><div id="light"></div><h1>桃溪小记</h1><span>一日一页，慢慢写。</span></header>
@@ -288,6 +334,7 @@ header[data-period="夜深"] b:nth-of-type(odd){display:none}
 </article>
 </main>
 <dialog><form><h3></h3><textarea maxlength="6000"></textarea>
+<label id="yearly" hidden><input type="checkbox" id="repeat"> 每年同一天提醒我（公历）</label>
 <div id="deadline">
 <label for="due">截止时间（可选）</label><button type="button" id="clearDue">清除</button>
 <input type="datetime-local" id="due">
@@ -365,8 +412,10 @@ function render(){
  const count=Math.ceil((start+new Date(y,m+1,0).getDate())/7)*7
  for(let j=0;j<count;j++){
  const d=new Date(y,m,1-start+j),data=read(d)
+ 
  const mark=data.special?'✿':data.tasks.length||data.note?'●':''
  const b=button(grid,key(d).slice(6)+(mark?' 有记录':''),()=>selectDay(d))
+ b.dataset.date=key(d)
  b.classList.toggle('out',d.getMonth()!==m)
  b.classList.toggle('now',key(d)===key(now))
  b.classList.toggle('selected',key(d)===key(day))
@@ -424,6 +473,8 @@ function edit(field,title,index){
  input.value=old||''
  input.rows=field==='note'?7:2
  input.placeholder=fields.find(f=>f[0]===field)[2]
+ $('#yearly').hidden=field!=='special'
+ $('#repeat').checked=!!data.repeat
  $('#deadline').hidden=!task
  const due=$('#due')
  due.value=task&&data.tasks[index]?.due?localTime(data.tasks[index].due):''
@@ -435,12 +486,14 @@ function edit(field,title,index){
  if(!confirm('确定删除这条记录吗？'))return
  if(task)data.tasks.splice(index,1)
  else data[field]=''
+ if(field==='special')delete data.repeat
  commit(data)
  }
  $('form').onsubmit=e=>{
  e.preventDefault()
  const text=input.value.trim()
  if(!text){input.focus();return}
+ if(field==='special')data.repeat=$('#repeat').checked
  if(!task)data[field]=text
  else {
   const item=old?data.tasks[index]:{done:false}
@@ -719,6 +772,7 @@ $('#locate').onclick=()=>{
  if(!panel.open)return
  choose(n<=1?'晴天':n<50?'多云':(n>=71&&n<=77)||n===85||n===86?'雪天':'雨天')
  expires=Math.min(expires,Date.now()+3600000)
+ if(n<=1||n>=51&&n<=67||n>=80&&n<=82)weatherGrowth()
  }catch{fail()}
  },fail,{timeout:9000})
 }
@@ -742,7 +796,21 @@ function loadGarden(){
 }
 let garden=loadGarden()
 if(!demoStore.getItem(gardenKey))demoStore.setItem(gardenKey,JSON.stringify(garden))
-const ripeAt=p=>p.start+crops[p.crop].days*oneDay
+const ripeAt=p=>p.start+crops[p.crop].days*oneDay-(p.bonus||0)
+function weatherGrowth(){
+ const g=loadGarden(),today=key(new Date())
+ let changed=false
+ for(const p of g.beds){
+  if(!p||p.cover||ripe(p)||p.watered===today)continue
+  p.bonus=(p.bonus||0)+3600000
+  p.watered=today
+  changed=true
+ }
+ if(!changed)return
+ try{demoStore.setItem(gardenKey,JSON.stringify(g))}catch{return}
+ garden=g;refreshGarden()
+ say('今天的天气帮了忙，露地蔬菜提前一小时成熟！')
+}
 const ripe=p=>p&&Date.now()>=ripeAt(p)
 const eligible=i=>crops[i].months.includes(new Date().getMonth()+1)
 const stamp=ms=>new Date(ms).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false})
@@ -794,12 +862,13 @@ function drawSheet(){
    const b=button(sheet,'播种'+c.name,()=>changeBed(null,i))
    b.innerHTML=plantArt(i,1)+'<span>'+c.name+'<small>'+c.season+' · '+c.days+' 天</small></span><strong>'+(eligible(i)?'当季播种':'暖棚播种')+'</strong>'
   })
-  sheet.insertAdjacentHTML('beforeend','<p>北半球模拟农时，非当季自动用暖棚。按现实时间生长，关掉网页也会长，成熟后不会枯萎。</p>')
+  sheet.insertAdjacentHTML('beforeend','<p>北半球模拟农时，非当季自动用暖棚。按现实时间生长，关掉网页也会长，成熟后不会枯萎。定位查到晴天或雨天，露地作物每天可提前一小时成熟。</p>')
  }else{
   const end=ripeAt(p),left=Math.max(0,end-Date.now())
   const progress=Math.min(1,Math.max(0,1-left/(end-p.start)))
   const phase=ripe(p)?'成熟':progress<.06?'播种':progress<.35?'发芽':progress<.7?'长叶':'长大'
   sheet.insertAdjacentHTML('beforeend','<div class="crop">'+plantArt(p.crop,progress)+'</div><h4>'+crops[p.crop].name+' · '+phase+'</h4><progress max="1" value="'+progress+'"></progress><p>'+(p.gift?'桃桃送你的第一份收成':(p.cover?'暖棚':'露地')+' · '+stamp(p.start)+' 播种')+'</p>')
+  if(p.bonus)sheet.insertAdjacentHTML('beforeend','<p>天气累计加速 '+p.bonus/3600000+' 小时</p>')
   if(ripe(p))button(sheet,'收进菜篮',()=>changeBed(p)).textContent='收进菜篮'
   else sheet.insertAdjacentHTML('beforeend','<p>'+stamp(end)+' 成熟 · 还有 '+Math.floor(left/oneDay)+' 天 '+Math.floor(left%oneDay/3600000)+' 小时 '+Math.ceil(left%3600000/60000)+' 分钟</p>')
  }
@@ -1039,13 +1108,221 @@ setInterval(()=>{if(!hero.classList.contains('quietWalk')&&!trip&&!document.hidd
  size();sync()
 })()
 
+</script><script>const journal=(()=>{
+const dbKey='taoxi.journal.v1'
+const life=()=>JSON.parse(demoStore.getItem('taoxi.life.v1')||'{}')
+const load=()=>JSON.parse(demoStore.getItem(dbKey)||'{"pages":{}}')
+let db=load()
+const pad=n=>String(n).padStart(2,'0')
+const parse=k=>{const [y,m,d]=k.slice(6).split('-').map(Number);return new Date(y,m-1,d)}
+const fmt=d=>(d.getMonth()+1)+'月'+d.getDate()+'日'
+const listDays=()=>Array.from({length:new Date(day.getFullYear(),day.getMonth()+1,0).getDate()},(_,i)=>new Date(day.getFullYear(),day.getMonth(),i+1))
+const page=(d=day)=>db.pages[key(d)]||{}
+const daily=(d=day)=>read(d)
+const money=c=>'¥'+(c/100).toFixed(2)
+const labels=['开心','平静','委屈','生气','难过','疲惫']
+const colors=['#e69440','#739a80','#a788ad','#d45745','#668fb8','#938473']
+const holidays26={}
+for(const [m,a,z] of [[1,1,3],[2,15,23],[4,4,6],[5,1,5],[6,19,21],[9,25,27],[10,1,7]]){
+ for(let i=a;i<=z;i++)holidays26['taoxi:2026-'+m+'-'+i]=false
+}
+for(const d of ['1-4','2-14','2-28','5-9','9-20','10-10'])holidays26['taoxi:2026-'+d]=true
+const work=d=>page(d).shift??(db.cn?holidays26[key(d)]:undefined)
+const panel=document.createElement('dialog')
+panel.id='journal'
+document.body.append(panel)
+const top=document.createElement('div')
+top.id='journalBar'
+top.innerHTML='<button id="report">月报</button>'
+$('nav').insertBefore(top,$('#today'))
+const extra=document.createElement('div')
+extra.id='dayTools'
+$('.heading').after(extra)
+extra.innerHTML='<div id="annives"></div><div id="tools"></div>'
+function btn(parent,label,action){
+ const b=button(parent,label,action);b.textContent=label;return b
+}
+function show(title,html){
+ panel.innerHTML='<div class="jhead"><strong></strong><button aria-label="关闭">×</button></div>'+html
+ panel.querySelector('strong').textContent=title
+ panel.querySelector('button').onclick=()=>panel.close()
+ if(!panel.open)panel.showModal()
+ panel.scrollTop=0
+}
+function update(fn){
+ const next=load()
+ const k=key(day)
+ next.pages[k]??={}
+ fn(next.pages[k],next)
+ try{demoStore.setItem(dbKey,JSON.stringify(next))}catch{alert('空间不足，请先备份或移除部分附件。');return false}
+ db=next;refresh();window.dispatchEvent(new Event('journal-change'));return true
+}
+function repeats(){
+ const events=[]
+ for(const k of Object.keys(demoStore)){
+  if(!/^taoxi:\d+-\d+-\d+$/.test(k))continue
+  const item=JSON.parse(demoStore.getItem(k))
+  if(item?.repeat&&item.special)events.push({date:parse(k),text:item.special})
+ }
+ return events
+}
+function matches(events,d){
+ return events.filter(({date:a})=>a.getFullYear()<d.getFullYear()&&a.getMonth()===d.getMonth()&&Math.min(a.getDate(),new Date(d.getFullYear(),d.getMonth()+1,0).getDate())===d.getDate())
+}
+function refresh(){
+ const settings=life(),events=repeats()
+ for(const b of $('#days').children){
+  const d=parse(b.dataset.date),item=page(d),m=settings.moods?.[key(d)],shift=work(d)
+  const recurring=matches(events,d).length
+  b.querySelectorAll('.dayflag,.moodpoint').forEach(n=>n.remove())
+  if(shift!==undefined){
+   const badge=document.createElement('span');badge.className='dayflag '+(shift?'work':'off')
+   badge.textContent=shift?'班':'休';b.append(badge)
+  }
+  if(m!=null&&settings.profile?.feel!==false){
+   const dot=document.createElement('span');dot.className='moodpoint';dot.style.background=colors[m];dot.title=labels[m];b.append(dot)
+  }
+  const normal=daily(d)
+  b.querySelector('em').textContent=recurring||normal.special?'✿':normal.note||normal.tasks.length||item.photo||item.audio||item.ledger?.length?'●':''
+ }
+ const ann=$('#annives');ann.replaceChildren()
+ for(const {date,text} of matches(events,day)){
+  btn(ann,'✿ '+text+' · '+(day.getFullYear()-date.getFullYear())+' 周年 ›',()=>{
+   selectDay(date);edit('special','修改每年提醒')
+  })
+ }
+ const item=page()
+ $('#tools').replaceChildren()
+ btn($('#tools'),work(day)==null?'排班':work(day)?'上班':'休息',roster)
+ btn($('#tools'),item.ledger?.length?'账单 '+item.ledger.length:'记账',ledger)
+ btn($('#tools'),'周期',cycle)
+ btn($('#tools'),item.photo||item.audio?'看附件':'照片语音',media)
+}
+function roster(){
+ show(fmt(day)+' · 排班','<p>单日安排优先于节假日和每周作息。夜班按上班当天计算。</p><div class="tabs"></div><label><input type="checkbox" id="cnRules">采用中国大陆 2026 年节假日调休</label><p>其他年份使用每周工作日。<a href="https://www.beijing.gov.cn/zhengce/zhengcefagui/202511/t20251104_4258873.html" target="_blank" rel="noopener">查看官方安排</a></p>')
+ $('#cnRules').checked=!!db.cn
+ $('#cnRules').onchange=e=>update((p,n)=>n.cn=e.target.checked)
+ for(const [title,value] of [['按默认',null],['单日上班',true],['单日休息',false]]){
+  const b=btn($('#journal .tabs'),title,()=>{if(update(p=>p.shift=value))panel.close()})
+  b.classList.toggle('chosen',(page().shift??null)===value)
+ }
+}
+function sums(){
+ const rows=listDays().flatMap(d=>page(d).ledger||[])
+ const sum=sign=>rows.reduce((v,x)=>v+Math.max(0,x.cents*sign),0)
+ return {income:sum(1),spent:sum(-1),balance:sum(1)-sum(-1)}
+}
+function ledger(){
+ const {spent,balance}=sums()
+ show(fmt(day)+' · 随手记账','<p>本月支出 '+money(spent)+'　结余 '+money(balance)+'</p><form id="moneyForm"><div class="tabs"><select aria-label="收支"><option value="-1">支出</option><option value="1">收入</option></select><input type="number" inputmode="decimal" placeholder="金额（元）" min=".01" step=".01" max="99999999" required></div><input placeholder="备注，例如午餐" maxlength="36"><button class="go">记一笔</button></form><div id="items"></div>')
+ $('#moneyForm').onsubmit=e=>{
+  e.preventDefault()
+  const [sign,num,memo]=e.target.elements
+  const entry={id:Date.now(),cents:Math.round(+num.value*100)*Number(sign.value),memo:memo.value.trim()}
+  if(update(p=>(p.ledger??=[]).push(entry)))ledger()
+ }
+ for(const x of page().ledger||[]){
+  const row=document.createElement('div');row.className='jline'
+  row.textContent=(x.memo||'未分类')+'  '+money(x.cents)
+  btn(row,'删除',()=>{if(confirm('删除这笔记录？')&&update(p=>p.ledger=p.ledger.filter(r=>r.id!==x.id)))ledger()})
+  $('#items').append(row)
+ }
+}
+function cycle(){
+ const info=page().cycle||{}
+ show(fmt(day)+' · 私密周期','<p>仅保存在这个浏览器，月历和月报不显示。其他能打开本页面的人仍可查看。</p><select id="phase"><option>开始</option><option>经期中</option><option>结束</option></select><textarea placeholder="今天的感受（可选）" maxlength="500"></textarea><button class="go">保存记录</button><div id="history"></div>')
+ $('#phase').value=info.phase||'开始'
+ $('#journal textarea').value=info.memo||''
+ $('#journal .go').onclick=()=>{
+  const item={phase:$('#phase').value,memo:$('#journal textarea').value}
+  if(update(p=>p.cycle=item))panel.close()
+ }
+ if(info.phase)btn(panel,'清除当天记录',()=>{if(confirm('清除当天周期记录？')&&update(p=>delete p.cycle))panel.close()})
+ for(const k of Object.keys(db.pages).filter(k=>db.pages[k].cycle).sort((a,b)=>parse(b)-parse(a))){
+  btn($('#history'),k.slice(6)+' · '+db.pages[k].cycle.phase,()=>{day=parse(k);render();cycle()})
+ }
+}
+function report(){
+ const ds=listDays(),settings=life(),tasks=ds.flatMap(d=>daily(d).tasks),done=tasks.filter(t=>t.done).length
+ const notes=ds.filter(d=>daily(d).note||page(d).photo||page(d).audio)
+ const moods=ds.map(d=>settings.moods?.[key(d)]).filter(m=>m!=null)
+ const {income,spent,balance}=sums()
+ const id=day.getFullYear()+'-'+(day.getMonth()+1),goal=db.goals?.[id]||0
+ show(day.getFullYear()+' 年 '+(day.getMonth()+1)+' 月 · 月报','<p>完成 '+done+' / '+tasks.length+' 件待办　·　留下 '+notes.length+' 天日记</p><h4>心情足迹 · '+moods.length+' 天</h4><div id="bars"></div><h4>本月账本</h4><p>收入 '+money(income)+'　支出 '+money(spent)+'<br>结余 '+money(balance)+'</p><form id="goal"><input type="number" min="0" max="99999999" step=".01" placeholder="本月存钱目标（元）" required><button>设目标</button></form><div id="progress"></div><div id="revisit"></div><button id="exportAll">备份到本机</button>')
+ labels.forEach((name,i)=>{
+  const n=moods.filter(m=>m===i).length
+  $('#bars').insertAdjacentHTML('beforeend','<div>'+name+'<span><u style="background:'+colors[i]+';width:'+n/Math.max(moods.length,1)*100+'%"></u></span>'+n+' 天</div>')
+ })
+ if(goal){
+  $('#goal input').value=goal/100
+  $('#progress').textContent=balance>=goal?'本月目标达成！':'距本月目标还差 '+money(goal-balance)
+ }
+ $('#goal').onsubmit=e=>{e.preventDefault();if(update((p,n)=>(n.goals??={})[id]=Math.round(+$('#goal input').value*100)))report()}
+ if(notes.length)$('#revisit').innerHTML='<h4>回看日记</h4>'
+ for(const d of notes)btn($('#revisit'),fmt(d)+' · '+(daily(d).note.slice(0,18)||'照片或语音'),()=>{panel.close();selectDay(d);$('article').scrollIntoView()})
+ $('#exportAll').onclick=()=>{
+  if(!confirm('备份包含日记、附件和私密周期等明文数据。请妥善保管，不要转发。'))return
+  const entries=Object.fromEntries(Object.keys(demoStore).filter(k=>/^taoxi[:.]/.test(k)).map(k=>[k,demoStore.getItem(k)]))
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([JSON.stringify({format:'taoxi-1',entries})],{type:'application/json'}))
+  a.download='桃溪小记-'+id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+ }
+}
+$('#report').onclick=report
+function media(){
+ show(fmt(day)+' · 日记附件','<p>每天各留一张照片和一段语音。只存在当前浏览器，替换会覆盖原件。</p><div id="files"></div><label>选择照片<input id="pic" type="file" accept="image/*"></label><label>选择语音（最多 500 KB）<input id="voice" type="file" accept="audio/*"></label><p id="fileStatus" role="status"></p>')
+ for(const field of ['photo','audio']){
+  const src=page()[field]
+  if(!src)continue
+  const el=document.createElement(field==='photo'?'img':'audio')
+  el.src=src;el.controls=true;$('#files').append(el)
+  btn($('#files'),field==='photo'?'删除照片':'删除语音',()=>{if(confirm('删除附件？')&&update(p=>delete p[field]))media()})
+ }
+ const target=key(day),status=$('#fileStatus')
+ async function attach(file,field){
+  if(!file)return
+  try{
+   if(field==='photo'){
+    if(!file.type.startsWith('image/'))throw Error()
+    const bitmap=await createImageBitmap(file)
+    const scale=Math.min(1,900/Math.max(bitmap.width,bitmap.height))
+    const canvas=document.createElement('canvas')
+    canvas.width=Math.round(bitmap.width*scale);canvas.height=Math.round(bitmap.height*scale)
+    canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height)
+    file=await new Promise(r=>canvas.toBlob(r,'image/jpeg',.78))
+    bitmap.close()
+   }else if(!file.type.startsWith('audio/')||file.size>500000)throw Error()
+   const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)})
+   if(status.isConnected&&panel.open&&target===key(day)&&update(p=>p[field]=data))media()
+  }catch{status.textContent='文件过大或格式不支持，请换一个文件。'}
+ }
+ $('#pic').onchange=e=>attach(e.target.files[0],'photo')
+ $('#voice').onchange=e=>attach(e.target.files[0],'audio')
+ panel.addEventListener('close',()=>panel.querySelector('audio')?.pause(),{once:true})
+}
+function anniversary(){
+ const today=new Date()
+ if(document.hidden||demoStore.getItem('taoxi.yearSeen')===key(today))return
+ const events=matches(repeats(),today)
+ if(events.length&&!document.hidden&&!$('dialog[open]')&&demoStore.getItem('taoxi.yearSeen')!==key(today)){
+  say('今天是「'+events[0].text.slice(0,12)+'」的纪念日！')
+  demoStore.setItem('taoxi.yearSeen',key(today))
+ }
+}
+setInterval(anniversary,30000)
+setTimeout(anniversary,1500)
+new MutationObserver(refresh).observe($('#days'),{childList:true})
+window.addEventListener('storage',()=>{db=load();refresh()})
+refresh()
+return {work,refresh,update,load}
+})()
 </script><script>(()=>{
 const storeKey='taoxi.life.v1'
 const defaults={start:'09:00',end:'18:00',pay:10,days:[1,2,3,4,5],intervals:[60,50,90],on:true}
 const load=()=>JSON.parse(demoStore.getItem(storeKey))||{prefs:defaults,moods:{},earned:[],owned:[],placed:[],last:{}}
 let state=load()
 const save=next=>{
- try{demoStore.setItem(storeKey,JSON.stringify(next));state=next;return true}
+ try{demoStore.setItem(storeKey,JSON.stringify(next));state=next;queueMicrotask(journal.refresh);return true}
  catch{alert('存储空间不足，没能保存，请清理空间后再试。');return false}
 }
 const moods=[
@@ -1105,11 +1382,12 @@ function shift(now){
  const {days,start,end,pay}=state.prefs
  const at=(d,s)=>new Date(now.getFullYear(),now.getMonth(),now.getDate()+d,0,min(s))
  let active=false,until,begin
- for(let n=-1;n<=7;n++){
+ for(let n=-1;n<=400;n++){
   const a=at(n,start),z=at(n+Number(min(end)<min(start)),end)
-  if(!days.includes(a.getDay())||z<=now)continue
+  if(!(journal.work(a)??days.includes(a.getDay()))||z<=now)continue
   active=a<=now;until=active?z:a;begin=a;break
  }
+ if(!until)return {active:false,begin:now,until:now,left:0,duration:"未排班"}
  const mins=Math.max(0,Math.ceil((until-now)/60000))
  const duration=mins>=1440?Math.floor(mins/1440)+'天'+Math.floor(mins%1440/60)+'时':Math.floor(mins/60)+'时'+String(mins%60).padStart(2,'0')+'分'
  const y=now.getFullYear(),m=now.getMonth()
@@ -1356,6 +1634,7 @@ function tick(){
  respond(act,line,pose)
  tell(alerts.length===1?line:'到时间啦，记得'+alerts.map(i=>care[i][0]).join('、')+'。',true)
 }
+window.addEventListener('journal-change',()=>{lastShift=display()})
 new MutationObserver(()=>display()).observe($('#days'),{childList:true})
 window.addEventListener('storage',e=>{if(e.key===storeKey){state=load();display();decorate();applyProfile()}})
 document.addEventListener('visibilitychange',tick)
@@ -1424,7 +1703,125 @@ else if(birthday())respond('gift','生日快乐！今天的第一束花送给你
 
 decorate();tick()
 })()
+</script><script>(()=>{
+const room=document.createElement('dialog')
+room.id='pastime'
+document.body.append(room)
+const data=()=>loadGarden().play||{fish:0,meals:0,flowers:0,visits:[],wear:0}
+function store(change){
+ const g=loadGarden()
+ const p=g.play??=data()
+ if(change(p,g)===false)return false
+ try{demoStore.setItem(gardenKey,JSON.stringify(g))}catch{alert('保存失败，请检查可用空间。');return false}
+ garden=g;refreshGarden();outfit();return true
+}
+const wardrobe=['原装','草帽','蝴蝶结','睡帽']
+rabbit.querySelector('.head').insertAdjacentHTML('beforeend',`<g id="hat">
+<g><path d="M55 52Q67 2 114 39L123 54" fill="#ecc26c" stroke="#b98045" stroke-width="2"/><path d="M57 44Q81 38 118 44L121 51H55" fill="#ef8263"/><ellipse cx="88" cy="53" rx="50" ry="8" fill="#ffda84" stroke="#bc8141" stroke-width="2"/></g>
+<g transform="translate(93 41) rotate(-10)"><path d="M0 0Q-30-30-26-1Q-28 21 0 5Q30 23 26-5Q22-23 0 0" fill="#de6682" stroke="#ffb4bd" stroke-width="3"/><circle r="7" fill="#ffc0a2"/></g>
+<g><path d="M50 58Q77 1 128 28L154 67Q115 40 126 57" fill="#8186c4"/><path d="M52 58Q94 36 126 57" stroke="#fff" stroke-width="10" fill="none"/><circle cx="154" cy="67" r="8" fill="white"/></g></g>`)
+const flower=document.createElement('div')
+flower.id='pot'
+hero.append(flower)
+function outfit(){
+ const p=data()
+ Array.from($('#hat').children).forEach((g,i)=>g.style.display=i+1===p.wear?'':'none')
+ flower.innerHTML=p.seed?'<svg viewBox="0 0 60 76"><path fill="#be714a" d="M10 49H50L44 72H16Z"/><path d="M30 51V24Q4 17 30 41Q56 18 30 34" fill="#699b49" stroke="#58863c" stroke-width="3"/>'+(Date.now()>=p.seed?'<use href="#flower" transform="translate(30 21) scale(1.5)"/>':'')+'</svg>':''
+}
+let audio,melody,fishTimer,escapeTimer,phase
+function toggleAudio(){
+ if(audio){audio.close();audio=null;clearInterval(melody);return}
+ const ctx=audio=new AudioContext()
+ const gain=ctx.createGain();gain.gain.value=.045;gain.connect(ctx.destination)
+ const buf=ctx.createBuffer(1,ctx.sampleRate*3,ctx.sampleRate)
+ const a=buf.getChannelData(0)
+ for(let i=1;i<a.length;i++)a[i]=a[i-1]*.93+(Math.random()-.5)*.17
+ const source=ctx.createBufferSource()
+ source.buffer=buf;source.loop=true;source.connect(gain);source.start()
+ let i=0
+ function note(){
+  const osc=ctx.createOscillator(),vol=ctx.createGain(),t=ctx.currentTime
+  osc.frequency.value=[392,493.88,587.33,659.25,587.33,440,392,329.63][i++%8]
+  vol.gain.setValueAtTime(.001,t);vol.gain.linearRampToValueAtTime(.41,t+.1);vol.gain.exponentialRampToValueAtTime(.001,t+2)
+  osc.connect(vol);vol.connect(gain);osc.start();osc.stop(t+2)
+ }
+ note();melody=setInterval(note,1500)
+}
+function stopFishing(){clearTimeout(fishTimer);clearTimeout(escapeTimer);phase=0}
+room.onclose=stopFishing
+function play(message=''){
+ stopFishing()
+ const p=data(),today=key(new Date())
+ const score=p.visits.length+p.meals*2+p.flowers*2+p.fish
+ const level=score>=20?'形影不离':score>=8?'亲密伙伴':score>=3?'好朋友':'初相识'
+ const g=loadGarden()
+ room.innerHTML=`<div class="jhead"><strong>溪边小屋</strong><button aria-label="离开小屋">×</button></div>
+ <div class="friend">${level} · 亲密度 ${score}<progress max="20" value="${score}"></progress></div>
+ <p id="result" role="status"></p>
+ <div class="wear"></div>
+ <div class="playGrid"><button id="visitPet"></button><button id="music"></button><button id="plantFlower"></button><button id="fish">溪边钓鱼</button></div>
+ <div id="pool" hidden>水面静悄悄…</div>
+ <h4>小厨房 · 已做 ${p.meals} 道菜</h4><p>鲜鱼 ${p.fish} 尾　蔬菜 ${g.basket.reduce((x,y)=>x+y,0)} 份　采花 ${p.flowers} 朵</p>
+ <div id="recipes"></div><small>每日陪伴、钓鱼、收花、做饭都会增加亲密度。换装免费，离开不会掉分。</small>`
+ $('#result').textContent=message||'给小兔选一身装扮，或到溪边坐坐。'
+ room.querySelector('.jhead button').onclick=()=>room.close()
+ wardrobe.forEach((name,i)=>{
+  const b=button($('#pastime .wear'),name,()=>{if(store(x=>{x.wear=i})){room.close();say(name+'换好啦！');bloom(rabbit)}})
+  b.textContent=name;b.classList.toggle('chosen',p.wear===i)
+ })
+ const greeted=p.visits.includes(today)
+ $('#visitPet').textContent=greeted?'今天已陪伴':'陪'+(JSON.parse(demoStore.getItem('taoxi.life.v1')||'{}').profile?.name||'桃桃')+'玩'
+ $('#visitPet').disabled=greeted
+ $('#visitPet').onclick=()=>{if(store(x=>{if(!x.visits.includes(today))x.visits.push(today)})){room.close();greet()}}
+ $('#music').textContent=audio?'关闭声音':'听溪水与琴声'
+ $('#music').onclick=()=>{try{toggleAudio();play(audio?'溪水和琴声开始播放。':'已关闭声音。')}catch{play('当前浏览器暂不支持声音。')}}
+ $('#plantFlower').textContent=!p.seed?'种下桃花':Date.now()>=p.seed?'摘一朵桃花':'查看花期'
+ $('#plantFlower').onclick=()=>{
+  if(p.seed>Date.now())return play(stamp(p.seed)+' 开花，花盆在小院右侧。')
+  if(store(x=>{if(x.seed){x.flowers++;delete x.seed}else x.seed=Date.now()+oneDay}))play(p.seed?'花已收好，亲密度增加了！':'明天这个时候就开花啦。')
+ }
+ $('#fish').onclick=()=>{
+  if(phase===2){if(store(x=>x.fish++))play('钓到一尾小鱼！可以煮鱼汤啦。');return}
+  if(phase===1){play('收竿早了，等浮标下沉再点。');return}
+  phase=1
+  $('#pool').hidden=false;$('#fish').textContent='等待浮标下沉'
+  fishTimer=setTimeout(()=>{
+   phase=2;$('#pool').textContent='咬钩啦！';$('#pool').className='bite';$('#fish').textContent='快收竿'
+   escapeTimer=setTimeout(()=>play('小鱼游走啦，再试一次吧。'),4200)
+  },1400+Math.random()*2400)
+ }
+ const recipes=['糖醋萝卜','清炒菠菜','蒜蓉生菜','凉拌黄瓜','鲜鱼汤']
+ recipes.forEach((name,i)=>{
+  const b=button($('#recipes'),name,()=>{
+   if(store((x,g)=>{
+    if(!(i===4?x.fish:g.basket[i]))return false
+    if(i===4)x.fish--;else g.basket[i]--
+    x.meals++
+   }))play(name+'出锅啦，和小兔一起分享吧。')
+  })
+  b.textContent=name;b.disabled=!(i===4?p.fish:g.basket[i])
+ })
+ if(!room.open)room.showModal()
+}
+function enter(){sheet.close();play()}
+new MutationObserver(()=>{
+ if(!$('#garden .basket')||$('#enterHouse'))return
+ const b=button(sheet,'溪边小屋',enter)
+ b.id='enterHouse';b.textContent='溪边小屋 · 钓鱼、烹饪、换装'
+ $('#garden .basket').after(b)
+}).observe(sheet,{childList:true})
+new MutationObserver(()=>{
+ const dialog=$('#companion')
+ if(!dialog.querySelector('.furniture')||$('#roomShop'))return
+ const b=button(dialog,'溪边小屋',()=>{dialog.close();play()})
+ b.id='roomShop';b.className='furniture';b.textContent='溪边小屋 · 换装、钓鱼、烹饪、音乐 ›'
+}).observe($('#companion'),{childList:true})
+outfit()
+window.addEventListener('storage',outfit)
+setInterval(outfit,60000)
+})()
 </script></body></html>
+
 
 
 
