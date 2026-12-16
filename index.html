@@ -350,6 +350,54 @@ header[data-period="夜深"] b:nth-of-type(odd){display:none}
 #tools{gap:3px}
 #lifeToast{font-size:13px}
 }
+#slowDay{display:flex;align-items:center;gap:6px;color:#745439;width:100%;background:linear-gradient(105deg,#fff0db,#fff8ed 70%,#f6eed9);border:1px solid #f1dfbc;border-radius:14px;padding:3px 11px 3px 6px;min-height:40px}
+#slowDay svg{width:30px;height:30px;padding:0;flex:none;transform-origin:50% 100%}
+#slowDay span{font-size:14px;font-weight:600}
+#slowDay small{font:12px "PingFang SC",sans-serif;margin-left:auto;color:#8b5237}
+#slowDay.invited{background:linear-gradient(110deg,#fbe2d3,#fff4e4)}
+#days button.hasPause{background-image:radial-gradient(ellipse at 50% 52%,#ffeedc,transparent 72%)}
+#days button.hasPause.selected{background-image:linear-gradient(145deg,#ffac90,#dc6557)}
+#days button.hasPause:before{content:"✿";position:absolute;top:-4px;left:50%;transform:translateX(-50%);color:var(--petal);font:14px/1 serif;text-shadow:0 0 3px white;background:#fff9ed;border-radius:50%}
+#days button.hasPause{padding-top:8px}
+#pauseGarden{max-height:91dvh;overflow:auto;padding:18px 20px;color:#65422f;background:linear-gradient(155deg,#fff3de,#fffdf6 46%)}
+#pauseGarden .jhead{margin-bottom:8px}
+#pauseGarden .jhead button{width:36px;height:36px;border-radius:50%;background:#fff8ec;font-size:24px}
+#pauseGarden h4{font-size:15px;margin:14px 0 7px}
+#pauseGarden p{font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+#pauseGarden .petLine{background:#f1edd7;padding:11px;border-radius:14px;margin:4px 0 10px;color:#506141}
+#pauseGarden label{display:flex;align-items:center;gap:7px;min-height:41px;font-size:15px;overflow-wrap:anywhere;border-bottom:1px dashed #ebdcc5}
+#pauseGarden input[type=checkbox]{width:19px;height:19px;accent-color:#6b874c;flex:none}
+#pauseGarden small,#pauseGarden #changeHint{font-size:12px;line-height:1.6;color:#846550;display:block}
+#pauseGarden select,#ownWish{display:block;border:1px solid #e5d3b8;border-radius:10px;padding:9px;font-size:16px;color:#64432d;background:white;width:100%;margin:10px 0 5px}
+#wishes{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#wishes button,#journal .twig button,.bloomCard button{font-size:14px;border-radius:11px;background:#f7ecd9;min-height:39px;padding:6px}
+#wishes button:before{content:"✿ ";color:var(--petal)}
+#wishes button[aria-pressed=true]{box-shadow:inset 0 0 0 1.5px var(--petal);background:white}
+#plantPause,.pauseMore{width:100%;background:#617b50;color:white;min-height:46px;font-size:16px;border-radius:24px}
+#plantPause:disabled{opacity:.5}
+.bloomCard{background:white;border-radius:12px;border-left:4px solid var(--petal);padding:12px;margin:10px 0;overflow-wrap:anywhere}
+.bloomCard h4{color:var(--petal);margin-top:0!important}
+.bloomCard button{margin-right:6px}
+.twig{display:flex;flex-wrap:wrap;gap:6px}
+#journal .twig button{color:#694735;border-top:3px solid var(--petal)}
+@media(prefers-reduced-motion:no-preference){
+ #slowDay.beckon svg{animation:chime .65s ease-in-out 4}
+ #slowDay.beckon{animation:softGlow 1.3s ease-in-out 2}
+ @keyframes softGlow{50%{box-shadow:0 0 14px #ef966f70}}
+}
+@media(max-width:355px){#slowDay{gap:3px;padding-right:6px}#slowDay small{font-size:11px}#slowDay span{font-size:13px}}
+#journal .twig{display:block;background:linear-gradient(160deg,#fff1d6,#f5efd8);border-radius:15px;margin-bottom:12px;padding:3px 0 10px;overflow:hidden}
+.sprig{position:relative;height:116px}
+.sprig>svg{width:100%;height:110px;padding:0}
+#journal .twig .sprig button{position:absolute;width:19%;margin:0;padding:0;transform:translateX(-50%);border:0;background:none;color:var(--petal)}
+#journal .twig .sprig button svg{width:38px;height:38px;padding:0;display:block;margin:auto;filter:drop-shadow(0 2px 2px #90653633)}
+.sprig button span{font-size:11px;color:#70462f;background:#fff9eae8;border-radius:6px;padding:0 4px;display:block;width:max-content;margin:-1px auto 0}
+#journal .twig small{text-align:center;display:block;color:#775b42}
+@media(prefers-reduced-motion:no-preference){
+ .sprig button svg{animation:petalOpen .7s cubic-bezier(.2,.8,.5,1.45) backwards}
+ .sprig button:nth-child(even) svg{animation-delay:.16s}
+ @keyframes petalOpen{from{transform:scale(.12) rotate(-48deg)}to{transform:none}}
+}
 </style>
 <body>
 <header><div id="light"></div><h1>桃溪小记</h1><span>一日一页，慢慢写。</span></header>
@@ -410,7 +458,7 @@ function moon(d){
 const read=d=>JSON.parse(demoStore.getItem(key(d)))||{tasks:[],special:'',note:''}
 function commit(data,target=day){
  try{
- if(data.tasks.length||data.special||data.note)demoStore.setItem(key(target),JSON.stringify(data))
+ if(data.tasks.length||data.special||data.note||data.pauses?.length)demoStore.setItem(key(target),JSON.stringify(data))
  else demoStore.removeItem(key(target))
  }catch{alert('保存失败，请检查浏览器存储空间。');return}
  $('dialog').close()
@@ -1294,6 +1342,7 @@ function report(){
  $('#goal').onsubmit=e=>{e.preventDefault();if(update((p,n)=>(n.goals??={})[id]=Math.round(+$('#goal input').value*100)))report()}
  if(notes.length)$('#revisit').innerHTML='<h4>回看日记</h4>'
  for(const d of notes)btn($('#revisit'),fmt(d)+' · '+(daily(d).note.slice(0,18)||'照片或语音'),()=>{panel.close();selectDay(d);$('article').scrollIntoView()})
+ pauseGarden.monthly(ds,$('#exportAll'))
  $('#exportAll').onclick=backup
 }
 function backup(){
@@ -1361,6 +1410,14 @@ function backup(){
      if(v.profile)valid(text(v.profile.name)&&v.profile.name.length<=6&&text(v.profile.birth))
     }else{
      valid(dateKey(k)&&text(v.note)&&text(v.special)&&Array.isArray(v.tasks))
+     if(v.pauses!=null){
+      valid(Array.isArray(v.pauses))
+      for(const f of v.pauses){
+       valid(text(f.id)&&text(f.wish)&&integer(f.color)&&f.color<4&&Array.isArray(f.moved))
+       valid(f.to===''?f.moved.length===0:text(f.to)&&/^\d{4}-\d{2}-\d{2}$/.test(f.to)&&Number.isFinite(Date.parse(f.to)))
+       valid(f.moved.every(r=>text(r.id)&&text(r.text)&&integer(r.at)))
+      }
+     }
      for(const t of v.tasks)valid(text(t.text)&&typeof t.done==='boolean'&&(t.due==null||integer(t.due)&&t.due<253402300800000))
     }
    }
@@ -1439,7 +1496,7 @@ setTimeout(anniversary,1500)
 new MutationObserver(refresh).observe($('#days'),{childList:true})
 window.addEventListener('storage',()=>{db=load();refresh()})
 refresh()
-return {work,refresh,update,load}
+return {work,refresh,update,load,repeats,matches}
 })()
 </script><script>(()=>{
 const storeKey='taoxi.life.v1'
@@ -1544,13 +1601,14 @@ $('#mood').onclick=()=>{
    next.moods[key(day)]=i
    if(!save(next))return
    popup.close();display();respond(act,line,pose,i===0)
+   window.dispatchEvent(new CustomEvent('mood-updated',{detail:i}))
   })
   b.setAttribute('aria-pressed',state.moods[key(day)]===i)
   b.innerHTML='<span>'+face+'</span>'+name
  })
  if(state.moods[key(day)]!=null)button(popup,'清除心情',()=>{
   const next=load();delete next.moods[key(day)]
-  if(save(next)){popup.close();display()}
+  if(save(next)){popup.close();display();pauseGarden.showBar()}
  }).textContent='清除心情'
 }
 const petName=()=>state.profile?.name||'桃桃'
@@ -1944,6 +2002,253 @@ new MutationObserver(()=>{
 outfit()
 window.addEventListener('storage',outfit)
 setInterval(outfit,60000)
+})()
+</script><script>// 留白花：日期由本机日历决定。只有用户确认后，才变更待办所在日期。
+const pauseGarden=(()=>{
+ const dialog=document.createElement('dialog')
+ dialog.id='pauseGarden'
+ document.body.append(dialog)
+ const bar=button($('section'),'今天慢一点',openToday)
+ bar.id='slowDay'
+ $('#life').after(bar)
+ const fmt=d=>(d.getMonth()+1)+'月'+d.getDate()+'日'
+ const iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
+ const plus=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12)
+ const same=(a,b)=>key(a)===key(b)
+ const mood=()=>JSON.parse(demoStore.getItem('taoxi.life.v1')||'{}')
+ const messages={2:'委屈的时候，可以把一点时间留给自己。',4:'有些事可以等，你可以先歇一会儿。',5:'今天累了，看看哪件事可以晚点做？'}
+ const colors=['#dd795f','#709568','#8b79af','#cf9040']
+ const wishes=['安静发会儿呆','出去走走','早点睡觉','做件喜欢的事']
+ const flexible=t=>!t.done&&t.due==null
+ const entries=d=>read(d).pauses||[]
+ const id=()=>Date.now()+'-'+Math.random().toString(36).slice(2)
+ function add(parent,label,fn){
+  const b=button(parent,label,fn);b.textContent=label;return b
+ }
+ function layout(title){
+  dialog.innerHTML='<div class="jhead"><strong></strong><button aria-label="关闭留白">×</button></div>'
+  dialog.querySelector('strong').textContent=title
+  dialog.querySelector('button').onclick=()=>dialog.close()
+  if(!dialog.open)dialog.showModal()
+  dialog.scrollTop=0
+ }
+ function plans(today){
+  const profile=mood(),jobs=profile.prefs?.days||[1,2,3,4,5],busy=new Map()
+  const special=journal.repeats()
+  for(const k of Object.keys(demoStore)){
+   if(!/^taoxi:\d+-\d+-\d+$/.test(k))continue
+   for(const t of JSON.parse(demoStore.getItem(k)).tasks){
+    if(t.done||!t.due)continue
+    const dueKey=key(new Date(t.due))
+    if(k!==dueKey)busy.set(dueKey,(busy.get(dueKey)||0)+1)
+   }
+  }
+  const options=Array.from({length:14},(_,i)=>{
+   const date=plus(today,i+1),record=read(date)
+   const work=journal.work(date)??jobs.includes(date.getDay())
+   const important=!!record.special||journal.matches(special,date).length>0||profile.profile?.birth===(date.getMonth()+1)+'-'+date.getDate()
+   const n=record.tasks.filter(t=>!t.done).length+(busy.get(key(date))||0)
+   const rest=!!record.pauses?.length
+   return {date,work,n,important,rest}
+  })
+  const best=options.filter(o=>o.work&&!o.important&&!o.rest).sort((a,b)=>a.n-b.n)[0]
+  return {options,best}
+ }
+ function showBar(){
+  const now=new Date(),today=read(now),n=today.tasks.filter(flexible).length
+  const m=mood(),soft=m.profile?.feel!==false&&messages[m.moods?.[key(now)]]
+  const flowers=today.pauses?.length||0
+  const past=!same(day,now)&&entries(day).length>0
+  const title=past?fmt(day)+'的留白':flowers?'今天的留白':'今天慢一点'
+  bar.classList.toggle('invited',!!soft&&!past)
+  bar.innerHTML='<svg viewBox="0 0 36 32" aria-hidden="true"><path d="M17 31Q13 16 23 10M17 28Q1 28 3 17Q15 18 17 28M17 29Q19 18 34 20Q30 29 17 29" stroke="#74935e" fill="#94b675"/><use href="#flower" transform="translate(20 12) scale(.88)"/></svg><span></span><small></small>'
+  bar.querySelector('span').textContent=title
+  bar.setAttribute('aria-label',title)
+  bar.querySelector('small').textContent=past?'回看花笺 ›':flowers?flowers+' 朵花 · 回看 ›':n?(soft?'累了就挪一挪':'可挪 '+n+' 件事')+' ›':'给自己留朵花 ›'
+  for(const b of $('#days').children){
+   const page=JSON.parse(demoStore.getItem(b.dataset.date)||'{}')
+   b.classList.toggle('hasPause',!!page.pauses?.length)
+   if(page.pauses?.length){
+    b.style.setProperty('--petal',colors[page.pauses[0].color])
+    if(!b.getAttribute('aria-label').includes('留白花'))b.setAttribute('aria-label',b.getAttribute('aria-label')+' 留白花')
+   }
+  }
+ }
+ function openToday(){
+  const now=new Date()
+  if(!same(day,now)&&entries(day).length)return view(day)
+  if(entries(now).length)return view(now)
+  compose()
+ }
+ function compose(){
+  const now=new Date(),source=read(now),eligible=source.tasks.filter(flexible)
+  const m=mood(),pet=m.profile?.name||'桃桃'
+  const reason=m.profile?.feel!==false&&messages[m.moods?.[key(now)]]
+  layout('今天慢一点')
+  dialog.insertAdjacentHTML('beforeend','<p class="petLine"></p><div id="eligible"></div><div id="dest"></div><h4>想把这点时间留给什么？</h4><div id="wishes"></div><input id="ownWish" maxlength="32" placeholder="或写下自己想做的事" aria-label="想做的事"><p id="changeHint" role="status"></p><button id="plantPause"></button>')
+  $('#pauseGarden .petLine').textContent=pet+' · '+(reason||'不必先做完所有事，才可以休息。')
+  const chosen=new Set()
+  let color=0,desired
+  function sync(){
+   $('#dest').hidden=!chosen.size
+   $('#plantPause').textContent=chosen.size&&desired?'挪到'+fmt(desired.date)+'，种下留白花':'只种花，不改日程'
+   $('#plantPause').disabled=!!chosen.size&&!desired
+   $('#changeHint').textContent=!chosen.size?'选中的心愿只写进花笺，不会添加新待办。':desired?'将移动 '+chosen.size+' 件事，原有截止提醒不变。':'请先选一个日期。'
+  }
+  if(eligible.length){
+   const {options,best}=plans(now)
+   desired=best
+   $('#eligible').innerHTML='<h4>选一两件可以缓一缓的事</h4><small>只列今天未完成、没有截止时间的待办。</small>'
+   eligible.forEach(t=>{
+    const label=document.createElement('label'),box=document.createElement('input')
+    box.type='checkbox'
+    box.onchange=()=>{box.checked?chosen.add(t):chosen.delete(t);sync()}
+    label.append(box,document.createTextNode(t.text));$('#eligible').append(label)
+   })
+   $('#dest').innerHTML='<select aria-label="改到哪天"></select><small></small>'
+   const select=$('#dest select')
+   if(!best)select.add(new Option('没找到合适的工作日，请手选',''))
+   options.forEach((o,i)=>{
+    const tag=[o.work?'班':'休',o.important?'纪念日':'',o.rest?'已留白':'',o.n+' 件'].filter(Boolean).join(' · ')
+    select.add(new Option((o===best?'推荐 ':'')+fmt(o.date)+' 周'+weeks[o.date.getDay()]+' · '+tag,i))
+   })
+   select.value=best?String(options.indexOf(best)):''
+   select.onchange=()=>{desired=select.value===''?null:options[+select.value];sync()}
+   $('#dest small').textContent='未来 14 天优先选待办少的工作日，避开特别日子和已留白的日子。件数含当天到期的其他待办。'
+  }else $('#eligible').innerHTML='<small>今天没有可挪的待办。已完成和有截止时间的事项都会留在原处。</small>'
+  wishes.forEach((text,i)=>{
+   const b=add($('#wishes'),text,()=>{
+    color=i
+    $('#ownWish').value=''
+    for(const el of $('#wishes').children)el.setAttribute('aria-pressed',String(el===b))
+   })
+   b.setAttribute('aria-pressed',String(i===0))
+   b.style.setProperty('--petal',colors[i])
+  })
+  $('#ownWish').oninput=()=>Array.from($('#wishes').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(!$('#ownWish').value.trim()&&i===color)))
+  sync()
+  $('#plantPause').onclick=()=>{
+   if(!same(now,new Date())||JSON.stringify(source)!==JSON.stringify(read(now))){
+    alert('日期或待办已变化，请重新选择。');compose();return
+   }
+   const when=chosen.size?desired.date:null
+   if(when){
+    const check=plans(now).options.find(o=>same(o.date,when))
+    if(JSON.stringify(check)!==JSON.stringify(desired)){
+     alert('目标日安排有变化，请重新选择。');compose();return
+    }
+   }
+   const target=when?read(when):null
+   const flower={id:id(),wish:$('#ownWish').value.trim()||wishes[color],color,to:when?iso(when):'',moved:[]}
+   const next={...source,tasks:source.tasks.filter(t=>!chosen.has(t)),pauses:[...(source.pauses||[]),flower]}
+   for(const t of chosen){
+    const copy={...t,id:t.id||id()}
+    target.tasks.push(copy)
+    flower.moved.push({id:copy.id,at:source.tasks.indexOf(t),text:t.text})
+   }
+   if(!writePair(now,next,when,target))return
+   dialog.close();selectDay(now);schedule()
+   const dest=when&&Array.from($('#days').children).find(b=>b.dataset.date===key(when))
+   if(!reduced.matches)$('#days').scrollIntoView({block:'nearest'})
+   requestAnimationFrame(()=>{
+    bloom($('.selected'))
+    if(dest)travel(dest)
+    say(when?'送到'+fmt(when)+'啦。点今天的留白可以撤回。':'这朵花，专门为你开。')
+   })
+  }
+ }
+ function writePair(origin,a,dest,b){
+  const before=demoStore.getItem(key(origin))
+  try{
+   demoStore.setItem(key(origin),JSON.stringify(a))
+   if(dest)demoStore.setItem(key(dest),JSON.stringify(b))
+   return true
+  }catch{
+   if(before===null)demoStore.removeItem(key(origin))
+   else demoStore.setItem(key(origin),before)
+   alert('存储空间不足，这次改动未保存。请备份后清理空间。')
+   return false
+  }
+ }
+ function view(date){
+  layout(fmt(date)+'的留白花笺')
+  const flowers=entries(date)
+  for(const flower of flowers.slice().reverse()){
+   const card=document.createElement('div');card.className='bloomCard'
+   card.style.setProperty('--petal',colors[flower.color])
+   const wish=document.createElement('h4');wish.textContent='✿  '+flower.wish;card.append(wish)
+   dialog.append(card)
+   const dest=flower.to?new Date(flower.to+'T12:00:00'):null
+   let undo=true
+   if(dest){
+    const target=read(dest)
+    for(const rec of flower.moved){
+     const item=target.tasks.find(t=>t.id===rec.id)
+     const safe=item&&flexible(item)&&item.text===rec.text
+     if(!safe)undo=false
+     const row=document.createElement('p')
+     row.textContent=rec.text+' · '+(item?.done?'已完成':safe?'已移至 '+fmt(dest):'后来已调整')
+     card.append(row)
+    }
+    add(card,'查看 '+fmt(dest),()=>{dialog.close();selectDay(dest);$('article').scrollIntoView({block:'nearest'})})
+   }
+   if(undo)add(card,dest?'撤回这次调整':'移除这朵花',()=>{
+    const a=read(date),b=dest?read(dest):null
+    if(!a.pauses?.some(f=>f.id===flower.id))return view(date)
+    for(const rec of flower.moved.slice().sort((m,n)=>m.at-n.at)){
+     const index=b.tasks.findIndex(t=>t.id===rec.id&&flexible(t)&&t.text===rec.text)
+     if(index<0||a.tasks.some(t=>t.id===rec.id)){alert('待办已变化，没有撤回。');return view(date)}
+     a.tasks.splice(rec.at,0,b.tasks.splice(index,1)[0])
+    }
+    a.pauses=a.pauses.filter(f=>f.id!==flower.id)
+    if(!writePair(date,a,dest,b))return
+    dialog.close();render();schedule()
+   })
+   else card.insertAdjacentHTML('beforeend','<small>待办已有新变化，保留最新安排。</small>')
+  }
+  add(dialog,same(date,new Date())?'再给今天留一点时间':'给今天留一点时间',compose).className='pauseMore'
+ }
+ function monthly(ds,slot){
+  const items=ds.flatMap(d=>entries(d).map(f=>({d,f})))
+  if(!items.length)return
+  const heading=document.createElement('h4');heading.textContent='留白花枝 · '+items.length+' 朵'
+  const branch=document.createElement('div');branch.className='twig'
+  for(let start=0;start<items.length;start+=5){
+   const row=document.createElement('div')
+   row.className='sprig'
+   row.innerHTML='<svg viewBox="0 0 300 110" preserveAspectRatio="none" aria-hidden="true"><path d="M-5 78Q64 84 120 62T305 40" stroke="#ad7047" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M0 77Q62 83 120 61T305 39" stroke="#dfad73" stroke-width="1.6" fill="none"/></svg>'
+   const offsets=[77,72,54,44,40]
+   const svg=row.querySelector('svg')
+   for(const [j,{d,f}] of items.slice(start,start+5).entries()){
+    const x=28+j*61,upper=j%2===0,y=upper?24:71,stem=offsets[j]
+    const path=document.createElementNS('http://www.w3.org/2000/svg','g')
+    path.innerHTML='<path d="M'+(x-15)+' '+stem+' Q'+(x+9)+' '+(stem-7)+' '+x+' '+y+'" stroke="#8b643e" stroke-width="2" fill="none"/><path d="M'+x+' '+(y+9)+'q-22 3-25-9q17-5 25 9m0 1q17-14 24-4q-7 9-24 4" fill="#849b50"/>'
+    svg.append(path)
+    const label=fmt(d)+' · '+f.wish
+    const b=button(row,label,()=>{document.querySelector('#journal').close();view(d)})
+    b.style.left=x/3+'%'
+    b.style.top=(y-18)+'px'
+    b.style.setProperty('--petal',colors[f.color])
+    b.innerHTML='<svg viewBox="-20 -20 40 40" aria-hidden="true">'+Array.from({length:5},(_,n)=>'<ellipse cx="0" cy="-9" rx="7.8" ry="10" transform="rotate('+n*72+')" fill="currentColor" stroke="#fff7d8" stroke-width="1.1"/>').join('')+'<circle r="6" fill="#ffe59a"/><circle r="2.8" fill="#b87430"/></svg><span>'+d.getDate()+'日</span>'
+    b.title=label
+   }
+   branch.append(row)
+  }
+  const tip=document.createElement('small');tip.textContent='点花瓣，回看那天给自己留的时间。';branch.append(tip)
+  slot.before(heading,branch)
+ }
+ new MutationObserver(showBar).observe($('#days'),{childList:true})
+ window.addEventListener('mood-updated',e=>{
+  showBar()
+  if(messages[e.detail]&&same(day,new Date())){
+   bar.classList.add('beckon')
+   setTimeout(()=>bar.classList.remove('beckon'),2700)
+   if(read(day).tasks.some(flexible))say('想轻松一点吗？点「今天慢一点」，我陪你挑。')
+  }
+ })
+ window.addEventListener('storage',showBar)
+ showBar()
+ return {monthly,showBar}
 })()
 </script></body></html>
 
