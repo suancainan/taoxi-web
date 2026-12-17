@@ -476,6 +476,55 @@ header[data-period="夜深"] b:nth-of-type(odd){display:none}
 #orchard .orchTop button:focus-visible,#grove button:focus-visible{outline:2px solid #874531;outline-offset:1px}
 #grove button.ripeFruit:before{border-radius:45% 55% 49% 51% / 50% 49% 56% 50%}
 @media(max-width:350px){#twoPaths #slowDay small{font-size:10px}#twoPaths #slowDay{padding-inline:3px}#orchardBtn{padding:0 2px;gap:2px}}
+#pathEntry{grid-column:1/-1;background:linear-gradient(100deg,#f5ead3,#ffeadf,#f5ead3);border-radius:16px;font-size:13px;min-height:38px;color:#875537}
+#timePath{padding:12px 15px 19px;border-radius:24px;background:linear-gradient(#fff6e3,#fffcf6);color:#674734;max-height:90dvh;text-align:center;font-size:14px;overflow:auto}
+#timePath button{min-height:42px;padding:6px 9px;border-radius:15px;background:#f6ebda;font-size:14px}
+#timePath button:disabled{opacity:.4}
+#timePath button[aria-pressed=true],#timePath .mainPath{background:#a74f3e;color:white;box-shadow:0 3px 9px #a24c3733}
+#timePath .mainPath{width:100%}
+#timePath .plain,.pathBar button{background:none;color:#975443}
+.pathBar,.pathRow,#trailTabs,.pathRail{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.pathBar{font:600 19px serif;letter-spacing:3px;margin-bottom:7px}
+#timePath .pathBar button{font-size:22px;width:42px}
+#trailTabs{margin-bottom:14px}
+#trailTabs button{flex:1;padding:4px 0}
+#timePath p,#timePath small{display:block;line-height:1.8;white-space:pre-line;overflow-wrap:anywhere;margin:10px 0}
+#timePath h3{margin:14px 0 6px;font:600 17px serif}
+#timePath input,#timePath textarea{display:block;background:white;border-radius:14px;width:100%;margin:12px auto;accent-color:#af614d;color:inherit;font:16px/1.65 inherit;border:1px solid #ebdabe;padding:10px}
+#timePath textarea{height:160px;font-size:16px}
+#timePath input[type=range]{padding:0;height:32px}
+.skyChoices{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.pathRow{margin-top:10px}
+.pathRail{overflow:auto;position:relative;justify-content:flex-start;padding:6px 0 10px}
+.pathRail button{flex:none;white-space:pre;line-height:1.7}
+#timePath .paper{background:#fffdf6;text-align:left;box-shadow:inset 7px 0 13px #a16d3020,0 6px 16px #8b542414;padding:10px 15px 16px;border-radius:5px 18px 18px 5px;transform-origin:left center;animation:pathTurn .48s ease-out}
+#timePath .paper img{display:block;width:100%;max-height:30dvh;object-fit:contain;border-radius:12px}
+.pathScene{position:relative;overflow:hidden;border-radius:16px;aspect-ratio:2;background:linear-gradient(var(--tint),var(--tint)),url(meadow.webp) center 62%/cover;isolation:isolate}
+.pathScene svg{position:absolute;bottom:5%;height:48%;left:35%;animation:pathHop 3s infinite;transform-origin:center bottom}
+.pathScene.travelling svg{animation:pathWalk 1.5s ease-out both}
+.pathScene i{position:absolute;width:9px;height:6px;background:#ffd1c8;border-radius:100% 0;animation:pathDrift 5s linear infinite;top:-10%}
+.pathScene i.drop{height:20px;width:2px;background:#fff9;animation-duration:1s}
+.pathScene span{position:absolute;bottom:6%;left:52%;font-size:44px;color:#fff8dc;text-shadow:0 2px 6px #984128;animation:pathHop 2s infinite}
+.trailLight{position:absolute;inset:-25%;background:radial-gradient(circle at 35% 35%,#fff8cba8,transparent 34%);animation:pathGlow 6s ease infinite alternate}
+@keyframes pathGlow{to{transform:translateX(30%);opacity:.45}}
+@keyframes pathWalk{0%{transform:translateX(-180%) rotate(-12deg)}25%,65%{bottom:22%}45%,90%{bottom:5%}100%{transform:none}}
+@keyframes pathHop{40%,80%{transform:none}50%{transform:scale(1.07,.92)}62%{transform:translateY(-17%) rotate(7deg)}}
+@keyframes pathDrift{to{top:110%;transform:translateX(-32px) rotate(195deg)}}
+@keyframes pathTurn{from{opacity:.3;transform:perspective(700px) rotateY(-65deg)}}
+@media(prefers-reduced-motion:reduce){#timePath *{animation:none!important}}
+#timePath input[hidden]{display:none}
+#timePath input,#timePath textarea{font:inherit;font-size:16px;box-sizing:border-box}
+.pathScene svg{width:26%;left:37%;padding:0;filter:drop-shadow(0 3px 3px #613a2859)}
+.pathScene i{border:none}
+.pathScene::before,.pathScene::after{content:"";position:absolute;pointer-events:none;z-index:-1}
+.pathScene[data-sky="0"]::before,.pathScene[data-sky="4"]::before{width:11%;aspect-ratio:1;top:15%;left:20%;border-radius:100%;background:#fffccc;box-shadow:0 0 24px 10px #ffd073ad}
+.pathScene[data-sky="1"]::before{inset:0;background:linear-gradient(165deg,transparent 40%,#fffe 48%,transparent 50%);opacity:.38;animation:pathGlow 3s infinite alternate}
+.pathScene[data-sky="2"]::after{inset:0 0 auto;height:19%;background:repeating-linear-gradient(90deg,#603e34,#b47152 6%,#5d3e35 7%);clip-path:polygon(0 0,100% 0,100% 30%,70% 81%,50% 90%,30% 81%,0 30%);opacity:.85}
+.pathScene[data-sky="3"]::before{inset:0;background:linear-gradient(#403949bd,transparent);animation:pathGlow 2s infinite alternate}
+.pathScene[data-sky="4"]{--tint:#233369aa!important}
+.pathScene[data-sky="4"]::after{inset:71% 0 0;background:repeating-linear-gradient(#445b8dd9,#9eb1cbab 8%,#405682bf 14%);border-radius:50% 50% 0 0}
+.pathScene[data-sky="5"]::before{inset:-30%;background:radial-gradient(ellipse at 30% 60%,white,transparent 50%);animation:pathGlow 4s infinite alternate}
+@media(prefers-reduced-motion:reduce){#timePath *::before{animation:none!important}}
 </style>
 <body>
 <header><div id="light"></div><h1>桃溪小记</h1><span>一日一页，慢慢写。</span></header>
@@ -1427,7 +1476,7 @@ function report(){
  $('#exportAll').onclick=backup
 }
 function backup(){
- show('备份与恢复','<p>包含所有月份的日历、账本、附件、设置和小院。文件是明文，请妥善保管。只导入自己导出的文件。</p><label><input type="checkbox" id="privateData"> 备份包含私密周期记录</label><label><input type="checkbox" id="includeFacts"> 备份包含小兔的悄悄话</label><button id="downloadData" class="go">下载备份</button><label>从本机恢复<input type="file" accept=".json,application/json" id="importData"></label><p id="importMsg" role="status"></p>')
+ show('备份与恢复','<p>包含所有月份的日历、账本、附件、设置和小院。文件是明文，请妥善保管。只导入自己导出的文件。</p><label><input type="checkbox" id="privateData"> 备份包含私密周期记录</label><label><input type="checkbox" id="includeFacts"> 备份包含小兔的悄悄话</label><label><input type="checkbox" id="includeMail"> 备份包含时光信件（含未到期原文）</label><button id="downloadData" class="go">下载备份</button><label>从本机恢复<input type="file" accept=".json,application/json" id="importData"></label><p id="importMsg" role="status"></p>')
  const owned=k=>/^taoxi:\d{1,5}-\d{1,2}-\d{1,2}$/.test(k)||[dbKey,gardenKey,'taoxi.life.v1','taoxi.welcome.v1'].includes(k)
  const snapshot=()=>Object.fromEntries(Object.keys(demoStore).filter(owned).map(k=>[k,demoStore.getItem(k)]))
  $('#downloadData').onclick=()=>{
@@ -1441,6 +1490,12 @@ function backup(){
    }
    entries[dbKey]=JSON.stringify(records)
   }
+  const includeMail=$('#includeMail').checked
+  if(!includeMail&&entries[dbKey]){
+   const records=JSON.parse(entries[dbKey])
+   delete records.mail
+   entries[dbKey]=JSON.stringify(records)
+  }
   const includeFacts=$('#includeFacts').checked
   if(!includeFacts&&entries[dbKey]){
    const records=JSON.parse(entries[dbKey])
@@ -1448,7 +1503,7 @@ function backup(){
    entries[dbKey]=JSON.stringify(records)
   }
   const a=document.createElement('a')
-  a.href=URL.createObjectURL(new Blob([JSON.stringify({format:'taoxi-2',include,includeFacts,entries})],{type:'application/json'}))
+  a.href=URL.createObjectURL(new Blob([JSON.stringify({format:'taoxi-2',include,includeFacts,includeMail,entries})],{type:'application/json'}))
   a.download='桃溪小记-'+key(new Date()).slice(6)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
  }
  const msg=$('#importMsg')
@@ -1463,8 +1518,8 @@ function backup(){
   const dateKey=k=>/^taoxi:\d{1,5}-\d{1,2}-\d{1,2}$/.test(k)&&key(parse(k))===k
   try{
    valid(file.size<=18*1024*1024)
-   const {format,entries,include,includeFacts=true}=JSON.parse(await file.text())
-   valid(typeof includeFacts==='boolean'&&format==='taoxi-2'&&object(entries)&&typeof include==='boolean'&&entries[gardenKey])
+   const {format,entries,include,includeFacts=true,includeMail=false}=JSON.parse(await file.text())
+   valid(typeof includeMail==='boolean'&&typeof includeFacts==='boolean'&&format==='taoxi-2'&&object(entries)&&typeof include==='boolean'&&entries[gardenKey])
    for(const [k,raw] of Object.entries(entries)){
     valid(owned(k)&&text(raw))
     if(k==='taoxi.welcome.v1'){valid(raw==='1');continue}
@@ -1479,6 +1534,7 @@ function backup(){
       if(item.ledger!=null)valid(Array.isArray(item.ledger)&&item.ledger.every(r=>Number.isSafeInteger(r.cents)&&text(r.memo)&&integer(r.id)))
       if(item.cycle)valid(include&&['开始','经期中','结束'].includes(item.cycle.phase)&&text(item.cycle.memo))
      }
+     if(v.mail!=null)valid(includeMail&&Array.isArray(v.mail)&&v.mail.every(m=>object(m)&&dateKey(m.sent)&&dateKey(m.due)&&parse(m.sent)<parse(m.due)&&text(m.body)&&m.body.length<=1200&&typeof m.opened==='boolean'))
      if(v.orchard!=null){
       const o=v.orchard
       valid(object(o)&&object(o.fruits)&&object(o.facts)&&object(o.suppers))
@@ -1518,6 +1574,10 @@ function backup(){
    if(!msg.isConnected||!panel.open)return
    const before=snapshot()
    const old=load(),next=JSON.parse(entries[dbKey]||'{"pages":{}}')
+   if(!includeMail&&old.mail){
+    next.mail=old.mail
+    entries[dbKey]=JSON.stringify(next)
+   }
    if(!includeFacts&&old.orchard){
     next.orchard??={fruits:{},suppers:{}}
     next.orchard.facts=old.orchard.facts
@@ -1528,7 +1588,7 @@ function backup(){
     for(const [k,v] of Object.entries(old.pages))if(v.cycle)(next.pages[k]??={}).cycle=v.cycle
     entries[dbKey]=JSON.stringify(next)
    }
-   if(!confirm('将用备份替换当前日历、账本、附件、设置及小院。'+(include?'周期记录也会替换。':'原有周期记录保留。')+(includeFacts?'悄悄话也会替换。':'原有悄悄话保留。')+'建议先下载当前备份，确定恢复吗？'))return
+   if(!confirm('将用备份替换当前日历、账本、附件、设置及小院。'+(include?'周期记录也会替换。':'原有周期记录保留。')+(includeFacts?'悄悄话也会替换。':'原有悄悄话保留。')+(includeMail?'信件也会替换。':'原有信件保留。')+'建议先下载当前备份，确定恢复吗？'))return
    function replace(values){
     for(const k of Object.keys(demoStore).filter(owned))demoStore.removeItem(k)
     for(const [k,v] of Object.entries(values))demoStore.setItem(k,v)
@@ -1694,22 +1754,27 @@ function open(title,content){
  popup.querySelector('.cap button').onclick=()=>popup.close()
  if(!popup.open)popup.showModal()
 }
+window.recordSky=i=>{
+ const next=load()
+ if(i==null)delete next.moods[key(day)]
+ else next.moods[key(day)]=i
+ if(!save(next))return false
+ display();journal.refresh();pauseGarden.showBar()
+ if(i!=null)window.dispatchEvent(new CustomEvent('mood-updated',{detail:i}))
+ return true
+}
 $('#mood').onclick=()=>{
  open((day.getMonth()+1)+'月'+day.getDate()+'日的心情','<div id="feelings"></div>')
  moods.forEach(([name,face,act,line,pose],i)=>{
   const b=button($('#feelings'),name,()=>{
-   const next=load()
-   next.moods[key(day)]=i
-   if(!save(next))return
-   popup.close();display();respond(act,line,pose,i===0)
-   window.dispatchEvent(new CustomEvent('mood-updated',{detail:i}))
+   if(!window.recordSky(i))return
+   popup.close();respond(act,line,pose,i===0)
   })
   b.setAttribute('aria-pressed',state.moods[key(day)]===i)
   b.innerHTML='<span>'+face+'</span>'+name
  })
  if(state.moods[key(day)]!=null)button(popup,'清除心情',()=>{
-  const next=load();delete next.moods[key(day)]
-  if(save(next)){popup.close();display();pauseGarden.showBar()}
+  if(window.recordSky(null))popup.close()
  }).textContent='清除心情'
 }
 const petName=()=>state.profile?.name||'桃桃'
@@ -2679,6 +2744,210 @@ const pauseGarden=(()=>{
  setInterval(()=>{if(!document.hidden)sync()},15000)
  sync()
  return {sync,action,recall,routine}
+})()
+</script><script>;(()=>{
+ const titles=['内心天气','跨越时间的信','人生绘本','情绪旅行','时光回溯']
+ const skies=['晴光 · 开心','微风 · 平静','细雨 · 委屈','雷云 · 生气','暮雨 · 难过','薄雾 · 疲惫']
+ const places=['向阳坡','风铃谷','听雨亭','雷鸣峰','月光湖','云眠岛']
+ const words=['把这束光留给以后的你。','在溪边坐坐，听风把树叶翻一面。','有些话说不出口，也值得被听见。','先停一会儿，等雷声过去再决定。','今天我带了伞，我们慢慢走。','把没做完的事先放下，靠一靠吧。']
+ const palette=['#ffca4750','#b1f4eb38','#58789d77','#59456688','#293b798c','#f6f3ed88']
+ const date=k=>{const [y,m,d]=k.slice(6).split('-').map(Number);return new Date(y,m-1,d)}
+ const iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
+ const stamp=k=>iso(date(k)).replaceAll('-','.')
+ const moods=()=>JSON.parse(demoStore.getItem('taoxi.life.v1')||'{}').moods||{}
+ const arrived=m=>date(m.due)<=new Date()
+ const mail=()=>journal.load().mail||[]
+ const unread=()=>mail().filter(m=>arrived(m)&&!m.opened).length
+ const panel=document.createElement('dialog')
+ panel.id='timePath'
+ panel.setAttribute('aria-labelledby','pathTitle')
+ document.body.append(panel)
+ function put(parent,tag,str,cls=''){
+  const el=document.createElement(tag)
+  el.className=cls;el.textContent=str;parent.append(el);return el
+ }
+ function action(parent,str,fn,cls=''){
+  const b=button(parent,str,fn);b.textContent=str;b.className=cls;return b
+ }
+ const entry=action($('#twoPaths'),'时光小径',()=>show(unread()?1:0))
+ entry.id='pathEntry'
+ function badge(){
+  const n=unread()
+  entry.textContent=n?'✉　有 '+n+' 封信等你拆开　›':'✧　时光小径　·　天气、写信与回忆　›'
+ }
+ window.addEventListener('storage',e=>{if(e.key==='taoxi.journal.v1')badge()})
+ badge()
+ let today=key(new Date()),active,writing=false
+ function tick(){
+  if(key(new Date())===today)return
+  today=key(new Date());badge()
+  if(panel.open&&!writing)show(active)
+ }
+ setInterval(tick,30000);window.addEventListener('focus',tick)
+ function show(i){
+  active=i;writing=false
+  panel.innerHTML='<div class="pathBar"><strong id="pathTitle">时光小径</strong><button aria-label="关闭小径">×</button></div><div id="trailTabs"></div><div id="trailBody"></div>'
+  $('#timePath .pathBar button').onclick=()=>panel.close()
+  titles.forEach((t,j)=>{
+   const b=action($('#trailTabs'),t,()=>show(j))
+   b.textContent=['天气','信箱','绘本','旅行','回溯'][j]
+   b.setAttribute('aria-pressed',i===j)
+  })
+  if(!panel.open)panel.showModal()
+  panel.scrollTop=0
+  ;[weather,inbox,book,trip,rewind][i]($('#trailBody'))
+ }
+ function scene(root,i,kind=''){
+  const s=put(root,'div','','pathScene '+kind)
+  s.style.setProperty('--tint',palette[i]||'#ffd47826')
+  s.innerHTML='<div class="trailLight"></div><svg viewBox="0 0 100 96" aria-hidden="true"><ellipse cx="51" cy="89" rx="32" ry="5" fill="#53322244"/><g fill="#fff8ee" stroke="#985e45" stroke-width="2"><ellipse cx="50" cy="73" rx="21" ry="16"/><path d="M31 34Q9 2 27 4Q38 4 43 29L57 29Q67 -6 79 7Q85 14 69 35C100 70 51 81 23 65Q5 53 31 34Z"/><path d="M27 13L35 28M73 14L65 28" stroke="#f8aca1" stroke-width="6" stroke-linecap="round"/><path d="M33 66Q48 83 67 66L63 77Q47 87 33 73Z" fill="#eb8063"/></g><path d="M32 49v4m36-4v4" stroke="#582f26" stroke-width="5" stroke-linecap="round"/><path d="M46 55q4 6 8 0" stroke="#733b29" stroke-width="2" fill="none"/><path d="M24 57h6m40 0h6" stroke="#ffb2a1" stroke-width="6" stroke-linecap="round"/></svg>'
+  s.dataset.sky=i
+  if(kind==='post')put(s,'span','✉')
+  for(let j=0;j<15;j++){
+   const p=put(s,'i','')
+   p.style.left=(j*37%100)+'%';p.style.animationDelay=-j*.37+'s'
+   if([2,3,4].includes(i))p.className='drop'
+  }
+  return s
+ }
+ function weather(root){
+  const idx=moods()[key(day)]
+  scene(root,idx)
+  put(root,'h3','内心天气 · '+stamp(key(day)))
+  put(root,'p',words[idx]||'此刻的心里，是什么天气？点一下就记好。')
+  const grid=put(root,'div','','skyChoices')
+  skies.forEach((s,i)=>action(grid,s,()=>{if(window.recordSky(i))show(0)}).setAttribute('aria-pressed',idx===i))
+  if(idx!=null)action(root,'清除这天的心情',()=>{if(window.recordSky(null))show(0)},'plain')
+  put(root,'small','与日历的心情和月报同步，和小院的真实天气分开。')
+ }
+ let draft='',due=''
+ function inbox(root){
+  scene(root,1,'post')
+  put(root,'h3',titles[1])
+  action(root,draft?'继续写信':'写给未来的我',()=>compose(root),'mainPath')
+  put(root,'small','按本机日期解封，回来打开网页就能收信。信只保存在此浏览器，未加密。')
+  const letters=mail()
+  function change(j,fn){
+   if(JSON.stringify(mail()[j])!==JSON.stringify(letters[j])){
+    show(1);return false
+   }
+   return journal.update((p,db)=>fn(db.mail,j))
+  }
+  letters.map((m,j)=>({m,j})).sort((a,b)=>date(a.m.due)-date(b.m.due)).forEach(({m,j})=>{
+   const row=put(root,'div','','pathRow')
+   const label=stamp(m.due)+(arrived(m)?m.opened?' · 重读':' · 拆信':' · 等待开启')
+   if(arrived(m))action(row,label,()=>{
+    if(!change(j,(list,index)=>list[index].opened=true))return
+    badge();root.replaceChildren()
+    put(root,'h3',stamp(m.sent)+' 的我，写给你')
+    put(root,'p',m.body,'paper')
+    action(root,'回到信箱',()=>show(1))
+   })
+   else put(row,'span',label)
+   action(row,'删除',()=>{if(confirm('永久删除这封信吗？')&&change(j,(list,index)=>list.splice(index,1))){badge();show(1)}},'plain')
+  })
+ }
+ function compose(root){
+  writing=true;root.replaceChildren()
+  const d=new Date();d.setDate(d.getDate()+1)
+  put(root,'h3','写给未来的我')
+  const input=put(root,'textarea','')
+  input.placeholder='亲爱的我，等你读到这里……';input.maxLength=1200;input.value=draft
+  input.oninput=()=>draft=input.value
+  const label=put(root,'label','哪一天拆开？')
+  const picker=put(label,'input','')
+  picker.type='date';picker.min=iso(d);picker.value=due>=picker.min?due:picker.min
+  picker.oninput=()=>due=picker.value
+  const msg=put(root,'p','')
+  action(root,'封好这封信',()=>{
+   const target=new Date(picker.value+'T00:00:00')
+   if(!input.value.trim()||!(target>new Date())){msg.textContent='请写下内容，并选择明天或以后的日期。';return}
+   const letter={sent:key(new Date()),due:key(target),body:input.value.trim(),opened:false}
+   if(journal.update((p,db)=>(db.mail??=[]).push(letter))){
+    draft=due='';show(1);put($('#trailBody'),'p','已经封好，等风把它送到。')
+   }
+  },'mainPath')
+  action(root,'回到信箱',()=>show(1),'plain')
+ }
+ function records(){
+  const db=journal.load(),ms=moods(),fruit=db.orchard?.fruits||{}
+  const keys=new Set([...Object.keys(demoStore),...Object.keys(ms),...Object.keys(db.pages),...Object.keys(fruit),...Object.keys(db.orchard?.suppers||{})])
+  return [...keys].filter(k=>/^taoxi:\d+-\d+-\d+$/.test(k)&&date(k)<=new Date()).sort((a,b)=>date(a)-date(b)).map(k=>{
+   const r=read(date(k)),photo=db.pages[k]?.photo,i=ms[k],meal=db.orchard?.suppers?.[k]
+   const lines=[r.special,fruit[k],r.note,...r.tasks.filter(t=>t.done).map(t=>'✓ '+t.text),meal&&'和小兔吃了'+meal,...(r.pauses||[]).map(f=>f.wish),db.pages[k]?.audio&&'留下了一段声音'].filter(Boolean)
+   return {k,i,photo,lines}
+  }).filter(r=>r.lines.length||r.photo||r.i!=null)
+ }
+ function visit(root,r){
+  action(root,'回到这一天',()=>{panel.close();selectDay(date(r.k))},'plain')
+ }
+ function empty(root){
+  scene(root,0)
+  put(root,'p','小径还没有脚印。给今天选个心情，留下第一站吧。')
+  action(root,'记录今天',()=>{selectDay(new Date());show(0)},'mainPath')
+ }
+ function book(root){
+  const pages=records()
+  if(!pages.length)return empty(root)
+  function turn(n){
+   root.replaceChildren()
+   const r=pages[n],page=put(root,'div','','paper')
+   put(page,'small','人生绘本　·　第 '+(n+1)+' / '+pages.length+' 页')
+   if(r.photo){const img=put(page,'img','');img.src=r.photo;img.alt='这一天的照片'}
+   else scene(page,r.i)
+   put(page,'h3',stamp(r.k)+'　'+(skies[r.i]||''))
+   put(page,'p',r.lines.join('\n')||words[r.i]||'把这一天夹进书里。')
+   const row=put(root,'div','','pathRow')
+   action(row,'上一页',()=>turn(n-1)).disabled=n===0
+   visit(row,r)
+   action(row,'下一页',()=>turn(n+1)).disabled=n===pages.length-1
+   panel.scrollTop=0
+  }
+  const current=pages.findIndex(r=>r.k===key(day))
+  turn(current<0?pages.length-1:current)
+ }
+ function trip(root){
+  const stops=records().filter(r=>r.i!=null)
+  if(!stops.length)return empty(root)
+  function land(n){
+   root.replaceChildren()
+   const r=stops[n]
+   scene(root,r.i,'travelling')
+   put(root,'h3','情绪旅行 · '+places[r.i])
+   put(root,'p',stamp(r.k)+'　'+skies[r.i]+'\n'+words[r.i])
+   put(root,'small','第 '+(n+1)+' / '+stops.length+' 站　·　点日期换站')
+   const rail=put(root,'div','','pathRail')
+   stops.forEach((t,j)=>{
+    const b=action(rail,stamp(t.k)+places[t.i],()=>land(j))
+    b.textContent=stamp(t.k).slice(5)+'\n'+places[t.i];b.style.borderBottom='4px solid '+palette[t.i].slice(0,7)
+    b.setAttribute('aria-pressed',n===j)
+    if(n===j)rail.scrollLeft=b.offsetLeft-rail.clientWidth/2+36
+   })
+   visit(root,r)
+  }
+  const current=stops.findIndex(r=>r.k===key(day))
+  land(current<0?stops.length-1:current)
+ }
+ function rewind(root){
+  const days=records().reverse()
+  if(!days.length)return empty(root)
+  let n=days.findIndex(r=>stamp(r.k).slice(5)===stamp(key(day)).slice(5)&&date(r.k)<date(key(day)))
+  if(n<0)n=days.length>1?1:0
+  put(root,'h3',days.length===1?'时光回溯 · 第一段回忆':'时光回溯 · 拖动找回那一天')
+  const slider=put(root,'input','')
+  slider.type='range';slider.min=0;slider.max=days.length-1;slider.value=days.length-1-n;slider.setAttribute('aria-label','回溯日期')
+  const card=put(root,'div','')
+  function draw(){
+   const r=days[days.length-1-slider.value]
+   card.replaceChildren()
+   scene(card,r.i)
+   put(card,'h3',stamp(r.k)+'　'+(skies[r.i]||''))
+   put(card,'p',r.lines.join('\n')||words[r.i]||'这一天有一张照片。')
+   visit(card,r)
+  }
+  slider.hidden=days.length===1;slider.oninput=draw;draw()
+  if(days.length>1)action(root,'再遇一个日子',()=>{slider.value=(+slider.value+1+Math.floor(Math.random()*(days.length-1)))%days.length;draw()})
+ }
 })()
 </script></body></html>
 
