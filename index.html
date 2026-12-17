@@ -625,9 +625,22 @@ nav button,#journalBar button,#homeDock button{color:#526c61}
 #homeSheet .jhead button,#timePath button,#petPicker .jhead button{background:#edf1e9;color:#455e51}
 #timePath button[aria-pressed=true],#timePath .mainPath{background:#507669;box-shadow:none}
 #animalGrid button{min-height:62px}
-#rabbit[data-kind="5"] .arms>ellipse{display:none}
-#rabbit:is([data-kind="9"],[data-kind="13"]) .arms>ellipse{ry:14px;rx:10px}
+svg[data-species="5"] .arms>ellipse{display:none}
+svg:is([data-species="9"],[data-species="13"]) .arms>ellipse{ry:14px;rx:10px}
 @media(prefers-reduced-motion:no-preference){#animalGrid button:active{transform:translateY(-3px)}}
+#animalGrid small{display:block;font-size:clamp(10px,2.8vw,12px);color:#66776d;line-height:1.5;margin-top:2px}
+#animalGrid button{font-weight:500;background:radial-gradient(ellipse at 50% 30%,#fffefa,#f1f0e9)}
+#animalGrid button[aria-pressed=true]{background:linear-gradient(#edf6ea,#d7ebdf)}
+#animalGrid svg{transform:scale(1.09)}
+#rabbit .token{pointer-events:none;filter:drop-shadow(0 2px 2px #84552b44)}
+svg[data-species="2"] .arms>ellipse:last-child{transform-origin:114px 133px;transform:rotate(-29deg)}
+#rabbit .arms{transform-origin:88px 132px}
+svg[data-species="13"] .arms>ellipse{rx:13px;ry:21px}
+svg[data-species="13"] .arms>ellipse:first-of-type{transform:translate(-16px,-1px) rotate(34deg);transform-origin:62px 133px}
+svg[data-species="13"] .arms>ellipse:last-of-type{transform:translate(16px,-1px) rotate(-34deg);transform-origin:114px 133px}
+svg[data-species="9"] .arms>ellipse:first-of-type{transform-origin:62px 133px;transform:translateX(-14px)}
+svg[data-species="9"] .arms>ellipse:last-of-type{transform-origin:114px 133px;transform:translateX(14px)}
+#rabbit .fineLines,#rabbit .chestDetail{pointer-events:none}
 </style>
 <body>
 <header><div id="light"></div><h1>桃溪小记</h1><span>一日一页，慢慢写。</span></header>
@@ -1826,6 +1839,7 @@ function respond(act,line,pose,celebrate=false){
   hero.dataset.act=window.orchard?.action()||context().act
  },8000)
 }
+window.petArrival=line=>respond('signature',line,'play')
 const min=s=>Number(s.slice(0,2))*60+Number(s.slice(3))
 function shift(now){
  const {days,start,end,pay}=state.prefs
@@ -1876,7 +1890,7 @@ $('#mood').onclick=()=>{
  moods.forEach(([name,face,act,line,pose],i)=>{
   const b=button($('#feelings'),name,()=>{
    if(!window.recordSky(i))return
-   popup.close();respond(act,line,pose,i===0)
+   popup.close();respond(act,i===5?petPlay.daily(1):line,pose,i===0)
   })
   b.setAttribute('aria-pressed',state.moods[key(day)]===i)
   b.innerHTML='<span>'+face+'</span>'+name
@@ -2017,7 +2031,7 @@ window.addEventListener('taoxi-complete',e=>{
  if(!save(next))return
  display()
  tell('完成一件小事，桃币 +5！')
- respond('gift','做得好！去给小院挑件装饰吧。','joy',true)
+ respond('gift',petPlay.daily(0),'joy',true)
  const from=document.querySelector('.task .done')?.getBoundingClientRect(),to=$('#homeDock button:last-child').getBoundingClientRect()
  if(!from||reduced.matches)return
  for(let n=0;n<5;n++){
@@ -2097,10 +2111,6 @@ window.addEventListener('storage',e=>{if(e.key===storeKey){state=load();display(
 document.addEventListener('visibilitychange',tick)
 setInterval(tick,5000)
 const phrases={
- ear:['嘘，我听见小溪在咕噜咕噜唱歌。','左耳接收烦恼，右耳送出好心情！','耳朵有点痒，再摸一下就好。','听见了，你偷偷叫我的名字啦。','小青鸟说，明天还来找我们玩。','这对耳朵只借给你，想说什么都行。'],
- cheek:['脸颊是软的，今天的心情也是。','你发现我的小酒窝了吗？','蹭一下，再蹭一下。','这边的腮帮子藏了一颗糖。','闭上眼，送你一个桃花味的吻。','偷偷告诉你，我也正想你呢。'],
- paw:['击个掌！刚才那件事你做得真好。','我洗过爪爪了，可以牵手啦。','小肚子咕噜响，想吃萝卜饼了。','给你一颗刚晒暖的小石头。','这双小爪子今天也能帮你。','挠痒痒犯规！我都快笑倒啦。'],
- hug:['抱紧啦，等你想松手再松手。','靠过来，今天可以不用那么坚强。','把没说出口的话留在这个抱抱里吧。','你抱我的时候，我也在抱着你。','先在我这里躲一会儿吧。'],
  work:['忙完手上这一件，就去窗边看一眼吧。','我帮你守着小院，你慢慢来。','给今天留一点空白也很棒。'],
  free:['下班后的时间，也分一点给自己吧。','今天想听溪水，还是想和我一起发呆？','小院的灯一直给你留着。']
 }
@@ -2123,18 +2133,16 @@ function touchTalk(zone){
  if(read(now).tasks.length&&read(now).tasks.every(t=>t.done))special.push('今天的待办全部打勾啦！来击掌。')
  special.push(...c.lines,...phrases[s.active?'work':'free'],petName()+'在呢，有什么想和我说的？')
  const topic=zone!=='hug'&&++counts[zone]%3===0
- const line=(zone!=='hug'&&window.orchard?.recall())||(topic&&pick(special))||(zone==='ear'&&['5','9','13'].includes(rabbit.dataset.kind)&&pick(['头顶痒痒的，再摸一下吧。','听见啦，我就在这里。','今天的风真温柔呀。']))||pick(phrases[zone])||pick(special)||petName()+'在呢。'
+ const line=(zone!=='hug'&&window.orchard?.recall())||(topic&&pick(special))||petPlay.reply(zone)
  history.unshift(line)
  if(history.length>9)history.pop()
  const [act,pose]=zone==='hug'?['bouquet','calm']:zone==='ear'?['book','stretch']:zone==='paw'?['tea','joy']:['bouquet','joy']
- respond(act,line,pose,zone!=='ear')
+ respond(zone==='hug'?act:'signature',line,zone==='hug'?pose:'play')
  if(zone==='hug'){
   const arms=rabbit.querySelectorAll('.arms > ellipse')
   arms.forEach((el,i)=>motion(el,[{transform:'none'},{transform:'translate('+(i?-15:15)+'px,-9px)',offset:.28},{transform:'translate('+(i?-15:15)+'px,-9px)',offset:.8},{transform:'none'}],1900))
  }
- const part=rabbit.querySelector(zone==='ear'?(rabbit.dataset.kind==='3'?'.ear':'.animalCrown'):'.hop')
- const move=zone==='ear'?'rotate(-29deg)':zone==='hug'?'scale(1.06) translateY(3px)':zone==='cheek'?'rotate(7deg)':'translateY(-11px)'
- motion(part,[{transform:'none'},{transform:move,offset:.45},{transform:'none'}],zone==='hug'?1200:510)
+ petPlay.perform(zone)
 }
 rabbit.addEventListener('pointerdown',e=>{
  if(!e.isPrimary||e.button!==0)return
@@ -2643,7 +2651,7 @@ const pauseGarden=(()=>{
   mini.dataset.act=r.act
   mini.dataset.season=context().season
   const art=rabbit.querySelector('svg').cloneNode(true)
-  art.querySelector('defs').remove()
+  art.querySelectorAll('defs,.token').forEach(n=>n.remove())
   art.querySelectorAll('[id]').forEach(node=>node.removeAttribute('id'))
   mini.append(art)
   $('#miniYard span').textContent=r.caption+' · '+r.title
@@ -2925,7 +2933,7 @@ const pauseGarden=(()=>{
   const idx=moods()[key(day)]
   scene(root,idx)
   put(root,'h3','内心天气 · '+stamp(key(day)))
-  put(root,'p',words[idx]||'此刻的心里，是什么天气？点一下就记好。')
+  put(root,'p',(idx===5?petPlay.daily(1):words[idx])||'此刻的心里，是什么天气？点一下就记好。')
   const grid=put(root,'div','','skyChoices')
   skies.forEach((s,i)=>action(grid,s,()=>{if(window.recordSky(i))show(0)}).setAttribute('aria-pressed',idx===i))
   if(idx!=null)action(root,'清除这天的心情',()=>{if(window.recordSky(null))show(0)},'plain')
@@ -3208,6 +3216,7 @@ const pauseGarden=(()=>{
  const light=t=>t.match(/../g).map(v=>Math.round(parseInt(v,16)*.63+94).toString(16).padStart(2,'0')).join('')
  tones.forEach((tone,i)=>defs.insertAdjacentHTML('beforeend','<radialGradient id="coat'+i+'" cx=".4" cy=".3" r=".74"><stop stop-color="#'+light(tone)+'"/><stop offset=".76" stop-color="#'+tone+'"/><stop offset="1" stop-color="#ac6848"/></radialGradient>'))
  const coat=i=>'url(#coat'+i+')'
+ defs.insertAdjacentHTML('beforeend','<g id="littleHoof">'+oval(0,0,15,18,cream)+path('M-14 2Q0 -2 14 2Q15 18 0 18Q-15 18 -14 2','#704c43')+stroke('M0 4v9','#be9680',1.8)+'</g>')
  const head=rabbit.querySelector('.head')
  const original=Array.from(head.children).slice(0,3)
  const nose=Array.from(head.children).slice(7,9)
@@ -3246,7 +3255,7 @@ const pauseGarden=(()=>{
     shape=oval(89,84,62,41,fur)+oval(89,84,62,41,coat(i))
     crown=path('M68 54Q61 28 88 24Q114 28 111 55Z','#6ba062')
     mark=oval(89,105,46,19,'#f7ecb5')+pair(oval(79,57,5,7,'#629461'))
-    snout=stroke('M88 99v10l-5 6m5-6 5 6','#db665f',3)
+    snout=''
     back=stroke('M76 147Q155 171 159 106Q176 160 88 160H54Q20 159 42 141',fur,17);break
    case 6:
     crown=pair(path('M51 60Q27 31 46 15Q69 34 64 55',dark)+path('M51 48L45 25L59 43',rose))
@@ -3281,37 +3290,205 @@ const pauseGarden=(()=>{
   }
   return {face:'<g class="animalCrown">'+crown+'</g>'+shape+mark+snout,back}
  }
+ // 每行依次是性格、招牌动作、登场、摸头、脸颊、手心、拥抱。竖线分隔轮换台词。
+ const roles=[
+ ['细心收藏家','藏松果','嘘，给你看我的秘密粮仓。','耳朵动一下，就能听见松子落地。|我听见你回来的脚步啦。','左边藏松子，右边留给你的糖。|别挤呀，瓜子要滚出来啦！','摊开手，这颗最大的归你。|我数过两遍啦，一人一半。','口袋虽小，装得下你的烦恼。|挨着我，听听小小的心跳。'],
+ ['踏实园丁','点头摇铃','田埂我走过了，路很平。','扶稳我的角，慢慢走。|帽檐上又落了颗露珠。','草尖蹭脸啦，痒不痒？|我嚼得慢，你也不用赶。','叮当，今天这一垄归我。|种子埋下去，就给它一点时间。','我站得很稳，尽管靠。|歇够了，我们再一起走。'],
+ ['直率小队长','出爪击掌','巡山回来！没发现烦心事。','王字要被你揉歪啦！|报告，前方适合打个盹。','胡须往上翘，就是我在笑。|谁说队长不能撒娇？','看准了，和我击掌！|伸个懒腰，下一步我陪你。','今天换你当队长，我守着你。|不想逞强的时候，躲我身后。'],
+ ['温柔花匠','捧花轻跳','挑了最香的一枝，送给你。','左耳听你说，右耳听花开。|花瓣落在耳朵尖啦。','蹭一点桃花香给你。|你的手心比春风还暖。','手伸过来，接一场花雨。|这朵花开得正好，夹进日记吧。','耳朵垂下来，给你挡挡风。|抱一会儿，等心里也暖起来。'],
+ ['浪漫造梦家','腾云逐珠','借了半朵云，载你去兜风。','龙角刚接住一粒星光。|想去云的哪一边？','胡须一卷，月亮就弯了。|你脸上沾着一点晚霞。','接好，这是云里捞的明珠。|看我把雾气吹成小船。','把你裹进一朵松软的云。|雷声交给我，你只管做梦。'],
+ ['安静观察家','盘身吐信','石头晒暖了，来坐。','草丛动了。嗯，是风。|我在听叶子落地。','凉凉的，正好给你降温。|嘶，闻到薄荷了。','绕一圈，再慢慢松开。|指尖有雨的味道。','我不问，陪你静一会儿。|把肩膀松开，像我这样。'],
+ ['自在旅行家','扬蹄踏风','走呀，绕过山就能看见海。','把鬃毛往后梳，准备出发！|风从东边来，去追吗？','我把一路的风都带回来啦。|那片草地闻起来像青苹果。','哒哒，跟着我的拍子走。|下一站由你挑！','今天不赶路，陪你看日落。|缰绳松一松，慢下来也好。'],
+ ['慢性子织工','摇落绒球','小毯子织好啦，要试试吗？','卷卷里还藏着一团云。|轻一点，线头快找到了。','捏一下，软得像刚晒好的被子。|这边是最暖的一小团。','拉住线头，我们织一片晚霞。|数到第三针，就歇一会儿。','给你盖好，脚尖也不许着凉。|睡不着就数我头上的卷卷。'],
+ ['顽皮魔术师','抛接桃子','猜猜桃子藏在哪只手？','别翻头发，秘密要露馅了。|脑袋一转，又有新点子！','你笑了！这回算我赢。|这边鼓鼓的？我才没偷吃。','看好啦，桃子飞起来喽！|接住！咦，怎么又回我手里？','今天不捣蛋，给你抱个够。|我把坏心情变没啦，瞧！'],
+ ['元气报时员','扑翅啄米','叽！今天也准时来见你。','冠冠梳直了，精神！|小小声报时，叽。','脸颊热乎乎，像刚出炉的米糕。|叽叽，你也来晒太阳啦。','一粒，两粒，啄到金色小米！|拍拍翅膀，起来走两步？','缩进你手心，刚刚好。|我把攒的太阳分你一半。'],
+ ['热情守候者','摇尾递球','你回来啦！球我一直留着呢。','从巷口就听见你啦！|再摸一下，尾巴快摇飞了。','闻一闻，是你熟悉的味道。|蹭蹭，欢迎回家！','球叼回来啦，再玩一回？|把手给我，我会握手！','今天也最喜欢你了。|把下巴搁你肩上，陪你发呆。'],
+ ['知足美食家','仰头吹泡','刚蒸好一笼甜甜的梦。','哼哼，午睡时间到了吗？|枕头已经拍松啦。','脸颊像不像糯米团？|别捏啦，馅儿要漏了！','噗，吹一个桃子味的泡泡。|忙完这件，记得好好吃饭。','抱紧一点，热乎乎的。|先歇五分钟，梦里有点心。'],
+ ['害羞守护者','抖鬃轻吼','咳，我练了一声很小的吼。','鬃毛梳顺了，勇气也回来啦。|那撮翘起来的，帮我按按。','别盯着看，脸会红的。|我才没害羞，是太阳太暖。','嗷呜！这一声给你壮胆。|我先迈一步，你跟在后面。','我也有点怕，抱着就好了。|今晚守门的事，交给我。'],
+ ['好奇歌手','振翅唱和','啾，刚学会一段溪水的调子。','头顶这根羽毛会指风向。|听，竹林在给我伴奏。','啾啾，你哼的歌我记住啦。|脸上沾了松花粉吗？','啾，啾啾！下一句你来唱。|翅膀扇两下，送你一阵凉风。','停在你肩上，小声唱给你听。|把翅膀收好，挨着你睡。']
+ ]
+ const turns=new Map()
+ function reply(zone){
+  const i=+rabbit.dataset.kind,k=i+zone
+  const lines=roles[i][{ear:3,cheek:4,paw:5,hug:6}[zone]].split('|')
+  const n=turns.get(k)||0
+  turns.set(k,n+1)
+  return lines[n%lines.length]
+ }
+ // 脸部细线和材质，图鉴与活动角色共用。
+ const goldLine='#d4974c',ivory='#fff7df'
+ const hair=(d,c)=>stroke(d,c,1.8)
+ const flecks=pair(oval(48,95,2,1.2,ivory)+oval(54,98,1.4,1,ivory))
+ const curls=(x,y,c)=>hair('M'+x+' '+y+'q-10 -7 -15 2t9 12q9 0 7 -8t-9 -1',c)
+ const faceArt=[
+  pair(hair('M25 47q1 -15 16 -16M41 56q-8 -10 4 -14',ivory))+pair(stroke('M39 69l7 -5m-1 7 5 -4','#69647d',2)),
+  pair(hair('M42 34l8 -4m-4 10 8 -4',ivory))+oval(79,49,6,4,'#694339')+hair('M76 94q9 -4 19 -1',ivory),
+  pair(stroke('M51 73q8 -6 16 -3','#7b4d34',3)+hair('M47 107l-18 6m19 -2-13 8',cream))+hair('M76 48h25M80 55h17',ink),
+  pair(hair('M46 71q5 -9 11 -11M49 73l5 -5',ivory))+pair(hair('M41 99l-17 3m19 2-12 6','#ce9880'))+path('M79 54Q87 44 97 50L90 55L94 50Z','#efcfa6'),
+  pair(hair('M33 52l10 9m-6 -9 10 7M43 74q-5 -6 1 -10m1 13q-3 -6 3 -9',ivory))+path('M89 32L96 42L89 51L82 42Z','#ffda8d')+oval(88,40,2,3,ivory),
+  Array.from({length:7},(_,j)=>hair('M'+(51+j*10)+' '+(55+Math.abs(j-3)*3)+'q5 9 10 0','#eceeac')).join('')+pair(oval(46,82,4,2,'#79a459')),
+  hair('M56 52Q73 30 97 36Q84 39 84 55M97 43l14 -6','#df9567')+pair(hair('M44 69l6 3m-4 -9 7 4',cream))+hair('M73 108q15 7 30 0','#c18a6d'),
+  [44,66,88,110,132].map((x,j)=>curls(x+7,40+Math.abs(j-2)*4,'#dfbf97')).join('')+pair(curls(36,91,'#edcfa4')),
+  pair(hair('M26 47q6 -15 19 -11M45 82q0 -9 10 -14',ivory))+hair('M80 31q16 3 10 15q14 -6 9 -15','#edb778'),
+  pair(hair('M40 72l8 -8m-4 10 9 -7M51 106l6 3',ivory))+hair('M76 33l2 -5m10 0 3 -8m9 12 4 -5','#ffa890'),
+  pair(hair('M30 68q-11 24 -4 28M36 76l-5 13','#d39065'))+pair(oval(64,69,7,3,cream))+oval(89,93,6,4,ink)+oval(87,92,2,1,ivory),
+  pair(hair('M38 43l3 -10 11 7','#ffdec8')+oval(50,88,4,2,ivory))+hair('M75 96q10 -9 24 -3',cream)+hair('M80 116q8 4 16 0','#bc615b'),
+  Array.from({length:18},(_,j)=>'<g transform="rotate('+20*j+' 89 78)">'+hair('M82 14Q75 24 84 32','#f1a45f')+hair('M90 12Q83 18 90 25','#ffcb7e')+'</g>').join('')+pair(hair('M51 73q8 -7 16 -3','#aa6735')),
+  pair(hair('M46 66Q53 54 73 51M55 66Q66 57 74 57M48 90l-9 4m16 0-10 5','#a2b8c1'))+hair('M79 41L69 31L88 41L84 25L96 40','#778c9e')
+ ]
+ function texture(i){
+  const rim=pair(hair('M38 77q4 -10 10 -15M35 84l2 -4',ivory))
+  const brows=pair(hair('M58 73q4 -4 9 -2','#7d4b3f'))
+  return (i===2||i===12||i===13?'':'<g opacity=".52">'+brows+'</g>')+faceArt[i]+flecks+'<g opacity=".36">'+rim+'</g>'
+ }
+ const detail=svgGroup(head,'fineLines',head.querySelector('.eyes'))
+ const chest=svgGroup(hop,'chestDetail',hop.querySelector('.breath'))
+ function finish(i){
+  detail.innerHTML=texture(i)+(i===5?'<g class="flick" style="transform-origin:88px 99px">'+stroke('M88 99v10l-5 6m5-6 5 6','#db665f',3)+'</g>':'')
+  const c=['#697d87','#658274','#537774','#d78085','#387d77','#819245','#a45a41','#a695bd','#d88450','#75a591','#677da3','#c76b82','#9f5840','#526778'][i]
+  chest.innerHTML=oval(89,146,26,18,cream)+path('M53 126Q89 137 125 126Q111 145 88 149Q67 144 53 126',c)+hair('M60 132Q88 153 118 132',ivory)+oval(89,144,5,5,'#dfad59')+oval(88,142,2,1.5,ivory)
+  if(i===5)chest.innerHTML=stroke('M48 144Q60 160 124 149Q149 144 128 135','#87b15b',16)+hair('M49 142Q60 154 115 147','#e3ef9a')
+  if([9,13].includes(i))chest.innerHTML+=pair(hair('M72 150l6 4 7 -4M78 158l5 2',goldLine))
+ }
+ // 各自的招牌动作：主体、局部关节和道具独立运动。
+ const star=path('M0 -10L3 -3L10 0L3 3L0 10L-3 3L-10 0L-3 -3Z','#ffd36a')
+ const tokens=[
+  oval(0,0,9,12,'#a75630')+path('M-11 -3Q-12 -18 0 -12Q14 -15 11 -3Z',goldLine)+hair('M-4 -1l1 7M0 -11l3 -6',cream),
+  path('M-10 6Q-8 -15 0 -11Q9 -12 10 6Z',gold)+oval(0,7,11,3,goldLine)+oval(0,10,3,3,ink)+hair('M-4 0l2 -6',ivory),
+  oval(0,4,10,8,rose)+[-9,0,9].map(x=>oval(x,-6+Math.abs(x)/3,3.6,5,rose)).join(''),
+  '<use href="#flower"/>',
+  oval(0,0,12,12,'#75dfd2')+oval(-3,-3,7,7,ivory)+star,
+  path('M-14 7Q-14 -12 14 -9Q11 13 -14 7','#619966')+hair('M-15 9L8 -5',cream),
+  path('M-20 0Q-9 -14 15 -6L-3 -2L21 0Q2 4 -20 0',ivory),
+  oval(0,0,13,13,'#fcdfca')+curls(4,-6,'#d79687')+hair('M-9 8Q0 15 20 8',ivory),
+  path('M0 -8C-21 -24 -17 9 0 14C18 8 19 -18 0 -8','#f28c86')+path('M0 -6Q0 -20 14 -18Q13 -8 0 -6','#629965')+hair('M0 -6q7 4 2 10',cream),
+  oval(0,0,4,6,gold)+oval(-7,6,3,4,goldLine)+oval(9,3,4,5,'#ffd875'),
+  oval(0,0,13,13,'#ce6650')+stroke('M-11 -6Q0 2 11 -6M0 -12V12',cream,3),
+  '<circle r="16" fill="#ffe9f466" stroke="#fff" stroke-width="2"/>'+stroke('M-11 -4q2 -6 8 -7',ivory,3),
+  star+hair('M-12 -4l-8 -6M-14 2h-9M-11 8l-7 7',gold),
+  oval(-5,7,6,4,'#486475')+stroke('M0 6V-12L9 -7','#486475',3)
+ ]
+ const moves=[
+  ['.arms','translate(0,-20px)','translate(-15px,-9px)','rotate(-5deg)'],
+  ['.head','rotate(9deg) translateY(6px)','rotate(-7deg)','translateY(7px)'],
+  ['.arms > ellipse:last-child','translate(12px,-24px) scale(1.28)','translate(12px,-28px)','rotate(-7deg)'],
+  ['.ear','rotate(20deg)','rotate(-18deg)','translateY(-13px)'],
+  ['.animalTail','rotate(-23deg)','rotate(14deg)','translate(10px,-14px) rotate(6deg)'],
+  ['.animalTail','scaleX(.75)','scaleX(1.1)','skewX(-10deg)'],
+  ['.hop > use','translate(-4px,-20px)','translate(8px,-8px)','rotate(-9deg) translateY(-7px)'],
+  ['.head','rotate(-14deg)','rotate(10deg)','scale(.96,1.04)'],
+  ['.arms','translateY(-17px) rotate(-6deg)','translateY(3px)','rotate(9deg)'],
+  ['.head','translateY(16px) rotate(11deg)','translateY(-2px)','scale(1.04,.92)'],
+  ['.animalTail','rotate(-36deg)','rotate(12deg)','rotate(-6deg)'],
+  ['.head','translateY(-7px) rotate(-6deg)','scale(1.06,.97)','translateY(-4px)'],
+  ['.animalCrown','rotate(-12deg) scale(1.05)','rotate(12deg)','scale(1.07)'],
+  ['.arms','translateY(-13px) scaleX(1.36)','translateY(3px)','translateY(-11px) rotate(-6deg)']
+ ]
+ const routes=[
+  [90,133,63,94,39,104],[89,145,109,144,72,144],[116,127,148,90,150,81],[70,132,37,77,29,31],
+  [38,105,85,26,152,65],[149,131,152,96,127,107],[49,152,29,127,13,140],[124,51,148,68,153,137],
+  [58,128,89,16,128,128],[119,154,116,131,102,107],[142,130,163,84,110,106],[88,108,53,84,22,24],
+  [89,101,146,88,156,76],[89,91,150,68,160,23]
+ ]
+ let active=[]
+ function stop(){
+  active.forEach(a=>a.cancel());active=[]
+  hop.querySelectorAll('.token').forEach(n=>n.remove())
+ }
+ function perform(zone){
+  stop()
+  const i=+rabbit.dataset.kind
+  if(reduced.matches)return
+  function play(el,frames,duration,iterations=1){
+   active.push(el.animate(frames,{duration,iterations,easing:'ease-in-out'}))
+  }
+  const [part,a,b,body]=moves[i]
+  if(zone==='cheek'||zone==='hello'){
+   const eyes=head.querySelector('.eyes')
+   play(eyes,[{transform:'scaleY(1)'},{transform:'scaleY(.12)'},{transform:'scaleY(1)'}],240)
+  }
+  if(zone!=='hug'&&[9,13].includes(i)){
+   rabbit.querySelectorAll('.arms > ellipse').forEach((el,index)=>{
+    const sign=index?1:-1
+    play(el,[{transform:'translateX('+sign*12+'px)'},{transform:'translate('+sign*26+'px,-18px) rotate('+sign*64+'deg)'},{transform:'translateX('+sign*12+'px)'}],420,4)
+   })
+  }
+  const target=hop.querySelector(part)
+  const repeat=[9,10,12,13].includes(i)?4:2
+  if(i===5){
+   const tongue=head.querySelector('.fineLines .flick')
+   play(tongue,[{transform:'scaleY(.05)'},{transform:'scaleY(1.25)'},{transform:'scaleY(.05)'}],430,4)
+  }
+  if(i===6)play(target,[{transform:'translate(54px,149px) rotate(-26deg)'},{transform:'translate(48px,124px) rotate(-42deg)'},{transform:'translate(54px,149px) rotate(-26deg)'}],780,2)
+  else if(target&&!(zone==='hug'&&part.includes('arms')))play(target,[{transform:'none'},{transform:a},{transform:b},{transform:'none'}],1600/repeat,repeat)
+  if(zone!=='hug')play(hop,[{transform:'none'},{transform:body},{transform:'none'}],800,2)
+  const [x,y,m,n,u,v]=routes[i]
+  for(let j=0;j<([3,6,9,12,13].includes(i)?3:1);j++){
+   const g=svgGroup(hop,'token',null)
+   g.innerHTML=tokens[i]
+   const pos=(x,y,s,r)=>({transform:'translate('+x+'px,'+y+'px) rotate('+r+'deg) scale('+s+')'})
+   const anim=g.animate([pos(x,y,0,0),pos(m-j*13,n+j*14,1,12),pos(u-j*17,v+j*18,i===11?1.4:.8,-15),pos(u-j*17,v+j*18,0,0)],{duration:1500,delay:j*135,fill:'backwards',easing:'ease-in-out'})
+   anim.onfinish=()=>g.remove();active.push(anim)
+  }
+ }
+ const daily=[
+  ['又攒下一颗小小的胜利！','我把明天用的力气替你存好啦。'],
+  ['这垄种完了，去树下歇脚吧。','担子先放下，我替你看着。'],
+  ['漂亮！这一关你过得真稳。','队长批准，今天可以提前收队。'],
+  ['开花啦！是你刚刚种下的那一朵。','把脑袋靠过来，听一会儿花开的声音。'],
+  ['摘一颗星星，别在你的衣襟上。','给你铺一张云床，睡到月亮下班。'],
+  ['又少了一件。呼，松快了。','一起慢慢吐气，让眉头松开。'],
+  ['跑过一个路标啦，慢步走一段？','今天就停在水边，明天再出发。'],
+  ['最后这针缝得真漂亮。','热毛巾和小毯子，挑一个吧。'],
+  ['噔噔！刚刚那件事，变成一朵花啦。','今晚我替你把闹腾的小念头赶走。'],
+  ['叽！敲一下小鼓庆祝！','今天的报时声调小一点，好好休息。'],
+  ['我看见啦！你打勾的时候我就在旁边。','球先收起来，我安静陪你趴一会儿。'],
+  ['办妥啦，奖励一口甜甜的空气。','锅里有热粥，慢慢吃，不着急。'],
+  ['嗷呜！这回我敢大声夸你了。','靠在我的鬃毛里，外面有我呢。'],
+  ['这一声高音，专门为你唱的！','今晚改唱摇篮曲，轻轻的。']
+ ]
+ window.petPlay={perform,reply,daily:n=>daily[+rabbit.dataset.kind][n]}
+
+
  const noNose=i=>[1,9,11,13].includes(i)
  function apply(i){
+  stop();finish(i)
   const art=design(i)
   rabbit.dataset.kind=i
+  rabbit.querySelector('svg').dataset.species=i
   original.forEach(n=>n.style.display=i===3?'':'none')
   nose.forEach(n=>n.style.display=noNose(i)?'none':'')
   face.innerHTML=i===3?'':art.face
   tail.innerHTML=art.back+([9,13].includes(i)?pair(stroke('M66 151v13m-8 2 8-4 8 4','#c7823b',4)):'')
   hop.querySelector(':scope > circle').style.display=i===3?'':'none'
   hop.querySelector(':scope > ellipse').setAttribute('fill',i===3?'url(#fur)':coat(i))
-  hop.querySelectorAll(':scope > use').forEach(n=>n.style.display=[5,9,13].includes(i)?'none':'')
+  hop.querySelectorAll(':scope > use').forEach(n=>{
+   n.setAttribute('href',[1,6,7,11].includes(i)?'#littleHoof':'#foot')
+   n.style.display=[5,9,13].includes(i)?'none':''
+  })
   rabbit.querySelectorAll('.arms > ellipse').forEach(n=>n.setAttribute('fill',i===3?'url(#fur)':i===13?'#617787':coat(i)))
-  rabbit.setAttribute('aria-description',names[i])
+  rabbit.setAttribute('aria-description',names[i]+'，'+roles[i][0]+'。轻点'+roles[i][1]+'，长按拥抱。')
   trigger.textContent='换伙伴　·　'+names[i]+'　›'
+  const desc=document.createElement('small')
+  desc.textContent=roles[i][0]+' · '+roles[i][1]
+  trigger.append(desc)
  }
  function portrait(i){
   const el=document.createElementNS('http://www.w3.org/2000/svg','svg')
   el.setAttribute('viewBox','0 0 180 150')
   el.setAttribute('aria-hidden','true')
-  el.innerHTML=design(i).face+pair(oval(54,96,19,11,'url(#pink)'))+pair('<use href="#eye" x="66" y="84"/>')+(noNose(i)?'':nose.map(n=>n.outerHTML.replace(/style="[^"]*"/g,'')).join(''))
+  el.innerHTML=design(i).face+texture(i)+pair(oval(54,96,19,11,'url(#pink)'))+pair('<use href="#eye" x="66" y="84"/>')+(noNose(i)?'':nose.map(n=>n.outerHTML.replace(/style="[^"]*"/g,'')).join(''))
   return el
  }
  window.petPortrait=()=>{
   const pet=rabbit.querySelector('svg').cloneNode(true)
-  pet.querySelectorAll('defs,.prop,.sleep,.umbrella,.scarf,.gift,.tea,.book,.bouquet,.shut,.moodFace').forEach(n=>n.remove())
+  pet.querySelectorAll('defs,.token,.prop,.sleep,.umbrella,.scarf,.gift,.tea,.book,.bouquet,.shut,.moodFace').forEach(n=>n.remove())
   pet.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'))
   return pet
  }
  const panel=document.createElement('dialog')
  panel.id='petPicker'
- panel.innerHTML='<div class="jhead"><strong>选一位小伙伴</strong><button aria-label="关闭选择">×</button></div><p>轻点切换伙伴，保留名字、亲密度和回忆。</p><div id="animalGrid"></div>'
+ panel.innerHTML='<div class="jhead"><strong>选一位小伙伴</strong><button aria-label="关闭选择">×</button></div><p>轻点切换，名字和回忆都保留。摸摸头、脸或手心，长按抱一抱。</p><div id="animalGrid"></div>'
  document.body.append(panel)
  panel.querySelector('button').onclick=()=>panel.close()
  const trigger=button($('#yardPane'),'换伙伴',()=>{
@@ -3325,10 +3502,11 @@ const pauseGarden=(()=>{
   const b=button($('#animalGrid'),name,()=>{
    if(!chooseAnimal(i))return
    apply(i);panel.close()
-   say(name+'来啦，今天也陪着你。')
-   motion(rabbit.querySelector('.hop'),[{transform:'translateY(8px) scale(.85)'},{transform:'translateY(-10px)'},{transform:'none'}],540)
+   window.petArrival(roles[i][2]);perform('hello')
   })
-  b.append(portrait(i),name)
+  const label=document.createElement('small')
+  label.textContent=roles[i][0]
+  b.append(portrait(i),name,label)
  })
  function reload(){
   const i=JSON.parse(demoStore.getItem('taoxi.life.v1')||'{}').animal
@@ -3337,6 +3515,7 @@ const pauseGarden=(()=>{
  window.addEventListener('storage',e=>{if(e.key==='taoxi.life.v1')reload()})
  reload()
 })()
+
 </script></body></html>
 
 
