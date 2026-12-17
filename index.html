@@ -525,6 +525,61 @@ header[data-period="夜深"] b:nth-of-type(odd){display:none}
 .pathScene[data-sky="4"]::after{inset:71% 0 0;background:repeating-linear-gradient(#445b8dd9,#9eb1cbab 8%,#405682bf 14%);border-radius:50% 50% 0 0}
 .pathScene[data-sky="5"]::before{inset:-30%;background:radial-gradient(ellipse at 30% 60%,white,transparent 50%);animation:pathGlow 4s infinite alternate}
 @media(prefers-reduced-motion:reduce){#timePath *::before{animation:none!important}}
+body{padding-bottom:calc(94px + env(safe-area-inset-bottom))}
+html{scroll-padding-bottom:96px}
+header{height:calc(min(53vw,270px) + env(safe-area-inset-top))}
+#homeDock{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,520px);display:flex;z-index:8;padding:7px 10px calc(7px + env(safe-area-inset-bottom));background:#fffdf5f5;backdrop-filter:blur(14px);box-shadow:0 -6px 24px #86511c12;border-top:1px solid #f5dfc7;border-radius:22px 22px 0 0}
+#homeDock button{flex:1;display:grid;justify-items:center;gap:3px;position:relative;color:#826249;font-size:12px;padding:4px}
+#homeDock svg{width:24px;height:24px;padding:0;border-radius:0}
+#homeDock button:first-child{color:#b74735;background:#ffebe1;border-radius:17px}
+#memTab[data-mail]::after{content:'';position:absolute;left:61%;top:2px;width:9px;height:9px;border-radius:50%;background:#d95542}
+#lifeToast{bottom:calc(80px + env(safe-area-inset-bottom))}
+.row[data-field=note],.row[data-field=special][data-has=false],#mood small,#dayTools:has(#annives:empty){display:none}
+#life{display:block;margin:6px 0 3px;background:#f5f3e6}
+#shift{display:flex;width:100%;align-items:center;justify-content:space-between;padding:0 12px}
+#shift small{margin:0}
+.heading{gap:6px;margin:0}
+#mood{border-radius:18px;background:#ffede1;color:#894634;font-size:13px;padding:0 10px;min-height:37px}
+article{padding:11px 16px;margin-top:9px}
+#homeSheet{padding:18px;width:min(94%,410px);max-height:86dvh;background:linear-gradient(160deg,#fff8e9,#fffcf7);border-radius:25px}
+#homeSheet[open]{animation:sheetIn .26s ease-out}
+#homeSheet .jhead{font-size:18px;margin-bottom:12px}
+#homeSheet .jhead button{background:#f7ebda;width:40px;height:40px;border-radius:50%;font-size:22px}
+#homeSheet>div:not(.jhead):not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#homeSheet :is(#writePane,#memoryPane,#yardPane)>button{border-radius:16px;background:linear-gradient(120deg,#fff0de,#fbe7e2);min-height:62px;padding:10px 4px;font-size:15px;font-weight:600;color:#804c38}
+#homeSheet :is(#writePane,#memoryPane,#yardPane)>button:nth-child(even){background:linear-gradient(120deg,#ebf2da,#f6f2de);color:#4e653b}
+#homeSheet small{display:block;font-size:12px;margin-top:4px;font-weight:400}
+#homeSheet :is(#tools,#slowDay,#shelf,p){grid-column:1/-1}
+#homeSheet #tools{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#homeSheet #tools button{min-height:48px;font-size:14px}
+#homeSheet #shelf{margin:0;gap:6px}
+#homeSheet p{font-size:13px;line-height:1.8;color:#795d4b;margin:4px}
+#livingBank{position:absolute;inset:0;pointer-events:none;z-index:4}
+#livingBank span{position:absolute;transform-origin:bottom;animation:dayGrow .7s ease-out both}
+.dayBloom{font-size:23px;color:#ff8a79;text-shadow:0 1px 2px white,1px 1px 4px #8c5521}
+.newLeaves{width:14px;height:34px;border-radius:100% 0;background:#699843;box-shadow:9px 3px #a6c958}
+#livingBank .joyWing{animation:wingTrip 6s ease-in-out infinite alternate}
+.joyWing::before,.joyWing::after{content:'';display:inline-block;width:12px;height:19px;border-radius:90% 20%;background:#ffbf40;border:2px solid #b65731;transform:scaleX(-1)}
+.joyWing::after{transform:none}
+.lateLamp{width:20px;height:26px;border-radius:40%;background:radial-gradient(#fffadb,#ff9916);box-shadow:0 0 25px 12px #ffc03b}
+@keyframes sheetIn{from{transform:translateY(18px);opacity:.4}}
+@keyframes dayGrow{from{transform:scale(0) rotate(-25deg)}}
+@keyframes wingTrip{0%{transform:translate(-28px,12px) rotate(25deg)}45%{transform:translate(20px,-24px) rotate(-15deg)}100%{transform:translate(58px,3px)}}
+@media(prefers-reduced-motion:reduce){#homeSheet[open],#livingBank span,#livingBank .joyWing{animation:none}}
+#newTask,#goalStars{grid-column:1/-1}
+#goalStars:empty{display:none}
+#goalStars button{text-align:left;width:100%;overflow-wrap:anywhere;color:#965d28;background:#fff0cc;padding:10px;border-radius:14px;margin:4px 0}
+.goalSun{font-size:26px;color:#ffd954;text-shadow:0 1px 4px #914623}
+.longGoal{display:block;padding:7px 0 13px}
+.longGoal input{accent-color:#6d8543}
+.seasons{display:flex;gap:6px;margin-bottom:9px}
+.seasons button{flex:1}
+@media(max-height:720px){#days button{height:39px}section{padding-block:6px}#week{padding-block:4px}header{height:calc(min(48vw,190px) + env(safe-area-inset-top))}article{padding-block:6px}.row{min-height:43px}}
+#livingBank{z-index:2}
+#homeSheet #pathEntry[hidden]{display:none}
+#mood span{pointer-events:none}
+#homeSheet #memoryPane button[aria-label="时光小径"]{background:#ffe5da}
+@media(max-width:350px){#shift{padding:0 6px}#shift small{font-size:11px}}
 </style>
 <body>
 <header><div id="light"></div><h1>桃溪小记</h1><span>一日一页，慢慢写。</span></header>
@@ -541,7 +596,7 @@ header[data-period="夜深"] b:nth-of-type(odd){display:none}
 <dialog><form><h3></h3><textarea maxlength="6000"></textarea>
 <label id="yearly" hidden><input type="checkbox" id="repeat"> 每年同日提醒（闰日遇平年为 2 月 28 日）</label>
 <div id="deadline">
-<label for="due">截止时间（可选）</label><button type="button" id="clearDue">清除</button>
+<label class="longGoal"><input type="checkbox" id="longGoal"> 长期目标 · 完成时在小院留一颗星</label><label for="due">截止时间（可选）</label><button type="button" id="clearDue">清除</button>
 <input type="datetime-local" id="due">
 <small>保存后点「手机提醒」，将日程添加到苹果日历。修改、完成或删除待办后，请在系统日历同步调整。</small>
 </div>
@@ -631,7 +686,7 @@ function render(){
  for(const [field,title,hint,color,bg,path] of fields){
  const task=field==='tasks'
  const row=button(rows,title,()=>edit(field,task?hint:title))
- row.className='row'
+ row.className='row';row.dataset.field=field;row.dataset.has=!!data[field]
  row.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="'+color+'" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" style="background:'+bg+'"><path d="'+path+'"/></svg>'+title+'<span></span><b>'+(!task&&data[field]?'›':'＋')+'</b>'
  const value=task?(data.tasks.length?data.tasks.filter(t=>t.done).length+' / '+data.tasks.length:''):data[field]
  row.querySelector('span').textContent=value||hint
@@ -681,6 +736,7 @@ function edit(field,title,index,target=day){
  $('#yearly').hidden=field!=='special'
  $('#repeat').checked=!!data.repeat
  $('#deadline').hidden=!task
+ $('#longGoal').checked=!!data.tasks[index]?.goal
  const due=$('#due')
  due.value=task&&data.tasks[index]?.due?localTime(data.tasks[index].due):''
  $('#clearDue').onclick=()=>{due.value=''}
@@ -709,6 +765,7 @@ function edit(field,title,index,target=day){
    return
   }
   item.text=text
+  item.goal=$('#longGoal').checked
   if(time!==item.due)delete item.notified
   item.due=time
   if(!item.id)item.id=Date.now()+'-'+Math.random().toString(36).slice(2)
@@ -1079,7 +1136,7 @@ function drawSheet(){
   const progress=Math.min(1,Math.max(0,1-left/(end-p.start)))
   const phase=ripe(p)?'成熟':progress<.06?'播种':progress<.35?'发芽':progress<.7?'长叶':'长大'
   sheet.insertAdjacentHTML('beforeend','<div class="crop">'+plantArt(p.crop,progress)+'</div><h4>'+crops[p.crop].name+' · '+phase+'</h4><progress max="1" value="'+progress+'"></progress><p>'+(p.gift?'桃桃送你的第一份收成':(p.cover?'暖棚':'露地')+' · '+stamp(p.start)+' 播种')+'</p>')
-  if(p.bonus)sheet.insertAdjacentHTML('beforeend','<p>天气累计加速 '+p.bonus/3600000+' 小时</p>')
+  if(p.bonus)sheet.insertAdjacentHTML('beforeend','<p>累计提前 '+p.bonus/3600000+' 小时'+(p.care?'，其中小兔照料 '+p.care/3600000+' 小时':'')+'</p>')
   if(ripe(p))button(sheet,'收进菜篮',()=>changeBed(p)).textContent='收进菜篮'
   else sheet.insertAdjacentHTML('beforeend','<p>'+stamp(end)+' 成熟 · 还有 '+Math.floor(left/oneDay)+' 天 '+Math.floor(left%oneDay/3600000)+' 小时 '+Math.ceil(left%3600000/60000)+' 分钟</p>')
  }
@@ -1545,7 +1602,7 @@ function backup(){
      if(v.goals!=null)valid(object(v.goals)&&Object.values(v.goals).every(integer))
     }else if(k===gardenKey){
      valid(Array.isArray(v.basket)&&v.basket.length===4&&v.basket.every(integer))
-     valid(Array.isArray(v.beds)&&v.beds.length===3&&v.beds.every(b=>b===null||integer(b.crop)&&b.crop<4&&integer(b.start)&&integer(b.bonus??0)))
+     valid(integer(v.lastVisit??0)&&Array.isArray(v.beds)&&v.beds.length===3&&v.beds.every(b=>b===null||integer(b.crop)&&b.crop<4&&integer(b.start)&&integer(b.bonus??0)&&integer(b.care??0)))
      if(v.play!=null){
       const x=v.play
       valid([x.fish,x.meals,x.flowers,x.wear,x.seed??0].every(integer)&&Array.isArray(x.visits)&&x.visits.every(dateKey))
@@ -1568,7 +1625,7 @@ function backup(){
        valid(f.moved.every(r=>text(r.id)&&text(r.text)&&integer(r.at)))
       }
      }
-     for(const t of v.tasks)valid(text(t.text)&&typeof t.done==='boolean'&&(t.due==null||integer(t.due)&&t.due<253402300800000))
+     for(const t of v.tasks)valid((t.goal==null||typeof t.goal==='boolean')&&text(t.text)&&typeof t.done==='boolean'&&(t.due==null||integer(t.due)&&t.due<253402300800000))
     }
    }
    if(!msg.isConnected||!panel.open)return
@@ -1742,9 +1799,10 @@ window.taoxiShift=shift
 function display(now=new Date()){
  const s=shift(now)
  $('#shift span').textContent=(s.active?'下班 ':'上班 ')+s.duration
- $('#shift small').textContent=(s.left?'发薪还有 '+s.left+' 天':'今天发薪啦')+'  ›'
+ $('#shift small').textContent=!demoStore.getItem(introKey)?'设作息与发薪日 ›':(s.left?'发薪还有 '+s.left+' 天':'今天发薪啦')+'  ›'
  const idx=state.moods[key(day)],m=moods[idx]
- $('#mood span').textContent=m?m[1]+' '+m[0]:'♡ 记心情'
+ const face=m?m[1]+' '+m[0]:'♡ 记心情'
+ if($('#mood span').textContent!==face)$('#mood span').textContent=face
  $('#mood small').textContent=key(day)===key(now)?'今天':(day.getMonth()+1)+'月'+day.getDate()+'日'
  $('#homeShop small').textContent='桃币 '+coins()+'  ›'
  return s
@@ -1910,7 +1968,7 @@ window.addEventListener('taoxi-complete',e=>{
  display()
  tell('完成一件小事，桃币 +5！')
  respond('gift','做得好！去给小院挑件装饰吧。','joy',true)
- const from=document.querySelector('.task .done')?.getBoundingClientRect(),to=$('#homeShop').getBoundingClientRect()
+ const from=document.querySelector('.task .done')?.getBoundingClientRect(),to=$('#homeDock button:last-child').getBoundingClientRect()
  if(!from||reduced.matches)return
  for(let n=0;n<5;n++){
   const coin=document.createElement('div')
@@ -1967,7 +2025,7 @@ function tick(){
   tell('下班啦，回小院歇会儿吧！')
  }
  if(enabled('party')&&enabled('salary')&&lastShift.left===0&&old.left!==0)respond('gift','今天发薪！奖励自己一点喜欢的东西吧。','joy',true)
- if(!s.active||!state.prefs.on)return
+ if(!demoStore.getItem(introKey)||!s.active||!state.prefs.on)return
  const alerts=[],next=load()
  next.prefs.intervals.forEach((minutes,i)=>{
   if(!minutes)return
@@ -2009,7 +2067,7 @@ function touchTalk(zone){
  const mood=moods[state.moods[key(now)]]
  const special=[]
  if(birthday())special.push('生日快乐！把愿望悄悄告诉我吧。','生日的小寿星，今天想怎么过？')
- if(enabled('salary')&&!s.left)special.push('发薪日到啦！先给辛苦的自己鼓个掌。')
+ if(demoStore.getItem(introKey)&&enabled('salary')&&!s.left)special.push('发薪日到啦！先给辛苦的自己鼓个掌。')
  if(mood)special.push(mood[3])
  if(garden.beds.some(ripe))special.push('田里有菜长好啦，要一起去收吗？')
  if(read(now).tasks.length&&read(now).tasks.every(t=>t.done))special.push('今天的待办全部打勾啦！来击掌。')
@@ -2047,8 +2105,7 @@ rabbit.onclick=e=>{
  touchTalk(y<.34?'ear':y<.67?'cheek':'paw')
 }
 applyProfile()
-if(!demoStore.getItem(introKey))settings(true)
-else if(birthday())respond('gift','生日快乐！今天的第一束花送给你。','joy',true)
+if(birthday())respond('gift','生日快乐！今天的第一束花送给你。','joy',true)
 
 decorate();tick()
 })()
@@ -2743,7 +2800,7 @@ const pauseGarden=(()=>{
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()})
  setInterval(()=>{if(!document.hidden)sync()},15000)
  sync()
- return {sync,action,recall,routine}
+ return {sync,action,recall,routine,open}
 })()
 </script><script>;(()=>{
  const titles=['内心天气','跨越时间的信','人生绘本','情绪旅行','时光回溯']
@@ -2773,9 +2830,12 @@ const pauseGarden=(()=>{
  entry.id='pathEntry'
  function badge(){
   const n=unread()
+  document.getElementById('memTab')?.toggleAttribute('data-mail',n>0)
+  entry.hidden=!n
   entry.textContent=n?'✉　有 '+n+' 封信等你拆开　›':'✧　时光小径　·　天气、写信与回忆　›'
  }
  window.addEventListener('storage',e=>{if(e.key==='taoxi.journal.v1')badge()})
+ window.showTrail=show
  badge()
  let today=key(new Date()),active,writing=false
  function tick(){
@@ -2892,7 +2952,18 @@ const pauseGarden=(()=>{
   function turn(n){
    root.replaceChildren()
    const r=pages[n],page=put(root,'div','','paper')
-   put(page,'small','人生绘本　·　第 '+(n+1)+' / '+pages.length+' 页')
+   const year=date(r.k).getFullYear()
+   put(page,'small',year+' 年 · 人生绘本　·　第 '+(n+1)+' / '+pages.length+' 页')
+   const seasons=put(page,'div','','seasons')
+   ;['春','夏','秋','冬'].forEach((label,j)=>{
+    const index=pages.findIndex(x=>{
+     const d=date(x.k)
+     return d.getFullYear()===year&&Math.floor((d.getMonth()+10)%12/3)===j
+    })
+    const b=action(seasons,label,()=>turn(index))
+    b.disabled=index<0
+    b.setAttribute('aria-pressed',j===Math.floor((date(r.k).getMonth()+10)%12/3))
+   })
    if(r.photo){const img=put(page,'img','');img.src=r.photo;img.alt='这一天的照片'}
    else scene(page,r.i)
    put(page,'h3',stamp(r.k)+'　'+(skies[r.i]||''))
@@ -2948,6 +3019,130 @@ const pauseGarden=(()=>{
   slider.hidden=days.length===1;slider.oninput=draw;draw()
   if(days.length>1)action(root,'再遇一个日子',()=>{slider.value=(+slider.value+1+Math.floor(Math.random()*(days.length-1)))%days.length;draw()})
  }
+})()
+</script><script>;(()=>{
+ const dock=document.createElement('div')
+ dock.id='homeDock'
+ dock.setAttribute('role','navigation')
+ dock.setAttribute('aria-label','主要功能')
+ document.body.append(dock)
+ const icons=[
+ 'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2',
+ 'M19 13v6q0 2-2 2H5q-2 0-2-2V7q0-2 2-2h6M9 15l1-4 9-9 3 3-9 9Z',
+ 'M12 7C8 1 2 4 2 10q0 5 10 11 10-6 10-11c0-6-6-9-10-3ZM8 11h4v-3',
+ 'M2 11 12 3l10 8m-17-2v10q0 2 2 2h10q2 0 2-2V9m-10 12v-6q3-4 6 0v6'
+ ]
+ const names=['日历','记录','回忆','小院']
+ const tabs=names.map((name,i)=>{
+  const b=button(dock,name,()=>i?open(i):selectDay(new Date()))
+  b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7"><path d="'+icons[i]+'"/></svg>'+name
+  return b
+ })
+ tabs[2].id='memTab'
+ tabs[2].toggleAttribute('data-mail',$('#pathEntry').textContent.includes('等你拆开'))
+ const sheet=document.createElement('dialog')
+ sheet.id='homeSheet'
+ sheet.setAttribute('aria-labelledby','homeTitle')
+ sheet.innerHTML='<div class="jhead"><strong id="homeTitle"></strong><button aria-label="返回日历">×</button></div><div id="writePane"></div><div id="memoryPane"></div><div id="yardPane"></div>'
+ document.body.append(sheet)
+ const panes=Array.from(sheet.children).slice(1)
+ function open(i){
+  const date=(day.getMonth()+1)+'月'+day.getDate()+'日'
+  $('#homeTitle').textContent=i===1?date+' · 记录':i===2?'我的回忆':'桃溪小院'
+  panes.forEach((p,j)=>p.hidden=j!==i-1)
+  if(i===3)milestones()
+  sheet.showModal();sheet.scrollTop=0
+ }
+ sheet.addEventListener('click',e=>{
+  if(e.target.closest('button')||e.target===sheet)sheet.close()
+ },true)
+ function link(parent,label,fn,sub){
+  const b=button(parent,label,fn)
+  b.textContent=label
+  if(sub){const s=document.createElement('small');s.textContent=sub;b.append(s)}
+  return b
+ }
+ const [write,memory,yard]=panes
+ link(write,'添加待办',()=>$('.row[data-field=tasks]').click()).id='newTask'
+ link(write,'日记',()=>$('.row[data-field=note]').click(),'写下这一天')
+ link(write,'特别日子',()=>$('.row[data-field=special]').click(),'纪念日与生日')
+ write.append($('#tools'),$('#slowDay'))
+ memory.append($('#pathEntry'))
+ link(memory,'人生绘本',()=>showTrail(2),'翻阅照片与日记')
+ link(memory,'时光回溯',()=>showTrail(4),'回到某一天')
+ link(memory,'情绪旅行',()=>showTrail(3),'看看走过的心情')
+ link(memory,'记忆树',()=>orchard.open('tree'),'按月摘取记忆')
+ link(memory,'跨越时间的信',()=>showTrail(1))
+ link(memory,'内心天气',()=>showTrail(0))
+ yard.append($('#orchardBtn'),$('#homeShop'),$('#shelf'))
+ link(yard,'悄悄话',()=>orchard.open('facts'))
+ link(yard,'记忆树',()=>orchard.open('tree'))
+ const info=document.createElement('p')
+ const stars=document.createElement('div')
+ stars.id='goalStars'
+ yard.append(stars,info)
+ function milestones(){
+  stars.replaceChildren()
+  for(const k of Object.keys(demoStore).filter(k=>/^taoxi:\d+-\d+-\d+$/.test(k))){
+   const [y,m,d]=k.slice(6).split('-').map(Number),target=new Date(y,m-1,d)
+   for(const task of read(target).tasks){
+    if(task.done&&task.goal)link(stars,'★ '+task.text,()=>selectDay(target),k.slice(6))
+   }
+  }
+ }
+
+ $('#twoPaths').remove()
+ // 离开满两天后按实际经过的整天数补算照料，避免连续刷新重复加速。
+ function tend(){
+  const g=loadGarden(),now=Date.now()
+  if(!g.beds.some(Boolean)||now-(g.lastVisit||0)<3600000)return
+  for(const plant of g.beds){
+   if(!plant||ripe(plant))continue
+   const days=Math.floor((now-Math.max(plant.start,g.lastVisit||plant.start))/oneDay)
+   if(days<2)continue
+   const bonus=Math.min(days,7)*3600000
+   plant.bonus=(plant.bonus||0)+bonus
+   plant.care=(plant.care||0)+bonus
+  }
+  g.lastVisit=now
+  try{demoStore.setItem(gardenKey,JSON.stringify(g))}catch{return}
+  garden=g;refreshGarden()
+ }
+ tend()
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)tend()})
+ setInterval(()=>{if(!document.hidden)tend()},3600000)
+ $('.heading').append($('#mood'))
+ $('article').append($('#life'))
+ const growth=document.createElement('div')
+ growth.id='livingBank'
+ growth.setAttribute('aria-hidden','true')
+ $('header').append(growth)
+ function update(){
+  const data=read(day),n=data.tasks.filter(t=>t.done).length
+  const mood=JSON.parse(demoStore.getItem('taoxi.life.v1')||'{}').moods?.[key(day)]
+  const happy=mood===0
+  const lamp=key(day)===key(new Date())&&new Date().getHours()>=21&&data.tasks.some(t=>!t.done)
+  const goal=data.tasks.some(t=>t.goal&&t.done)
+  const state=[n,goal,!!data.note,happy,lamp].join('/')
+  if(!info.textContent)info.textContent='完成待办会开花，写日记会长叶，开心时有蝴蝶来访。晚上九点后，今天还有待办，小兔就为你留灯。离开满两天，小兔还会帮你照料菜地。'
+  if(growth.dataset.state===state)return
+  growth.dataset.state=state
+  growth.replaceChildren()
+  const sprout=(cls,x,y)=>{
+   const el=document.createElement('span');el.className=cls
+   el.style.left=x+'%';el.style.bottom=y+'%';growth.append(el)
+   return el
+  }
+  if(data.note)sprout('newLeaves',3,13)
+  for(let j=0;j<Math.min(n,10);j++)sprout('dayBloom',j%2?89-(j%5)*3:4+j*2,12+j%3*4).textContent='✿'
+  if(goal)sprout('goalSun',43,57).textContent='★'
+  if(happy)sprout('joyWing',27,39)
+  if(lamp)sprout('lateLamp',89,27)
+ }
+ new MutationObserver(update).observe($('#rows'),{childList:true})
+ window.addEventListener('mood-updated',update)
+ new MutationObserver(update).observe($('#mood span'),{childList:true})
+ setInterval(update,60000);update()
 })()
 </script></body></html>
 
