@@ -580,6 +580,54 @@ article{padding:11px 16px;margin-top:9px}
 #mood span{pointer-events:none}
 #homeSheet #memoryPane button[aria-label="时光小径"]{background:#ffe5da}
 @media(max-width:350px){#shift{padding:0 6px}#shift small{font-size:11px}}
+/* 青瓷与宣纸 */
+html{background:#e1e8e2;color:#414f49}
+body{background:linear-gradient(#e1ede6,#f5f5ed 60%,#f2efe7);box-shadow:0 0 50px #40544812}
+header{filter:saturate(.73)}
+h1{font-weight:500;letter-spacing:.17em;color:#394d45;text-shadow:0 1px 6px #fff}
+#weather,#gear,header output{background:#fffff4eb;color:#516254;box-shadow:0 3px 12px #34493d12}
+main>section,main>article,body dialog,#homeSheet,#timePath,#orchard{background:linear-gradient(135deg,#fffef9,#fbfbf6);box-shadow:0 7px 24px #414c3910,inset 0 0 0 1px #ffffffd9;border-radius:19px;color:#414e45}
+main{margin-inline:13px}
+nav strong,.heading strong{color:#364e46;font-weight:500;letter-spacing:.04em}
+nav button,#journalBar button,#homeDock button{color:#526c61}
+#today,#mood{background:#f6ece5;border:0;color:#965d49}
+#days button.selected{background:linear-gradient(145deg,#7c9e8e,#466f62);box-shadow:0 4px 10px #31594d28;color:white}
+#days button.selected small{color:#f5fff6}
+#days button:not(.selected,.out) small{color:#7d817a}
+#week{border-color:#e6e3d9}
+#life{background:#edf2eb}
+#homeDock{background:#fdfcf8f5;border-color:#e5eae1;box-shadow:0 -4px 20px #4052410a}
+#homeDock button:first-child{background:#e6efe8;color:#325e50}
+#homeSheet :is(#memoryPane,#yardPane,#writePane)>button:nth-child(n){background:#edf2ea;color:#456255;font-weight:500}
+#homeSheet :is(#memoryPane,#yardPane,#writePane)>button:nth-child(3n+1){background:#f6eee6;color:#805342}
+#changePet{grid-column:1/-1}
+#petPicker{padding:18px;width:min(94vw,432px);max-height:89dvh}
+#petPicker strong{letter-spacing:2px;font-size:19px}
+#petPicker p{font-size:13px;line-height:1.6;color:#68756c;margin:4px 0 14px}
+#petPicker .jhead button{width:38px;height:38px;border-radius:50%;background:#eef1e9;font-size:20px}
+#animalGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#animalGrid button{position:relative;background:#f4f3ed;border-radius:15px;padding:6px 2px 9px;font-size:13px;color:#505951}
+#animalGrid button[aria-pressed=true]{background:#e0ede4;box-shadow:inset 0 0 0 1.5px #779988}
+#animalGrid button[aria-pressed=true]::after{content:'✓';position:absolute;right:4px;top:3px;background:#507b68;color:white;width:17px;border-radius:50%}
+#animalGrid svg{display:block;width:100%;height:auto;padding:0;filter:drop-shadow(0 3px 2px #6a4a3218)}
+#animalGrid button:nth-child(13){grid-column:2}
+#animalGrid *{animation:none}
+.animalTail{transform-origin:130px 145px;animation:tailSwing 3s ease-in-out infinite}
+.animalCrown{transform-origin:90px 62px;animation:petWink 5s ease-in-out infinite}
+[data-kind="10"] .animalTail{animation-duration:1s}
+[data-kind="13"] .animalCrown,[data-kind="9"] .animalCrown{animation-duration:2s}
+@keyframes tailSwing{50%{transform:rotate(-15deg)}}
+@keyframes petWink{40%,55%{transform:none}47%{transform:rotate(5deg) scaleY(.93)}}
+@media(prefers-reduced-motion:reduce){.animalTail,.animalCrown{animation:none}}
+#days button.selected:nth-child(n){color:#fff}
+#days button:not(.selected):is(:nth-child(7n+1),:nth-child(7n)),#week :is(:first-child,:last-child){color:#b66b58}
+#days .now:not(.selected){box-shadow:inset 0 0 0 1px #839f8c}
+#homeSheet .jhead button,#timePath button,#petPicker .jhead button{background:#edf1e9;color:#455e51}
+#timePath button[aria-pressed=true],#timePath .mainPath{background:#507669;box-shadow:none}
+#animalGrid button{min-height:62px}
+#rabbit[data-kind="5"] .arms>ellipse{display:none}
+#rabbit:is([data-kind="9"],[data-kind="13"]) .arms>ellipse{ry:14px;rx:10px}
+@media(prefers-reduced-motion:no-preference){#animalGrid button:active{transform:translateY(-3px)}}
 </style>
 <body>
 <header><div id="light"></div><h1>桃溪小记</h1><span>一日一页，慢慢写。</span></header>
@@ -845,7 +893,7 @@ function selectDay(d,keepDay=false){
   motion(dateTitle,[{opacity:.45},{opacity:1}],230)
  }
 }
-const rabbit=button($('header'),'摸摸小兔',()=>greet())
+const rabbit=button($('header'),'摸摸小伙伴',()=>greet())
 rabbit.id='rabbit'
 const speech=document.createElement('output')
 document.querySelector("header").append(speech)
@@ -951,11 +999,11 @@ rabbit.innerHTML=`<svg viewBox="0 0 180 180" aria-hidden="true">
 <g class="umbrella" transform="rotate(15 143 123)"><path d="M143 133V-4" stroke="#8f5236" stroke-width="4"/><path d="M68 41Q143-42 218 41Q195 32 180 45Q162 32 143 45Q125 32 106 45Q90 30 68 41" fill="url(#silk)"/><path d="M106 45Q119 12 143 0V45M143 0Q168 13 180 45" fill="none" stroke="#fff2b9" stroke-width="2"/></g>
 <text class="sleep" x="135" y="56" fill="white" stroke="#7e6885" paint-order="stroke" stroke-width="2" font-size="20">Z z</text>
 </g></svg>`
-const weather=button(hero,'小兔的天气与场景',()=>$('#scenes').showModal())
+const weather=button(hero,'小伙伴的天气与场景',()=>$('#scenes').showModal())
 weather.id='weather'
 const panel=document.createElement('dialog')
 panel.id='scenes'
-panel.innerHTML=`<h3>小兔的一天</h3><div id="choices"></div>
+panel.innerHTML=`<h3>小伙伴的一天</h3><div id="choices"></div>
 <p>手选天气仅在今天有效。定位时将约 0.1° 精度的经纬度发给 <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> 查询当前天气。</p>
 <button id="locate">定位查天气</button><button id="closeScenes">关闭</button><p id="info" role="status"></p>`
 document.body.append(panel)
@@ -1099,7 +1147,7 @@ const shelf=document.createElement('div')
 shelf.id='shelf'
 $('section').after(shelf)
 const openGarden=button(shelf,'查看菜园与收成',()=>visit(-1))
-const walk=button(shelf,'让小兔在日历上散步',()=>travel($('.selected')))
+const walk=button(shelf,'让小伙伴在日历上散步',()=>travel($('.selected')))
 walk.textContent='桃桃散步'
 const sheet=document.createElement('dialog')
 sheet.id='garden'
@@ -1136,7 +1184,7 @@ function drawSheet(){
   const progress=Math.min(1,Math.max(0,1-left/(end-p.start)))
   const phase=ripe(p)?'成熟':progress<.06?'播种':progress<.35?'发芽':progress<.7?'长叶':'长大'
   sheet.insertAdjacentHTML('beforeend','<div class="crop">'+plantArt(p.crop,progress)+'</div><h4>'+crops[p.crop].name+' · '+phase+'</h4><progress max="1" value="'+progress+'"></progress><p>'+(p.gift?'桃桃送你的第一份收成':(p.cover?'暖棚':'露地')+' · '+stamp(p.start)+' 播种')+'</p>')
-  if(p.bonus)sheet.insertAdjacentHTML('beforeend','<p>累计提前 '+p.bonus/3600000+' 小时'+(p.care?'，其中小兔照料 '+p.care/3600000+' 小时':'')+'</p>')
+  if(p.bonus)sheet.insertAdjacentHTML('beforeend','<p>累计提前 '+p.bonus/3600000+' 小时'+(p.care?'，其中小伙伴照料 '+p.care/3600000+' 小时':'')+'</p>')
   if(ripe(p))button(sheet,'收进菜篮',()=>changeBed(p)).textContent='收进菜篮'
   else sheet.insertAdjacentHTML('beforeend','<p>'+stamp(end)+' 成熟 · 还有 '+Math.floor(left/oneDay)+' 天 '+Math.floor(left%oneDay/3600000)+' 小时 '+Math.ceil(left%3600000/60000)+' 分钟</p>')
  }
@@ -1533,7 +1581,7 @@ function report(){
  $('#exportAll').onclick=backup
 }
 function backup(){
- show('备份与恢复','<p>包含所有月份的日历、账本、附件、设置和小院。文件是明文，请妥善保管。只导入自己导出的文件。</p><label><input type="checkbox" id="privateData"> 备份包含私密周期记录</label><label><input type="checkbox" id="includeFacts"> 备份包含小兔的悄悄话</label><label><input type="checkbox" id="includeMail"> 备份包含时光信件（含未到期原文）</label><button id="downloadData" class="go">下载备份</button><label>从本机恢复<input type="file" accept=".json,application/json" id="importData"></label><p id="importMsg" role="status"></p>')
+ show('备份与恢复','<p>包含所有月份的日历、账本、附件、设置和小院。文件是明文，请妥善保管。只导入自己导出的文件。</p><label><input type="checkbox" id="privateData"> 备份包含私密周期记录</label><label><input type="checkbox" id="includeFacts"> 备份包含小伙伴的悄悄话</label><label><input type="checkbox" id="includeMail"> 备份包含时光信件（含未到期原文）</label><button id="downloadData" class="go">下载备份</button><label>从本机恢复<input type="file" accept=".json,application/json" id="importData"></label><p id="importMsg" role="status"></p>')
  const owned=k=>/^taoxi:\d{1,5}-\d{1,2}-\d{1,2}$/.test(k)||[dbKey,gardenKey,'taoxi.life.v1','taoxi.welcome.v1'].includes(k)
  const snapshot=()=>Object.fromEntries(Object.keys(demoStore).filter(owned).map(k=>[k,demoStore.getItem(k)]))
  $('#downloadData').onclick=()=>{
@@ -1614,6 +1662,7 @@ function backup(){
      valid(Array.isArray(a.intervals)&&a.intervals.length===3&&a.intervals.every(integer))
      valid(object(v.moods)&&Object.values(v.moods).every(n=>integer(n)&&n<6)&&object(v.last))
      valid(Array.isArray(v.earned)&&v.earned.every(text)&&[v.owned,v.placed].every(l=>Array.isArray(l)&&l.every(n=>integer(n)&&n<3)))
+     valid(v.animal==null||integer(v.animal)&&v.animal<14)
      if(v.profile)valid(text(v.profile.name)&&v.profile.name.length<=6&&text(v.profile.birth))
     }else{
      valid(dateKey(k)&&text(v.note)&&text(v.special)&&Array.isArray(v.tasks))
@@ -1724,6 +1773,7 @@ const save=next=>{
  try{demoStore.setItem(storeKey,JSON.stringify(next));state=next;queueMicrotask(journal.refresh);return true}
  catch{alert('存储空间不足，没能保存，请清理空间后再试。');return false}
 }
+window.chooseAnimal=animal=>save({...load(),animal})
 const moods=[
  ['开心','😊','bouquet','这份开心，我替你夹进今天的花瓣里！','joy'],
  ['平静','😌','book','陪你听一会儿水声，什么都不用想。','calm'],
@@ -1861,7 +1911,7 @@ function settings(first){
  const p=state.prefs
  const choices=(n,unit)=>Array.from({length:n},(_,i)=>'<option value="'+(i+1)+'">'+(i+1)+unit+'</option>').join('')
  open(first?'你好呀，我是桃桃':'个人设置',`<form id="hours">
- <div class="intro"><img src="icon.png" alt=""><div>${first?'你平时几点上下班？告诉我，我就能陪你一起倒数啦。':'摸摸耳朵、脸颊或肚子，也可以长按小兔，给它一个抱抱。'}</div></div>
+ <div class="intro"><img src="icon.png" alt=""><div>${first?'你平时几点上下班？告诉我，我就能陪你一起倒数啦。':'摸摸脑袋、脸颊或肚子，也可以长按小伙伴，给它一个抱抱。'}</div></div>
  <div class="times"><label>上班<input type="time" required id="startWork" value="${p.start}"></label><label>下班<input type="time" required id="endWork" value="${p.end}"></label></div>
  <small>点选每周工作日</small>
  <div id="weekdays">${[1,2,3,4,5,6,0].map(i=>'<label><input type="checkbox" value="'+i+'" '+(p.days.includes(i)?'checked':'')+'><span>'+weeks[i]+'</span></label>').join('')}</div>
@@ -1871,8 +1921,8 @@ function settings(first){
  <details ${first?'':'open'}><summary>喝水、起身和休息频率</summary>
  ${care.map(([label],i)=>'<div class="setting"><button type="button" data-try="'+i+'">试试'+label+'</button><select aria-label="'+label+'间隔">'+[0,15,30,45,50,60,90,120].map(n=>'<option value="'+n+'" '+(n===p.intervals[i]?'selected':'')+'>'+(n?'每 '+n+' 分钟':'关闭')+'</option>').join('')+'</select></div>').join('')}
  <small>按上班时间起算，仅在网页打开时提醒。</small></details>
- <details id="identity"><summary>兔子名字、我的生日与偏好</summary>
- <label>兔子名字<input id="petName" maxlength="6" placeholder="桃桃"></label>
+ <details id="identity"><summary>伙伴名字、我的生日与偏好</summary>
+ <label>伙伴名字<input id="petName" maxlength="6" placeholder="桃桃"></label>
  <label>我的生日<span><select id="birthM" aria-label="生日月份"><option value="">不填</option>${choices(12,'月')}</select> <select id="birthD" aria-label="生日日期"></select></span></label>
  ${Object.entries(options).map(([k,v])=>'<label>'+v+'<input type="checkbox" id="pref-'+k+'" '+(enabled(k)?'checked':'')+'></label>').join('')}
  <small>生日只保存月和日。隐藏入口不会删除记录。</small></details>
@@ -2073,7 +2123,7 @@ function touchTalk(zone){
  if(read(now).tasks.length&&read(now).tasks.every(t=>t.done))special.push('今天的待办全部打勾啦！来击掌。')
  special.push(...c.lines,...phrases[s.active?'work':'free'],petName()+'在呢，有什么想和我说的？')
  const topic=zone!=='hug'&&++counts[zone]%3===0
- const line=(zone!=='hug'&&window.orchard?.recall())||(topic&&pick(special))||pick(phrases[zone])||pick(special)||petName()+'在呢。'
+ const line=(zone!=='hug'&&window.orchard?.recall())||(topic&&pick(special))||(zone==='ear'&&['5','9','13'].includes(rabbit.dataset.kind)&&pick(['头顶痒痒的，再摸一下吧。','听见啦，我就在这里。','今天的风真温柔呀。']))||pick(phrases[zone])||pick(special)||petName()+'在呢。'
  history.unshift(line)
  if(history.length>9)history.pop()
  const [act,pose]=zone==='hug'?['bouquet','calm']:zone==='ear'?['book','stretch']:zone==='paw'?['tea','joy']:['bouquet','joy']
@@ -2082,7 +2132,7 @@ function touchTalk(zone){
   const arms=rabbit.querySelectorAll('.arms > ellipse')
   arms.forEach((el,i)=>motion(el,[{transform:'none'},{transform:'translate('+(i?-15:15)+'px,-9px)',offset:.28},{transform:'translate('+(i?-15:15)+'px,-9px)',offset:.8},{transform:'none'}],1900))
  }
- const part=rabbit.querySelector(zone==='ear'?'.ear':'.hop')
+ const part=rabbit.querySelector(zone==='ear'?(rabbit.dataset.kind==='3'?'.ear':'.animalCrown'):'.hop')
  const move=zone==='ear'?'rotate(-29deg)':zone==='hug'?'scale(1.06) translateY(3px)':zone==='cheek'?'rotate(7deg)':'translateY(-11px)'
  motion(part,[{transform:'none'},{transform:move,offset:.45},{transform:'none'}],zone==='hug'?1200:510)
 }
@@ -2169,7 +2219,7 @@ function play(message=''){
  <div id="pool" hidden>水面静悄悄…</div>
  <h4>小厨房 · 已做 ${p.meals} 道菜</h4><p>鲜鱼 ${p.fish} 尾　蔬菜 ${g.basket.reduce((x,y)=>x+y,0)} 份　采花 ${p.flowers} 朵</p>
  <div id="recipes"></div><small>每日陪伴、钓鱼、收花、做饭都会增加亲密度。换装免费，离开不会掉分。</small>`
- $('#result').textContent=message||'给小兔选一身装扮，或到溪边坐坐。'
+ $('#result').textContent=message||'给小伙伴选一身装扮，或到溪边坐坐。'
  room.querySelector('.jhead button').onclick=()=>room.close()
  wardrobe.forEach((name,i)=>{
   const b=button($('#pastime .wear'),name,()=>{if(store(x=>{x.wear=i})){room.close();say(name+'换好啦！');bloom(rabbit)}})
@@ -2203,7 +2253,7 @@ function play(message=''){
     if(!(i===4?x.fish:g.basket[i]))return false
     if(i===4)x.fish--;else g.basket[i]--
     x.meals++
-   }))play(name+'出锅啦，和小兔一起分享吧。')
+   }))play(name+'出锅啦，和小伙伴一起分享吧。')
   })
   b.textContent=name;b.disabled=!(i===4?p.fish:g.basket[i])
  })
@@ -2587,7 +2637,7 @@ const pauseGarden=(()=>{
  }
  function today(){
   const r=routine(),o=data(),f=o.facts
-  view.innerHTML='<div id="miniYard"><div id="littlePet"></div><span></span><button id="playDay">▷ 看一天</button></div><p class="whisper"></p><div id="itin"></div><button class="orchMain" id="together"></button><small>按手机时间和你的排班演绎，回来就能接上。小兔不会擅自消耗菜篮里的食材。</small>'
+  view.innerHTML='<div id="miniYard"><div id="littlePet"></div><span></span><button id="playDay">▷ 看一天</button></div><p class="whisper"></p><div id="itin"></div><button class="orchMain" id="together"></button><small>按手机时间和你的排班演绎，回来就能接上。小伙伴不会擅自消耗菜篮里的食材。</small>'
   $('#miniYard').dataset.period=context().period
   const mini=$('#littlePet')
   mini.dataset.act=r.act
@@ -2760,7 +2810,7 @@ const pauseGarden=(()=>{
  }
  const fields={nickname:'怎么称呼你',drink:'爱喝的饮品',like:'喜欢的事',wish:'最近的小心愿',note:'想让我记住的一句话'}
  function facts(){
-  view.innerHTML='<p class="whisper"></p><small>只记你在这里写下的内容。摸摸小兔时，它会偶尔提起。清空一项再保存，就能忘记它。</small><form id="petFacts"></form>'
+  view.innerHTML='<p class="whisper"></p><small>只记你在这里写下的内容。摸摸小伙伴时，它会偶尔提起。清空一项再保存，就能忘记它。</small><form id="petFacts"></form>'
   $('#orchView .whisper').textContent=letter()
   const form=$('#petFacts')
   for(const [k,label] of Object.entries(fields)){
@@ -2861,6 +2911,7 @@ const pauseGarden=(()=>{
   const s=put(root,'div','','pathScene '+kind)
   s.style.setProperty('--tint',palette[i]||'#ffd47826')
   s.innerHTML='<div class="trailLight"></div><svg viewBox="0 0 100 96" aria-hidden="true"><ellipse cx="51" cy="89" rx="32" ry="5" fill="#53322244"/><g fill="#fff8ee" stroke="#985e45" stroke-width="2"><ellipse cx="50" cy="73" rx="21" ry="16"/><path d="M31 34Q9 2 27 4Q38 4 43 29L57 29Q67 -6 79 7Q85 14 69 35C100 70 51 81 23 65Q5 53 31 34Z"/><path d="M27 13L35 28M73 14L65 28" stroke="#f8aca1" stroke-width="6" stroke-linecap="round"/><path d="M33 66Q48 83 67 66L63 77Q47 87 33 73Z" fill="#eb8063"/></g><path d="M32 49v4m36-4v4" stroke="#582f26" stroke-width="5" stroke-linecap="round"/><path d="M46 55q4 6 8 0" stroke="#733b29" stroke-width="2" fill="none"/><path d="M24 57h6m40 0h6" stroke="#ffb2a1" stroke-width="6" stroke-linecap="round"/></svg>'
+  if(window.petPortrait)s.querySelector('svg').replaceWith(petPortrait())
   s.dataset.sky=i
   if(kind==='post')put(s,'span','✉')
   for(let j=0;j<15;j++){
@@ -2934,7 +2985,7 @@ const pauseGarden=(()=>{
   const keys=new Set([...Object.keys(demoStore),...Object.keys(ms),...Object.keys(db.pages),...Object.keys(fruit),...Object.keys(db.orchard?.suppers||{})])
   return [...keys].filter(k=>/^taoxi:\d+-\d+-\d+$/.test(k)&&date(k)<=new Date()).sort((a,b)=>date(a)-date(b)).map(k=>{
    const r=read(date(k)),photo=db.pages[k]?.photo,i=ms[k],meal=db.orchard?.suppers?.[k]
-   const lines=[r.special,fruit[k],r.note,...r.tasks.filter(t=>t.done).map(t=>'✓ '+t.text),meal&&'和小兔吃了'+meal,...(r.pauses||[]).map(f=>f.wish),db.pages[k]?.audio&&'留下了一段声音'].filter(Boolean)
+   const lines=[r.special,fruit[k],r.note,...r.tasks.filter(t=>t.done).map(t=>'✓ '+t.text),meal&&'和小伙伴吃了'+meal,...(r.pauses||[]).map(f=>f.wish),db.pages[k]?.audio&&'留下了一段声音'].filter(Boolean)
    return {k,i,photo,lines}
   }).filter(r=>r.lines.length||r.photo||r.i!=null)
  }
@@ -3124,7 +3175,7 @@ const pauseGarden=(()=>{
   const lamp=key(day)===key(new Date())&&new Date().getHours()>=21&&data.tasks.some(t=>!t.done)
   const goal=data.tasks.some(t=>t.goal&&t.done)
   const state=[n,goal,!!data.note,happy,lamp].join('/')
-  if(!info.textContent)info.textContent='完成待办会开花，写日记会长叶，开心时有蝴蝶来访。晚上九点后，今天还有待办，小兔就为你留灯。离开满两天，小兔还会帮你照料菜地。'
+  if(!info.textContent)info.textContent='完成待办会开花，写日记会长叶，开心时有蝴蝶来访。晚上九点后，今天还有待办，小伙伴就为你留灯。离开满两天，小伙伴还会帮你照料菜地。'
   if(growth.dataset.state===state)return
   growth.dataset.state=state
   growth.replaceChildren()
@@ -3143,6 +3194,148 @@ const pauseGarden=(()=>{
  window.addEventListener('mood-updated',update)
  new MutationObserver(update).observe($('#mood span'),{childList:true})
  setInterval(update,60000);update()
+})()
+</script><script>;(()=>{
+ const names=['小鼠','小牛','小虎','小兔','小龙','小蛇','小马','小羊','小猴','小鸡','小狗','小猪','小狮子','小山雀']
+ const tones=['a5a5b1','fff4df','f3b961','fff3df','83c6ac','a5cd79','c68c62','fff8e9','bc805b','ffdc83','e9b475','ffb6ad','f1b766','f1dca8']
+ const cream='#ffefd7',ink='#564038',rose='#e89287',gold='#eda547'
+ const oval=(x,y,a,b,c)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+a+'" ry="'+b+'" fill="'+c+'"/>'
+ const path=(d,c)=>'<path d="'+d+'" fill="'+c+'"/>'
+ const stroke=(d,c,w)=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-linecap="round" stroke-linejoin="round" stroke-width="'+w+'"/>'
+ const pair=s=>s+'<g transform="translate(178 0) scale(-1 1)">'+s+'</g>'
+ const ring=(n,x,y,w,h,r,c)=>Array.from({length:n},(_,j)=>oval(x+w*Math.cos(j*6.283/n),y+h*Math.sin(j*6.283/n),r,r,c)).join('')
+ const defs=rabbit.querySelector('defs')
+ const light=t=>t.match(/../g).map(v=>Math.round(parseInt(v,16)*.63+94).toString(16).padStart(2,'0')).join('')
+ tones.forEach((tone,i)=>defs.insertAdjacentHTML('beforeend','<radialGradient id="coat'+i+'" cx=".4" cy=".3" r=".74"><stop stop-color="#'+light(tone)+'"/><stop offset=".76" stop-color="#'+tone+'"/><stop offset="1" stop-color="#ac6848"/></radialGradient>'))
+ const coat=i=>'url(#coat'+i+')'
+ const head=rabbit.querySelector('.head')
+ const original=Array.from(head.children).slice(0,3)
+ const nose=Array.from(head.children).slice(7,9)
+ const base=original.map(n=>n.outerHTML).join('')
+ const svgGroup=(el,cls,where)=>{
+  const g=document.createElementNS('http://www.w3.org/2000/svg','g')
+  g.setAttribute('class',cls);el.insertBefore(g,where);return g
+ }
+ const face=svgGroup(head,'animalFace',original[0])
+ const hop=rabbit.querySelector('.hop')
+ const tail=svgGroup(hop,'animalTail',hop.firstElementChild)
+ function design(i){
+  const fur='#'+tones[i],dark='#9c573b'
+  let crown='',mark='',back='',snout='',shape=oval(89,82,60,43,fur)+oval(89,82,60,43,coat(i))
+  const ears=(r,c)=>pair(oval(43,49,r,r,c)+oval(43,49,r*.6,r*.6,'#f7b3a1'))
+  const bib=oval(88,101,26,16,cream)
+  const beak=path('M76 95Q88 83 100 95L88 105Z',gold)+stroke('M79 95Q88 98 97 95','#b96839',1.6)
+  switch(i){
+   case 0:
+    crown=ears(30,fur);mark=bib+pair(stroke('M49 95l-25 -4m25 10-22 6','#795955',1.6))
+    back=stroke('M128 149Q176 165 165 121Q161 111 154 118',rose,6);break
+   case 1:
+    crown=pair(path('M59 57Q18 20 19 56Q26 73 53 66Z','#664942')+path('M51 50Q30 47 37 17Q44 34 66 34Z','#deb475'))
+    mark=path('M33 67Q41 45 73 41Q89 49 69 62Q55 82 33 67M104 41Q133 46 140 60Q116 67 104 41','#73524a')
+    snout=oval(88,102,28,15,'#f6b4a3')+pair(oval(79,99,3,4,'#945e52'));break
+   case 2:
+    crown=ears(21,dark);mark=bib+path('M82 40L89 61L96 40M60 46L74 59L70 42M109 42L103 59L119 46',ink)+pair(path('M30 78L48 86L29 88M32 98L49 99L39 107',ink))
+    back=stroke('M126 148Q165 166 159 110',gold,14)+stroke('M159 110v5m-1 13-1 3',ink,14);break
+   case 3:return {face:base,back:''}
+   case 4:
+    crown=pair(stroke('M64 47Q48 33 54 14M53 30L40 22','#d89945',9)+path('M51 55L13 40Q16 70 46 72','#5eae96'))
+    mark=path('M67 44Q74 38 67 27Q81 34 90 18L96 31L112 23L106 44L89 61Z','#438d81')+bib
+    snout=pair(stroke('M76 100Q56 117 30 103T16 87','#be813a',2.5)+oval(80,94,2,2,ink))
+    back=path('M117 150Q153 149 161 106L170 134Q165 163 123 156',fur);break
+   case 5:
+    shape=oval(89,84,62,41,fur)+oval(89,84,62,41,coat(i))
+    crown=path('M68 54Q61 28 88 24Q114 28 111 55Z','#6ba062')
+    mark=oval(89,105,46,19,'#f7ecb5')+pair(oval(79,57,5,7,'#629461'))
+    snout=stroke('M88 99v10l-5 6m5-6 5 6','#db665f',3)
+    back=stroke('M76 147Q155 171 159 106Q176 160 88 160H54Q20 159 42 141',fur,17);break
+   case 6:
+    crown=pair(path('M51 60Q27 31 46 15Q69 34 64 55',dark)+path('M51 48L45 25L59 43',rose))
+    mark=path('M47 59Q58 27 103 30Q132 32 131 59L106 46Q102 63 75 70L81 54Z','#79402e')+oval(88,100,30,20,cream)
+    snout=pair(oval(77,97,2.7,4,ink));back=path('M125 134Q150 99 172 158Q147 167 125 134',dark);break
+   case 7:
+    crown=ring(16,89,78,56,43,17,'#f4e3cb')+pair(oval(30,82,19,11,'#d7ad89'))
+    shape=oval(89,85,53,40,'#f4d2aa')
+    mark=ring(9,88,50,35,9,15,'#fff9ed')+pair(stroke('M42 78Q13 48 43 45Q64 48 47 64Q35 67 39 57','#bb8860',8));break
+   case 8:
+    crown=ears(22,fur)+path('M69 47Q93 39 76 19Q107 24 102 47',dark)
+    mark=pair(oval(66,83,29,27,cream))+bib
+    back=stroke('M128 150Q173 163 167 123Q157 102 148 120Q146 132 155 131',dark,8);break
+   case 9:
+    crown=oval(78,37,11,16,'#e37c62')+oval(91,33,11,20,'#db6951')+oval(103,39,10,13,'#df795b')
+    snout=beak;break
+   case 10:
+    crown=pair(path('M63 49C30 16 0 87 22 105Q39 114 44 77Z','#915438'))
+    mark=path('M85 40L94 40Q90 75 112 99H64Q86 73 85 40',cream)+bib
+    back=stroke('M124 145Q158 160 157 120Q143 115 146 134',fur,13);break
+   case 11:
+    crown=pair(path('M69 50Q20 2 33 68Z','#e78886')+path('M58 49L38 32L41 59Z','#c76570'))
+    snout=oval(88,100,20,14,'#eb8485')+pair(oval(82,100,2.9,5,'#a7505c'));break
+   case 12:
+    crown=ring(14,89,77,59,49,21,'#bd6335')+ring(15,89,77,52,44,17,'#d88143')+ears(16,fur)
+    mark=pair(oval(80,100,16,12,cream))+path('M66 44Q82 40 77 31Q103 26 111 46L90 57Z','#e99341')
+    back=stroke('M133 143Q158 154 160 115',gold,7)+oval(160,112,9,14,dark);break
+   case 13:
+    crown=path('M74 49L59 22L84 36L81 13L110 49','#37495a')
+    mark=path('M29 82C30 22 146 20 149 82L116 71L89 94L65 71Z','#364657')+pair(oval(58,87,24,19,'#fff9e7'))+path('M67 106Q89 95 111 106L90 125Z','#394455')
+    snout=beak;back=path('M116 141L176 105L168 131L145 148Z','#4b6272');break
+  }
+  return {face:'<g class="animalCrown">'+crown+'</g>'+shape+mark+snout,back}
+ }
+ const noNose=i=>[1,9,11,13].includes(i)
+ function apply(i){
+  const art=design(i)
+  rabbit.dataset.kind=i
+  original.forEach(n=>n.style.display=i===3?'':'none')
+  nose.forEach(n=>n.style.display=noNose(i)?'none':'')
+  face.innerHTML=i===3?'':art.face
+  tail.innerHTML=art.back+([9,13].includes(i)?pair(stroke('M66 151v13m-8 2 8-4 8 4','#c7823b',4)):'')
+  hop.querySelector(':scope > circle').style.display=i===3?'':'none'
+  hop.querySelector(':scope > ellipse').setAttribute('fill',i===3?'url(#fur)':coat(i))
+  hop.querySelectorAll(':scope > use').forEach(n=>n.style.display=[5,9,13].includes(i)?'none':'')
+  rabbit.querySelectorAll('.arms > ellipse').forEach(n=>n.setAttribute('fill',i===3?'url(#fur)':i===13?'#617787':coat(i)))
+  rabbit.setAttribute('aria-description',names[i])
+  trigger.textContent='换伙伴　·　'+names[i]+'　›'
+ }
+ function portrait(i){
+  const el=document.createElementNS('http://www.w3.org/2000/svg','svg')
+  el.setAttribute('viewBox','0 0 180 150')
+  el.setAttribute('aria-hidden','true')
+  el.innerHTML=design(i).face+pair(oval(54,96,19,11,'url(#pink)'))+pair('<use href="#eye" x="66" y="84"/>')+(noNose(i)?'':nose.map(n=>n.outerHTML.replace(/style="[^"]*"/g,'')).join(''))
+  return el
+ }
+ window.petPortrait=()=>{
+  const pet=rabbit.querySelector('svg').cloneNode(true)
+  pet.querySelectorAll('defs,.prop,.sleep,.umbrella,.scarf,.gift,.tea,.book,.bouquet,.shut,.moodFace').forEach(n=>n.remove())
+  pet.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'))
+  return pet
+ }
+ const panel=document.createElement('dialog')
+ panel.id='petPicker'
+ panel.innerHTML='<div class="jhead"><strong>选一位小伙伴</strong><button aria-label="关闭选择">×</button></div><p>轻点切换伙伴，保留名字、亲密度和回忆。</p><div id="animalGrid"></div>'
+ document.body.append(panel)
+ panel.querySelector('button').onclick=()=>panel.close()
+ const trigger=button($('#yardPane'),'换伙伴',()=>{
+  const selected=+rabbit.dataset.kind
+  panel.querySelectorAll('#animalGrid button').forEach((b,i)=>b.setAttribute('aria-pressed',i===selected))
+  panel.showModal();panel.scrollTop=0
+ })
+ trigger.id='changePet'
+ $('#yardPane').prepend(trigger)
+ names.forEach((name,i)=>{
+  const b=button($('#animalGrid'),name,()=>{
+   if(!chooseAnimal(i))return
+   apply(i);panel.close()
+   say(name+'来啦，今天也陪着你。')
+   motion(rabbit.querySelector('.hop'),[{transform:'translateY(8px) scale(.85)'},{transform:'translateY(-10px)'},{transform:'none'}],540)
+  })
+  b.append(portrait(i),name)
+ })
+ function reload(){
+  const i=JSON.parse(demoStore.getItem('taoxi.life.v1')||'{}').animal
+  apply(Number.isInteger(i)&&names[i]?i:3)
+ }
+ window.addEventListener('storage',e=>{if(e.key==='taoxi.life.v1')reload()})
+ reload()
 })()
 </script></body></html>
 
