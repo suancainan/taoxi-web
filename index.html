@@ -398,6 +398,84 @@ header[data-period="夜深"] b:nth-of-type(odd){display:none}
  .sprig button:nth-child(even) svg{animation-delay:.16s}
  @keyframes petalOpen{from{transform:scale(.12) rotate(-48deg)}to{transform:none}}
 }
+#twoPaths{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#twoPaths #slowDay{display:grid;grid-template-columns:31px 1fr;gap:0 4px;text-align:left;min-height:52px;padding:4px 6px}
+#twoPaths #slowDay svg{grid-row:span 2}
+#twoPaths #slowDay small{margin:0;font-size:11px}
+#orchardBtn{display:flex;align-items:center;justify-content:center;gap:5px;background:linear-gradient(110deg,#e4efcd,#faf2d6);border:1px solid #dfe6c5;border-radius:15px;color:#415e36;text-align:left;font-size:14px;font-weight:600}
+#orchardBtn small{display:block;font-size:11px;font-weight:400;color:#657346;margin-top:2px}
+#orchardBtn svg{width:38px;height:38px;padding:0}
+#orchard{padding:0 15px 17px;max-height:90dvh;overflow:auto;border-radius:23px;background:linear-gradient(#fff7e8,#fffdf7);color:#654530}
+.orchTop,.orchRow,#orchTabs{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.orchTop{position:sticky;top:0;z-index:8;padding:13px 0 8px;background:#fff7e8}
+#orchTabs{flex:1;justify-content:space-evenly}
+#orchard button{background:#f9ebd7;font-size:14px;border-radius:14px;min-height:40px;padding:7px 11px;margin:2px auto}
+#orchTabs button{background:transparent;padding:7px 8px}
+#orchTabs button[aria-pressed=true]{color:white;background:#687f4d}
+#orchard .orchTop>button{font-size:21px;width:36px;padding:3px}
+#orchard .orchRow button{margin:0;font-size:20px;width:39px;padding:3px}
+#orchard #keepDay{width:auto;font-size:13px;padding:6px 10px}
+.orchRow strong{font-size:17px}
+#orchard small{display:block;font-size:12px;line-height:1.65;color:#7c614e;margin:8px 0}
+#orchard .whisper{background:#f4ecd4;white-space:pre-wrap;font-size:15px;line-height:1.65;overflow-wrap:anywhere;padding:12px 14px;border-radius:14px;margin:9px 0}
+#orchard .orchMain{display:block;width:100%;background:#a74839;color:white;border-radius:24px;min-height:45px;margin-top:12px}
+#miniYard{position:relative;background:url(meadow.webp) 54% 60%/cover;aspect-ratio:2;overflow:hidden;border-radius:17px;isolation:isolate}
+#miniYard span{position:absolute;top:10%;left:5%;border-radius:15px;padding:6px 9px;font-size:12px;color:#673722;background:#fffbe6eb}
+#littlePet{position:absolute;right:6%;bottom:1%;height:96%;aspect-ratio:1;filter:drop-shadow(0 4px 4px #7335144f)}
+#littlePet svg{width:100%;height:100%;padding:0;overflow:visible}
+#littlePet :is(.tea,.book,.sleep,.gift,.umbrella,.scarf,.bouquet,.shut),.prop{display:none}
+#littlePet[data-act=tea] .tea,#littlePet[data-act=book] .book,#littlePet[data-act=sleep] :is(.sleep,.shut),#littlePet[data-season=冬] .scarf,[data-act=water] .prop.water,[data-act=basket] .prop.basket,[data-act=letter] .prop.letter,[data-act=cook] .prop.cook,[data-act=supper] .prop.supper{display:inline}
+#littlePet[data-act=sleep] .eyes{display:none}
+#itin{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#itin div{font-size:13px;padding:8px 4px;color:#82715e;border-bottom:1px dashed #e6cbaa}
+#itin .present{grid-column:1/-1;grid-row:1;background:#e8f2d5;border:0;border-radius:12px;padding-left:12px;color:#445f35}
+#itin .past:after{content:' ✓';color:#65874e}
+#grove{position:relative;margin:7px auto 11px;aspect-ratio:300/260;border-radius:18px;background:radial-gradient(circle at 15% 13%,#fffdf2,#f8e5bf44 18%,transparent 40%),linear-gradient(#d6e8df,#fff7dc 65%,#e1e9bd);isolation:isolate;overflow:hidden}
+#grove>svg{width:100%;height:100%;padding:0;position:absolute;inset:0}
+#grove .leaves{transform-origin:0 15px}
+#orchard #grove button{position:absolute;transform:translate(-50%,-50%);padding:0;margin:0;width:42px;min-height:42px;display:grid;place-items:center;isolation:isolate;background:none;font-size:12px;font-weight:600}
+#grove button:before{content:"";position:absolute;inset:4px;border-radius:48% 52% 55% 56%;z-index:-1;background:#fffbeeeb;box-shadow:0 3px 6px #62452135}
+#grove button.ripeFruit:before{background:radial-gradient(circle at 38% 28%,#ffdf9d,#ff9873 58%,#db664c);inset:1px;border:1px solid #fff6b4}
+#grove button.ripeFruit:after{content:"";position:absolute;top:-4px;right:1px;width:18px;height:10px;border-radius:100% 0;background:#517338;transform:rotate(-13deg)}
+#grove button[aria-pressed=true]:before{outline:2px solid #975039;outline-offset:2px}
+#fruitList{margin:7px 0;font-size:14px;color:#967657}
+#orchard .fruitLink{display:block;width:100%;text-align:left;overflow-wrap:anywhere;line-height:1.6;border-radius:11px;background:#fff0dc}
+#petFacts label{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:45px;font-size:14px}
+#petFacts input:not([type=checkbox]){width:57%;min-width:0;padding:8px 10px;border:1px solid #edd9bd;background:white;border-radius:12px;font:16px sans-serif}
+#petFacts label:last-of-type{justify-content:flex-start}
+#petFacts input[type=checkbox]{accent-color:#638653;width:19px;height:19px}
+@media(prefers-reduced-motion:no-preference){
+ #grove .leaves{animation:canopy 4.1s ease-in-out infinite alternate}
+ #grove .ripeFruit:before{animation:growFruit .68s cubic-bezier(.3,.7,.3,1.5) both}
+ #grove .ripeFruit:after{animation:leafWave 2.6s ease-in-out var(--delay) infinite alternate}
+ #orchardBtn svg{animation:canopy 2s ease-in-out infinite alternate;transform-origin:50% 95%}
+ .water .drop{animation:watering .85s ease-in infinite}
+ [data-act=water] .arms{animation:tiltCan 3.6s ease-in-out infinite;transform-origin:90px 130px}
+ [data-act=cook] .spoon{animation:stir .86s ease-in-out infinite alternate;transform-origin:96px 123px}
+ [data-act=letter] .prop.letter{animation:unfold 2.5s ease-in-out infinite}
+ #littlePet.celebrate .hop{animation:skip .65s 3;transform-origin:90px 162px}
+ #miniYard:after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#fff9b34d,transparent 70%);animation:shine 5s ease-in-out infinite alternate;pointer-events:none}
+}
+@keyframes canopy{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
+@keyframes growFruit{from{transform:scale(.1) translateY(-12px)}to{transform:scale(1)}}
+@keyframes leafWave{to{transform:rotate(17deg)}}
+@keyframes watering{0%{opacity:0}24%{opacity:1}100%{opacity:0;transform:translate(-22px,53px)}}
+@keyframes tiltCan{40%,65%{transform:rotate(-14deg)}}
+@keyframes stir{from{transform:rotate(-32deg)}to{transform:rotate(18deg)}}
+@keyframes unfold{50%{transform:translateY(-7px)}}
+@media(max-width:360px){#orchard{padding-inline:10px}#orchard #orchTabs button{font-size:13px;padding:6px}#orchardBtn,#twoPaths #slowDay span{font-size:12px}#twoPaths #slowDay{grid-template-columns:24px 1fr}#twoPaths #slowDay svg{width:23px}#orchardBtn svg{width:27px}#orchard .orchRow strong{font-size:16px}#petFacts label{font-size:12px}#orchard #grove button{font-size:11px;width:37px;min-height:37px}}
+@media(prefers-reduced-motion:reduce){#orchard *{animation:none!important;transition:none!important}}
+#orchard #playDay{position:absolute;bottom:8px;left:10px;background:#4f412fcf;color:white;min-height:32px;border-radius:18px;padding:5px 12px;font-size:12px}
+#orchard [hidden]{display:none!important}
+#orchView input[type=date]{font:16px sans-serif;color:#714839;border:1px solid #e5cfb4;border-radius:10px;padding:8px;max-width:100%;background:white}
+#miniYard[data-period=夜深]:before,#miniYard[data-period=傍晚]:before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 84% 48%,#ffbe5633,#292657b3 75%)}
+#miniYard[data-period=傍晚]:before{background:linear-gradient(135deg,#ffbb5d50,#a4517760)}
+#miniYard[data-period=夜深] #littlePet{filter:drop-shadow(0 0 10px #ffb840aa)}
+#orchard .fruitLink{max-height:5.8em;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3}
+#orchard .whisper{max-height:35dvh;overflow:auto}
+#orchard .orchTop button:focus-visible,#grove button:focus-visible{outline:2px solid #874531;outline-offset:1px}
+#grove button.ripeFruit:before{border-radius:45% 55% 49% 51% / 50% 49% 56% 50%}
+@media(max-width:350px){#twoPaths #slowDay small{font-size:10px}#twoPaths #slowDay{padding-inline:3px}#orchardBtn{padding:0 2px;gap:2px}}
 </style>
 <body>
 <header><div id="light"></div><h1>桃溪小记</h1><span>一日一页，慢慢写。</span></header>
@@ -656,7 +734,10 @@ function selectDay(d,keepDay=false){
   motion(focus,[{transform:'scale(.68)'},{transform:'scale(1.1)',offset:.55},{transform:'none'}],380)
   bloom(focus)
  }
- motion($('article'),[{opacity:.45,transform:'translateY(10px)'},{opacity:1,transform:'none'}],320)
+ if(!reduced.matches){
+  const dateTitle=$('#date')
+  motion(dateTitle,[{opacity:.45},{opacity:1}],230)
+ }
 }
 const rabbit=button($('header'),'摸摸小兔',()=>greet())
 rabbit.id='rabbit'
@@ -814,7 +895,7 @@ function updateScene(force=false){
  if(!force&&previous===id)return
  previous=id
  tipIndex=0
- Object.assign(hero.dataset,{act:c.act,sky:c.sky,season:c.season,period:c.period})
+ Object.assign(hero.dataset,{act:window.orchard?.action()||c.act,sky:c.sky,season:c.season,period:c.period})
  weather.textContent=preview?'预览 · '+preview+' ⌄':c.season+' · '+(c.sky||c.fest||c.period)+' ⌄'
  say(c.lines[0])
 }
@@ -1346,7 +1427,7 @@ function report(){
  $('#exportAll').onclick=backup
 }
 function backup(){
- show('备份与恢复','<p>包含所有月份的日历、账本、附件、设置和小院。文件是明文，请妥善保管。只导入自己导出的文件。</p><label><input type="checkbox" id="privateData"> 备份包含私密周期记录</label><button id="downloadData" class="go">下载备份</button><label>从本机恢复<input type="file" accept=".json,application/json" id="importData"></label><p id="importMsg" role="status"></p>')
+ show('备份与恢复','<p>包含所有月份的日历、账本、附件、设置和小院。文件是明文，请妥善保管。只导入自己导出的文件。</p><label><input type="checkbox" id="privateData"> 备份包含私密周期记录</label><label><input type="checkbox" id="includeFacts"> 备份包含小兔的悄悄话</label><button id="downloadData" class="go">下载备份</button><label>从本机恢复<input type="file" accept=".json,application/json" id="importData"></label><p id="importMsg" role="status"></p>')
  const owned=k=>/^taoxi:\d{1,5}-\d{1,2}-\d{1,2}$/.test(k)||[dbKey,gardenKey,'taoxi.life.v1','taoxi.welcome.v1'].includes(k)
  const snapshot=()=>Object.fromEntries(Object.keys(demoStore).filter(owned).map(k=>[k,demoStore.getItem(k)]))
  $('#downloadData').onclick=()=>{
@@ -1360,8 +1441,14 @@ function backup(){
    }
    entries[dbKey]=JSON.stringify(records)
   }
+  const includeFacts=$('#includeFacts').checked
+  if(!includeFacts&&entries[dbKey]){
+   const records=JSON.parse(entries[dbKey])
+   if(records.orchard)records.orchard.facts={}
+   entries[dbKey]=JSON.stringify(records)
+  }
   const a=document.createElement('a')
-  a.href=URL.createObjectURL(new Blob([JSON.stringify({format:'taoxi-2',include,entries})],{type:'application/json'}))
+  a.href=URL.createObjectURL(new Blob([JSON.stringify({format:'taoxi-2',include,includeFacts,entries})],{type:'application/json'}))
   a.download='桃溪小记-'+key(new Date()).slice(6)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
  }
  const msg=$('#importMsg')
@@ -1376,8 +1463,8 @@ function backup(){
   const dateKey=k=>/^taoxi:\d{1,5}-\d{1,2}-\d{1,2}$/.test(k)&&key(parse(k))===k
   try{
    valid(file.size<=18*1024*1024)
-   const {format,entries,include}=JSON.parse(await file.text())
-   valid(format==='taoxi-2'&&object(entries)&&typeof include==='boolean'&&entries[gardenKey])
+   const {format,entries,include,includeFacts=true}=JSON.parse(await file.text())
+   valid(typeof includeFacts==='boolean'&&format==='taoxi-2'&&object(entries)&&typeof include==='boolean'&&entries[gardenKey])
    for(const [k,raw] of Object.entries(entries)){
     valid(owned(k)&&text(raw))
     if(k==='taoxi.welcome.v1'){valid(raw==='1');continue}
@@ -1391,6 +1478,13 @@ function backup(){
       if(item.audio)valid(text(item.audio)&&/^data:audio\/[a-z0-9.+_-]+;base64,/i.test(item.audio))
       if(item.ledger!=null)valid(Array.isArray(item.ledger)&&item.ledger.every(r=>Number.isSafeInteger(r.cents)&&text(r.memo)&&integer(r.id)))
       if(item.cycle)valid(include&&['开始','经期中','结束'].includes(item.cycle.phase)&&text(item.cycle.memo))
+     }
+     if(v.orchard!=null){
+      const o=v.orchard
+      valid(object(o)&&object(o.fruits)&&object(o.facts)&&object(o.suppers))
+      for(const [k,x] of Object.entries(o.fruits))valid(dateKey(k)&&text(x)&&x.length<=80)
+      for(const [k,x] of Object.entries(o.facts))valid(['nickname','drink','like','wish','note'].includes(k)&&text(x)&&x.length<=30)
+      for(const [k,x] of Object.entries(o.suppers))valid(dateKey(k)&&text(x)&&x.length<=40)
      }
      if(v.goals!=null)valid(object(v.goals)&&Object.values(v.goals).every(integer))
     }else if(k===gardenKey){
@@ -1424,11 +1518,17 @@ function backup(){
    if(!msg.isConnected||!panel.open)return
    const before=snapshot()
    const old=load(),next=JSON.parse(entries[dbKey]||'{"pages":{}}')
+   if(!includeFacts&&old.orchard){
+    next.orchard??={fruits:{},suppers:{}}
+    next.orchard.facts=old.orchard.facts
+    next.orchard.quiet=old.orchard.quiet
+    entries[dbKey]=JSON.stringify(next)
+   }
    if(!include){
     for(const [k,v] of Object.entries(old.pages))if(v.cycle)(next.pages[k]??={}).cycle=v.cycle
     entries[dbKey]=JSON.stringify(next)
    }
-   if(!confirm('将用备份替换当前日历、账本、附件、设置及小院。'+(include?'周期记录也会替换。':'原有周期记录保留。')+'建议先下载当前备份，确定恢复吗？'))return
+   if(!confirm('将用备份替换当前日历、账本、附件、设置及小院。'+(include?'周期记录也会替换。':'原有周期记录保留。')+(includeFacts?'悄悄话也会替换。':'原有悄悄话保留。')+'建议先下载当前备份，确定恢复吗？'))return
    function replace(values){
     for(const k of Object.keys(demoStore).filter(owned))demoStore.removeItem(k)
     for(const [k,v] of Object.entries(values))demoStore.setItem(k,v)
@@ -1496,7 +1596,7 @@ setTimeout(anniversary,1500)
 new MutationObserver(refresh).observe($('#days'),{childList:true})
 window.addEventListener('storage',()=>{db=load();refresh()})
 refresh()
-return {work,refresh,update,load,repeats,matches}
+return {work,refresh,update,load,repeats,matches,orchard:()=>db.orchard}
 })()
 </script><script>(()=>{
 const storeKey='taoxi.life.v1'
@@ -1556,7 +1656,7 @@ function respond(act,line,pose,celebrate=false){
  if(celebrate)bloom(rabbit,true)
  actTimer=setTimeout(()=>{
   delete hero.dataset.pose
-  hero.dataset.act=context().act
+  hero.dataset.act=window.orchard?.action()||context().act
  },8000)
 }
 const min=s=>Number(s.slice(0,2))*60+Number(s.slice(3))
@@ -1578,6 +1678,7 @@ function shift(now){
  const left=(payday(m+(payday(m)<today?1:0))-today)/86400000
  return {active,begin,until,left,duration}
 }
+window.taoxiShift=shift
 function display(now=new Date()){
  const s=shift(now)
  $('#shift span').textContent=(s.active?'下班 ':'上班 ')+s.duration
@@ -1690,7 +1791,7 @@ function settings(first){
   next.last={};next.reset=Date.now()
   if(!save(next))return
   demoStore.setItem(introKey,'1')
-  popup.close();lastShift=display();toast.hidden=true
+  popup.close();lastShift=display();toast.hidden=true;window.orchard?.sync()
   applyProfile()
   tell('设置已保存，'+petName()+'记住啦。')
   if(birthday())respond('gift','生日快乐！今天的第一束花送给你。','joy',true)
@@ -1849,7 +1950,7 @@ function touchTalk(zone){
  if(read(now).tasks.length&&read(now).tasks.every(t=>t.done))special.push('今天的待办全部打勾啦！来击掌。')
  special.push(...c.lines,...phrases[s.active?'work':'free'],petName()+'在呢，有什么想和我说的？')
  const topic=zone!=='hug'&&++counts[zone]%3===0
- const line=(topic&&pick(special))||pick(phrases[zone])||pick(special)||petName()+'在呢。'
+ const line=(zone!=='hug'&&window.orchard?.recall())||(topic&&pick(special))||pick(phrases[zone])||pick(special)||petName()+'在呢。'
  history.unshift(line)
  if(history.length>9)history.pop()
  const [act,pose]=zone==='hug'?['bouquet','calm']:zone==='ear'?['book','stretch']:zone==='paw'?['tea','joy']:['bouquet','joy']
@@ -2249,6 +2350,335 @@ const pauseGarden=(()=>{
  window.addEventListener('storage',showBar)
  showBar()
  return {monthly,showBar}
+})()
+</script><script>window.orchard=(()=>{
+ const empty=()=>({facts:{},fruits:{},suppers:{}})
+ const data=()=>journal.orchard()||empty()
+ const life=()=>JSON.parse(demoStore.getItem('taoxi.life.v1')||'{}')
+ const name=()=>life().profile?.name||'桃桃'
+ const fmt=d=>(d.getMonth()+1)+'月'+d.getDate()+'日'
+ const clock=d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')
+ const fromKey=k=>{const [y,m,d]=k.slice(6).split('-').map(Number);return new Date(y,m-1,d,12)}
+ function store(change){
+  return journal.update((page,db)=>change(db.orchard??=empty()))
+ }
+ const tray=document.createElement('div')
+ tray.id='twoPaths'
+ $('#slowDay').before(tray)
+ tray.append($('#slowDay'))
+ const entry=button(tray,'桃桃的小院',()=>open('today'))
+ entry.id='orchardBtn'
+ entry.innerHTML='<svg viewBox="0 0 44 44"><path d="M22 38V15M22 30L10 19M22 27L34 17" stroke="#885531" stroke-width="4" fill="none" stroke-linecap="round"/><path fill="#78a565" d="M9 27C-2 26 0 8 12 11C12-2 34-2 33 13C48 12 46 31 29 27Z"/><circle cx="12" cy="20" r="5" fill="#ffb076"/><circle cx="24" cy="10" r="5" fill="#ffdd88"/><circle cx="33" cy="21" r="5" fill="#f9896f"/></svg><span>桃桃的小院<small></small></span>'
+ const panel=document.createElement('dialog')
+ panel.id='orchard';panel.setAttribute('aria-label','桃溪小院')
+ panel.innerHTML='<div class="orchTop"><div id="orchTabs"></div><button aria-label="关闭小院">×</button></div><div id="orchView"></div>'
+ document.body.append(panel)
+ panel.querySelector('.orchTop>button').onclick=()=>panel.close()
+ const view=$('#orchView')
+ let tab='',year,month,phase='',lastFact='',touchCount=0,playTimer
+ function stopPreview(){clearInterval(playTimer);playTimer=null}
+ panel.addEventListener('close',stopPreview)
+ const tabs=[['today','平行生活'],['tree','记忆树'],['facts','悄悄话']]
+ const add=(el,label,fn)=>{const b=button(el,label,fn);b.textContent=label;return b}
+ tabs.forEach(([id,label])=>add($('#orchTabs'),label,()=>open(id)))
+ function open(id){
+  stopPreview()
+  tab=id
+  Array.from($('#orchTabs').children).forEach((b,i)=>b.setAttribute('aria-pressed',tabs[i][0]===id))
+  if(id==='tree'){year=day.getFullYear();month=day.getMonth();tree()}
+  if(id==='today')today()
+  if(id==='facts')facts()
+  if(!panel.open)panel.showModal()
+  panel.scrollTop=0
+ }
+ // 每次打开或回到网页时，以当前时钟和排班重建小院状态。
+ function routine(now=new Date()){
+  const shift=window.taoxiShift(now)
+  const active=shift.active
+  const h=now.getHours(),when=key(now)
+  const prefs=life().prefs||{days:[1,2,3,4,5],end:'18:00',start:'09:00'}
+  const works=d=>journal.work(d)??prefs.days.includes(d.getDay())
+  const make=(d,time)=>{const t=new Date(d);const [hour,minute]=time.split(':').map(Number);t.setHours(hour,minute,0,0);return t}
+  const yesterday=new Date(now);yesterday.setDate(now.getDate()-1)
+  const overnight=prefs.end<prefs.start
+  const end=make(now,prefs.end),start=make(now,prefs.start)
+  const off=works(overnight?yesterday:now)&&now>=end
+  const elapsed=now-end
+  const rest=!works(now)
+  const stages=[
+   ['tea','泡茶','把杯子烫暖，给你留了个靠窗的位置。'],
+   ['water','浇花','我在给花浇水，你放心忙。'],
+   ['basket','摘菜','菜园里转一圈，挑几片嫩叶。'],
+   ['letter','写信','写一张小纸条，等你回来拆。'],
+   ['cook','煮汤','汤正咕嘟咕嘟响，就快好啦！'],
+   ['supper','等你吃饭','你回来啦！先坐好，给你盛一碗。'],
+   ['book','读书','小灯点好了，陪你看会儿书。'],
+   ['sleep','睡觉','给你留了一盏灯，明天见。']
+  ]
+  let index,rows=[]
+  if(active){
+   const progress=(now-shift.begin)/(shift.until-shift.begin)
+   index=progress<.3?1:progress<.6?2:progress<.86?3:4
+   for(const [i,p] of [[1,0],[2,.3],[3,.6],[4,.86],[5,1]]){
+    const at=new Date(+shift.begin+(shift.until-shift.begin)*p)
+    rows.push([clock(at),stages[i][1],i===index,+at<=+now])
+   }
+  }else if(off&&elapsed<2*3600000){
+   index=5
+  }else if(h<6||h>=22)index=7
+  else if(!rest&&now<start)index=0
+  else index=h<9?0:h<12?1:h<15?2:h<17?3:h<18?4:h<20?5:6
+  if(!rows.length){
+   if(index===5&&off&&elapsed<2*3600000)rows=[[clock(end),'开饭',true,true],[clock(new Date(+end+7200000)),'收好碗筷',false,false]]
+   else if(rest)rows=[[6,0],[9,1],[12,2],[15,3],[17,4],[18,5],[20,6],[22,7]].map(([hour,i])=>[hour+':00',stages[i][1],i===index,h>=hour])
+   else rows=[[clock(now),stages[index][1],true,true],[fmt(shift.until)+' '+clock(shift.until),'下次上班',false,false]]
+  }
+  const [act,title,description]=stages[index]
+  const dawn=off&&elapsed<7200000&&h<10
+  const dish=['山药萝卜汤','香菇青菜面','番茄鸡蛋汤','南瓜小米粥','桂花小圆子','玉米蔬菜汤','桃花米糕'][now.getDay()]
+  return {act,title,description:dawn&&!active?'早饭准备好啦，吃完就安心补觉吧。':description,when,rows,dish:dawn?'红枣小米粥':dish,stages,caption:active?'你在上班':off&&elapsed<7200000?'下班回家':rest?'休息日':'小院日常'}
+ }
+ 
+ const arms=rabbit.querySelector('.arms')
+ arms.insertAdjacentHTML('afterbegin',`
+ <g class="prop water"><path d="M75 132L43 107 37 112 70 145" fill="#559383"/><path d="M37 110l7-6" stroke="#f5d59b" stroke-width="5"/><rect x="68" y="113" width="42" height="31" rx="9" fill="#619d91"/><ellipse cx="89" cy="114" rx="20" ry="5" fill="#bfdfbd"/><path d="M107 116q31 0 2 23" fill="none" stroke="#467568" stroke-width="5"/><use href="#flower" transform="translate(88 130) scale(.64)"/>${[0,1,2,3].map(i=>'<circle class="drop" cx="'+(37-i*2)+'" cy="114" r="2.8" fill="#8fddff" stroke="#fff" style="animation-delay:-'+i*.21+'s"/>').join('')}</g>
+ <g class="prop basket"><path d="M62 133Q88 65 116 133" stroke="#99602d" stroke-width="4" fill="none"/><g fill="#83ad46"><ellipse cx="88" cy="118" rx="8" ry="16"/><ellipse cx="101" cy="118" rx="12" ry="9"/></g><circle cx="74" cy="121" r="11" fill="#ea6854"/><path d="M57 122h64l-9 25H65Z" fill="#da9446" stroke="#aa632e" stroke-width="2"/><path d="M60 127h58m-55 8h52m-50 7h47" stroke="#ffce7d" stroke-width="3"/></g>
+ <g class="prop letter"><rect x="62" y="112" width="52" height="34" rx="4" fill="#ffedbe" stroke="#c08359" stroke-width="2"/><path d="M62 113l26 19 26-19" fill="#fff8df" stroke="#d99672" stroke-width="2"/><use href="#flower" transform="translate(88 131) scale(.64)"/></g>
+ <g class="prop cook supper"><path d="M58 121h62q-3 24-25 27H81q-20-4-23-27" fill="#c45e47"/><ellipse cx="89" cy="121" rx="31" ry="7" fill="#fff1b3"/><ellipse cx="89" cy="121" rx="25" ry="5" fill="#e49438"/><path d="M74 121l8-2m11 4 6-4" stroke="#709546" stroke-width="4"/><path class="spoon" d="M96 123l19-23" stroke="#925936" stroke-width="5" stroke-linecap="round"/><path class="steam" d="M74 116q-5-9 0-15m12 15q-6-7 1-13" fill="none" stroke="white" stroke-width="3"/></g>`)
+ function action(){
+  const c=context()
+  if(preview||c.fest||c.sky==='雨天'||c.sky==='雪天')return c.act
+  return routine().act
+ }
+ function sync(){
+  const r=routine()
+  const next=r.when+r.act+r.caption+name()+JSON.stringify(r.rows.map(row=>row[1]))+context().period
+  entry.querySelector('span').firstChild.textContent=name().slice(0,4)+'的小院'
+  entry.querySelector('small').textContent=r.title+' · 记忆树 ›'
+  const live=action()
+  if(!hero.dataset.pose&&hero.dataset.act!==live)hero.dataset.act=live
+  if(next!==phase){
+   if(phase&&!preview&&!document.hidden&&!$('dialog[open]')&&!hero.dataset.pose)say(r.description)
+   phase=next
+   if(tab==='today'&&panel.open&&!playTimer)today()
+  }
+ }
+ function today(){
+  const r=routine(),o=data(),f=o.facts
+  view.innerHTML='<div id="miniYard"><div id="littlePet"></div><span></span><button id="playDay">▷ 看一天</button></div><p class="whisper"></p><div id="itin"></div><button class="orchMain" id="together"></button><small>按手机时间和你的排班演绎，回来就能接上。小兔不会擅自消耗菜篮里的食材。</small>'
+  $('#miniYard').dataset.period=context().period
+  const mini=$('#littlePet')
+  mini.dataset.act=r.act
+  mini.dataset.season=context().season
+  const art=rabbit.querySelector('svg').cloneNode(true)
+  art.querySelector('defs').remove()
+  art.querySelectorAll('[id]').forEach(node=>node.removeAttribute('id'))
+  mini.append(art)
+  $('#miniYard span').textContent=r.caption+' · '+r.title
+  const text=$('#orchView .whisper')
+  text.textContent=(f.nickname?f.nickname+'，':'')+(r.act==='tea'&&f.drink?'给你留了一杯'+f.drink+'。':r.description)
+  for(const [time,label,active,done] of r.rows){
+   const row=document.createElement('div')
+   row.className=active?'present':done?'past':''
+   row.textContent=time+'　'+label+(active?' · 此刻':'')
+   $('#itin').append(row)
+  }
+  const btn=$('#together')
+  const meal=r.act==='supper'||o.suppers[r.when]
+  $('#playDay').onclick=()=>{
+   if(playTimer){stopPreview();today();return}
+   let step=0
+   function play(){
+    if(step>=r.stages.length){stopPreview();today();return}
+    const [act,title,desc]=r.stages[step++]
+    mini.dataset.act=act
+    $('#miniYard span').textContent='预览 · '+title
+    $('#playDay').textContent='回到现在'
+    text.textContent=desc
+    btn.hidden=true
+    $('#itin').hidden=true
+   }
+   play();playTimer=setInterval(play,2100)
+  }
+  if(r.act==='cook')text.textContent='正在煮'+r.dish+'。等你下班，就可以一起吃啦。'
+  btn.textContent=o.suppers[r.when]?'回看这顿饭':meal?'一起吃 · '+r.dish:r.act==='letter'?'拆开小纸条':'看看今天的信'
+  btn.onclick=()=>{
+   if(meal&&!o.suppers[r.when]){
+    if(routine().when!==r.when||routine().act!=='supper'){today();return}
+    if(!store(x=>x.suppers[r.when]??=r.dish))return
+    text.textContent='一碗'+r.dish+'，两双筷子。今天的记忆果长好啦！'
+    btn.textContent='去看今天的果子'
+    btn.onclick=()=>{year=new Date().getFullYear();month=new Date().getMonth();openTreeAt(year,month)}
+    mini.dataset.act='supper'
+    mini.classList.add('celebrate')
+   }else if(meal)openTreeAt(new Date().getFullYear(),new Date().getMonth())
+   else{
+    mini.dataset.act='letter'
+    text.textContent=letter()
+    btn.textContent='把纸条挂上记忆树'
+    btn.onclick=()=>keep(new Date(),text.textContent)
+   }
+  }
+ }
+ function letter(){
+  const f=data().facts
+  const n=f.nickname||'你'
+  const wish=f.wish?'还记得你想「'+f.wish+'」。只走一小步也好。':f.like?'今天也给「'+f.like+'」留点时间吧。':'今天的小事慢慢来，院子里一直有盏灯等你。'
+  return '给'+n+'：'+wish+' —— '+name()
+ }
+ function openTreeAt(y,m){
+  tab='tree';year=y;month=m
+  Array.from($('#orchTabs').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===1))
+  tree()
+ }
+ function records(){
+  const dates=new Set([...Object.keys(data().fruits),...Object.keys(data().suppers),...Object.keys(demoStore).filter(k=>/^taoxi:\d+-\d+-\d+$/.test(k))])
+  const groups=Array.from({length:12},()=>[])
+  for(const k of dates){
+   const d=fromKey(k)
+   if(d.getFullYear()!==year)continue
+   const record=read(d)
+   const lines=[data().fruits[k],record.special,...(record.pauses||[]).map(f=>'留白 · '+f.wish),data().suppers[k]?'一起吃了'+data().suppers[k]:''].filter(Boolean)
+   if(lines.length)groups[d.getMonth()].push({d,k,lines})
+  }
+  return groups.map(list=>list.sort((a,b)=>b.d-a.d))
+ }
+ function tree(){
+  const groups=records()
+  const total=groups.flat().length
+  view.innerHTML='<div class="orchRow"><button aria-label="上一年">‹</button><strong></strong><button aria-label="下一年">›</button></div><div id="grove"></div><div class="orchRow"><b id="fruitCount"></b><button id="keepDay"></button></div><div id="fruitList"></div><small>点月份看果子，点下方记录回到那一天。特别日子、留白花和共餐自动入树，日记只收录你选的摘录。</small>'
+  panel.scrollTop=0
+  const head=$('#orchView .orchRow')
+  head.querySelector('strong').textContent=year+' 年 · '+total+' 个记忆日'
+  head.firstChild.onclick=()=>{if(year>1900){year--;tree()}}
+  head.lastChild.onclick=()=>{year++;tree()}
+  const spots=[[90,49],[150,39],[210,49],[52,103],[117,99],[183,99],[248,103],[32,164],[90,160],[150,165],[210,160],[268,164]]
+  const grove=$('#grove')
+  grove.innerHTML=`<svg viewBox="0 0 300 260" aria-hidden="true">
+  <defs><linearGradient id="bark"><stop stop-color="#693d29"/><stop offset=".5" stop-color="#ae7046"/><stop offset="1" stop-color="#885039"/></linearGradient></defs>
+  <path d="M0 222Q42 181 107 212T300 188V260H0" fill="#abc398" opacity=".6"/>
+  <path d="M0 233Q91 207 154 226T300 213V260H0" fill="#c4ce80"/>
+  <ellipse cx="149" cy="240" rx="125" ry="15" fill="#9cac5459"/>
+  <path d="M92 247Q155 224 130 143L149 93Q143 205 189 245Q152 230 92 247" fill="url(#bark)"/>
+  ${spots.map(([x,y],i)=>'<path d="M147 216 Q'+(122+x*.16)+' '+(y+23)+' '+x+' '+(y-12)+'" stroke="'+(groups[i].length?'#995c34':'#ac8768')+'" stroke-width="'+(groups[i].length?5:2.6)+'" stroke-linecap="round" fill="none"/>').join('')}
+  ${spots.map(([x,y],i)=>'<g transform="translate('+x+' '+(y-17)+')"><g class="leaves" style="animation-delay:-'+i*.31+'s">'+Array.from({length:8},(_,j)=>'<ellipse cx="'+(Math.sin(j*3.75)*25)+'" cy="'+(Math.cos(j*3.75)*14)+'" rx="18" ry="14" fill="'+(groups[i].length?['#6e9850','#93b253','#acc75b','#7ca24d']:['#b7c78a','#cbd797','#d9dc9f','#b7c98a'])[j%4]+'" opacity=".89"/>').join('')+'<use href="#flower" transform="translate(-21 -11) scale(.42)"/><use href="#flower" transform="translate(22 -7) scale(.38)"/></g></g>').join('')}
+  <path d="M139 223Q136 233 114 243M160 217Q166 232 182 240" fill="none" stroke="#c18b58" stroke-width="3"/>
+  ${Array.from({length:22},(_,i)=>'<g transform="translate('+(i*57%300)+' '+(222+i*19%43)+')"><path d="M0 7Q-1 2 -6 1Q-1 0 0 4Q4 -2 7 2Q2 3 0 7" fill="#7a9e4b"/><use href="#flower" transform="scale(.32)"/></g>').join('')}
+  </svg>`
+  spots.forEach(([x,y],i)=>{
+   const b=button(grove,(i+1)+'月，'+groups[i].length+'个记忆日',()=>{month=i;list()})
+   b.style.left=x/3+'%';b.style.top=y/2.6+'%'
+   b.className=groups[i].length?'ripeFruit':'bud'
+   b.style.setProperty('--delay',-i*.32+'s')
+   b.textContent=(i+1)+'月'
+  })
+  function list(){
+   Array.from(grove.querySelectorAll('button')).forEach((b,i)=>b.setAttribute('aria-pressed',i===month))
+   $('#fruitCount').textContent=(month+1)+'月 · '+groups[month].length+' 颗果子'
+   const anchor=new Date(year,month,Math.min(day.getDate(),new Date(year,month+1,0).getDate()),12)
+   $('#keepDay').textContent='＋ 记下'+fmt(anchor)
+   $('#keepDay').onclick=()=>keep(anchor)
+   const box=$('#fruitList');box.replaceChildren()
+   for(const fruit of groups[month]){
+    const b=add(box,fmt(fruit.d)+'　'+fruit.lines.join(' · '),()=>fruitDetail(fruit))
+    b.className='fruitLink'
+   }
+   if(!groups[month].length)box.textContent='这一枝还在等第一颗果子。'
+  }
+
+  list()
+ }
+ function fruitDetail({d,k,lines}){
+  view.innerHTML='<button class="backTree">‹ 回到树下</button><div class="whisper"></div>'
+  panel.scrollTop=0
+  view.firstChild.onclick=tree
+  $('#orchView .whisper').textContent=d.getFullYear()+' 年 '+fmt(d)+'\n'+lines.join('\n')
+  add(view,'回到日历这一天',()=>{panel.close();selectDay(d);$('article').scrollIntoView({block:'nearest'})}).className='orchMain'
+  add(view,'修改我的摘录',()=>keep(d))
+  if(data().fruits[k])add(view,'删除摘录',()=>{if(confirm('只删除摘录，原日记保留。')&&store(o=>delete o.fruits[k]))tree()})
+  if(data().suppers[k])add(view,'忘记这顿饭',()=>{if(confirm('移除这次共餐记录？')&&store(o=>delete o.suppers[k]))tree()})
+ }
+ function keep(d,seed=''){
+  view.innerHTML='<h3></h3><textarea maxlength="80" placeholder="写一句值得记住的小事"></textarea><small>每天可留一段摘录，最多 80 字。仅展示在树上，不用于触摸对话。</small>'
+  panel.scrollTop=0
+  const picker=document.createElement('input')
+  picker.type='date';picker.setAttribute('aria-label','摘录日期')
+  picker.value=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
+  picker.min='1900-01-01';picker.max='9999-12-31'
+  view.firstChild.append('摘录日期 ',picker)
+  const input=view.querySelector('textarea')
+  const noteBtn=add(view,'摘取日记前 80 字',()=>input.value=read(d).note.slice(0,80))
+  const replace=add(view,'改用这张纸条',()=>input.value=seed.slice(0,80))
+  let initial='',previous
+  const save=add(view,'挂上记忆树',()=>{
+   if(!picker.value||!picker.validity.valid){picker.focus();return}
+   const text=input.value.trim()
+   if(!text){input.focus();return}
+   const existing=data().fruits[key(d)]
+   if(existing&&existing!==text&&(existing!==previous||initial!==previous)&&!confirm('这一天已有摘录，确定用新内容替换吗？'))return
+   if(store(o=>o.fruits[key(d)]=text))openTreeAt(d.getFullYear(),d.getMonth())
+  })
+  save.className='orchMain'
+  function setDate(){
+   if(!picker.value||!picker.validity.valid)return
+   const changed=input.value!==initial
+   d=new Date(picker.value+'T12:00:00')
+   previous=data().fruits[key(d)]
+   initial=previous||seed.slice(0,80)
+   if(!changed)input.value=initial
+   noteBtn.hidden=!read(d).note
+   replace.hidden=!(previous&&seed)
+   const label=previous?'更新这颗果子':'挂上记忆树'
+   save.textContent=label;save.setAttribute('aria-label',label)
+   if(previous&&changed)initial=''
+  }
+  picker.onchange=setDate
+  setDate()
+  add(view,'取消',()=>tab==='tree'?tree():open(tab))
+ }
+ const fields={nickname:'怎么称呼你',drink:'爱喝的饮品',like:'喜欢的事',wish:'最近的小心愿',note:'想让我记住的一句话'}
+ function facts(){
+  view.innerHTML='<p class="whisper"></p><small>只记你在这里写下的内容。摸摸小兔时，它会偶尔提起。清空一项再保存，就能忘记它。</small><form id="petFacts"></form>'
+  $('#orchView .whisper').textContent=letter()
+  const form=$('#petFacts')
+  for(const [k,label] of Object.entries(fields)){
+   const row=document.createElement('label');row.textContent=label
+   const input=document.createElement('input');input.value=data().facts[k]||'';input.maxLength=k==='nickname'?10:30;input.name=k;input.placeholder='选填';row.append(input);form.append(row)
+  }
+  const quiet=document.createElement('label')
+  quiet.innerHTML='<input type="checkbox" name="quiet"> 只在小院里提起，首页不说'
+  form.append(quiet);form.elements.quiet.checked=!!data().quiet
+  const save=add(form,'记住啦',()=>{});save.type='submit';save.className='orchMain'
+  form.onsubmit=e=>{
+   e.preventDefault()
+   const f={}
+   for(const k in fields)if(form.elements[k].value.trim())f[k]=form.elements[k].value.trim()
+   if(store(o=>{o.facts=f;o.quiet=form.elements.quiet.checked})){
+    lastFact='';touchCount=0;panel.close();say('好，记在小本子上啦！')
+   }
+  }
+  add(view,'忘记全部悄悄话',()=>{
+   if(confirm('只清除悄悄话，保留日记和记忆树。')&&store(o=>o.facts={})){
+    lastFact='';speech.textContent='';speech.classList.remove('show');facts()
+   }
+  })
+  const note=document.createElement('small');note.textContent='保存在此浏览器，备份时可勾选包含悄悄话。不调用外部聊天服务。';view.append(note)
+ }
+ function recall(){
+  if(data().quiet||++touchCount%2===0)return ''
+  const f=data().facts
+  const replies=[f.drink&&'要不要喝一杯'+f.drink+'？',f.like&&'还想和你一起'+f.like+'。',f.note&&'我还记得：'+f.note,f.wish&&'小心愿「'+f.wish+'」最近怎么样了？',f.nickname&&f.nickname+'，你来啦。']
+  const pool=replies.filter(Boolean)
+  if(!pool.length)return ''
+  lastFact=pool[(pool.indexOf(lastFact)+1)%pool.length]
+  return lastFact
+ }
+ window.addEventListener('journal-change',sync)
+ window.addEventListener('storage',sync)
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()})
+ setInterval(()=>{if(!document.hidden)sync()},15000)
+ sync()
+ return {sync,action,recall,routine}
 })()
 </script></body></html>
 
