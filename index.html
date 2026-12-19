@@ -688,6 +688,27 @@ header[data-period="夜深"] #rabbit svg{filter:drop-shadow(0 0 9px #ffeac164)}
  .heading small{font-size:11px}
  #mood{font-size:12px;padding-inline:7px}
 }
+.paint,.paintHead,.paintBody{display:none}
+.watercolor .paint.awake,.watercolor .paintHead,.watercolor .paintBody{display:inline}
+.watercolor .inkFallback,.watercolor svg[data-species] .hop>:is(.animalTail,circle,ellipse,use,.chestDetail),.watercolor svg[data-species] .head>:not(.paintHead,.petHat),.watercolor svg[data-species] .arms>ellipse{display:none!important}
+.watercolor svg[data-species] .head{animation:none;transform-origin:90px 104px}
+.watercolor .paintHead{transform-origin:90px 102px}
+.watercolor .petHat{transform:translateY(-22px)}
+.watercolor .arms{transform-origin:90px 146px}
+.watercolor [data-act=sleep] svg:is([data-species="3"],[data-species="12"]) .paint.awake{display:none}
+.watercolor [data-act=sleep] .paint.asleep{display:inline}
+.watercolor #animalGrid svg{transform:scale(1.05);padding:0}
+.watercolor #rabbit svg{filter:drop-shadow(0 4px 3px #693d2252)}
+@media(prefers-reduced-motion:no-preference){
+ .watercolor svg[data-species] .head{animation:listenSoft 7s ease-in-out infinite}
+ .watercolor [data-act=sleep] svg[data-species] .head{animation:dreamSoft 5s ease-in-out infinite}
+}
+@keyframes listenSoft{0%,58%,100%{transform:none}31%{transform:rotate(3deg)}74%{transform:rotate(-3deg) translateY(1px)}}
+@keyframes dreamSoft{50%{transform:rotate(3deg) translateY(3px)}}
+#petStyle{display:block;color:#476b5b;border:1px solid #cbd9cd;background:#eff3eb;border-radius:20px;font-size:13px;margin:12px auto 0;padding:9px 18px}
+.watercolor #rabbit svg{filter:drop-shadow(0 3px 2px #603b2438)}
+.watercolor .paintHead{transform-origin:90px 112px}
+@media(max-height:735px){#petPicker{padding:12px}#petPicker p{margin:2px 0 6px;font-size:12px}#animalGrid button{padding:2px 1px 5px}#animalGrid svg{max-height:64px}#animalGrid small{margin-top:0}}
 </style>
 <body>
 <header><div id="light"></div><h1>桃溪小记</h1><span>一日一页，慢慢写。</span></header>
@@ -1722,6 +1743,7 @@ function backup(){
      valid(Array.isArray(a.intervals)&&a.intervals.length===3&&a.intervals.every(integer))
      valid(object(v.moods)&&Object.values(v.moods).every(n=>integer(n)&&n<6)&&object(v.last))
      valid(Array.isArray(v.earned)&&v.earned.every(text)&&[v.owned,v.placed].every(l=>Array.isArray(l)&&l.every(n=>integer(n)&&n<3)))
+     valid(v.classic==null||typeof v.classic==="boolean")
      valid(v.animal==null||integer(v.animal)&&v.animal<14)
      if(v.profile)valid(text(v.profile.name)&&v.profile.name.length<=6&&text(v.profile.birth))
     }else{
@@ -1833,6 +1855,7 @@ const save=next=>{
  try{demoStore.setItem(storeKey,JSON.stringify(next));state=next;queueMicrotask(journal.refresh);return true}
  catch{alert('存储空间不足，没能保存，请清理空间后再试。');return false}
 }
+window.toggleStyle=()=>{const s=load();return save({...s,classic:!s.classic})}
 window.chooseAnimal=animal=>save({...load(),animal})
 const moods=[
  ['开心','😊','bouquet','这份开心，我替你夹进今天的花瓣里！','joy'],
@@ -3451,6 +3474,11 @@ const pauseGarden=(()=>{
    active.push(el.animate(frames,{duration,iterations,easing:'ease-in-out'}))
   }
   const [part,a,b,body]=moves[i]
+  if(document.documentElement.classList.contains('watercolor')){
+   const tilt=[3,3,-3,4,-3,3,-4,3,3,2,-3,-3,3,4][i]
+   const nod=[-1,2,1,-1,-2,1,-1,1,-1,3,-2,-2,1,2][i]
+   play(paintedHead,[{transform:'none'},{transform:'translateY('+nod+'px) rotate('+tilt+'deg)'},{transform:'rotate('+(-tilt*.55)+'deg)'},{transform:'none'}],zone==='hug'?1800:850,zone==='hug'?1:2)
+  }
   if(zone==='cheek'||zone==='hello'){
    const eyes=head.querySelector('.eyes')
    play(eyes,[{transform:'scaleY(1)'},{transform:'scaleY(.12)'},{transform:'scaleY(1)'}],240)
@@ -3555,7 +3583,48 @@ const pauseGarden=(()=>{
   if(i!==5)chest.insertAdjacentHTML('beforeend',path('M53 126Q89 137 125 126Q111 145 88 149Q67 144 53 126','url(#silkShade)')+pair(thread('M59 131l6 2 2 4 5 -1 4 5 6 -1','#ffecc0',1.2))+'<use href="#pendant" x="89" y="144"/>')
  }
 
+ // 图集中的坐标以原画像素为单位，颈部裁线沿着各自的衣领。
+ const boxes=[
+  [14,29,318,325,193],[320,24,619,325,184],[630,20,929,325,175],[945,0,1226,329,218],
+  [15,330,320,635,184],[347,343,589,634,173],[621,333,934,636,191],[938,347,1246,638,182],
+  [5,641,313,932,179],[328,643,604,933,163],[620,641,935,934,161],[946,649,1245,932,184],
+  [6,939,305,1248,215],[306,964,619,1249,177],[638,936,915,1252,223],[924,966,1249,1247,205]
+ ]
+ const imageUrl='spirits.png'
+ const source=new Image()
+ const sprite=(i,part='all')=>'<use class="paint'+(i>13?' asleep':' awake')+'" href="#art'+i+part+'"/>'
+ defs.insertAdjacentHTML('beforeend','<image id="paintAtlas" width="1254" height="1254" href="'+imageUrl+'"/>')
+ boxes.forEach(([x,y,right,bottom,neck],i)=>{
+  const w=right-x,h=bottom-y,s=163/Math.max(w,h)
+  const line='M0 '+(neck-37)+'Q'+w/2+' '+(neck+48)+' '+w+' '+(neck-37)
+  const matrix='translate('+(90-w*s/2)+' '+(171-h*s)+') scale('+s+')'
+  defs.insertAdjacentHTML('beforeend','<clipPath id="frame'+i+'"><rect width="'+w+'" height="'+h+'"/></clipPath>')
+  for(const [part,d] of [['all',''],['head',line+'V0H0Z'],['body',line+'V'+h+'H0Z']]){
+   const id='art'+i+part
+   defs.insertAdjacentHTML('beforeend',(d?'<clipPath id="'+id+'Cut"><path d="'+d+'" transform="translate(0 '+(part==='head'?6:-7)+')"/></clipPath>':'')+
+    '<g id="'+id+'" transform="'+matrix+'"><g clip-path="url(#frame'+i+')"><g '+(d?'clip-path="url(#'+id+'Cut)"':'')+'><use href="#paintAtlas" x="'+(-x)+'" y="'+(-y)+'"/></g></g></g>')
+  }
+ })
+ const paintedBody=svgGroup(hop.querySelector('.breath'),'paintBody',head)
+ const paintedHead=svgGroup(head,'paintHead',head.querySelector('#hat'))
+ head.querySelector('#hat').classList.add('petHat')
+ function mountArt(i){
+  const sleeping=i===3?14:i===12?15:null
+  for(const [part,el] of [['head',paintedHead],['body',paintedBody]]){
+   el.innerHTML=sprite(i,part)+(sleeping?sprite(sleeping,part):'')
+  }
+ }
+ function refreshStyle(){
+  const classic=JSON.parse(demoStore.getItem('taoxi.life.v1')||'{}').classic
+  document.documentElement.classList.toggle('watercolor',!!source.naturalWidth&&!classic)
+  const btn=$('#petStyle')
+  if(btn)btn.textContent=classic?'切换到手绘版':'切换到简笔版'
+ }
+ source.onload=refreshStyle
+ source.src=imageUrl
+
  function apply(i){
+  mountArt(i)
   stop();finish(i);gild(i)
   const art=design(i)
   rabbit.dataset.kind=i
@@ -3583,6 +3652,8 @@ const pauseGarden=(()=>{
   el.setAttribute('aria-hidden','true')
   el.innerHTML=design(i).face+texture(i)+pair(oval(54,96,19,11,'url(#pink)'))+pair('<use href="#eye" x="66" y="84"/>')+(noNose(i)?'':nose.map(n=>n.outerHTML.replace(/style="[^"]*"/g,'')).join(''))
   el.insertAdjacentHTML('beforeend','<use href="#pin'+i+'" transform="translate(131 52) scale(.83)"/>')
+  el.innerHTML='<g class="inkFallback">'+el.innerHTML+'</g>'+sprite(i)
+  el.setAttribute('viewBox','0 0 180 180')
   return el
  }
  window.petPortrait=()=>{
@@ -3595,6 +3666,10 @@ const pauseGarden=(()=>{
  panel.id='petPicker'
  panel.innerHTML='<div class="jhead"><strong>选一位小伙伴</strong><button aria-label="关闭选择">×</button></div><p>轻点切换，名字和回忆都保留。摸摸头、脸或手心，长按抱一抱。</p><div id="animalGrid"></div>'
  document.body.append(panel)
+ const style=button(panel,'切换画风',()=>{
+  if(window.toggleStyle())refreshStyle()
+ })
+ style.id='petStyle'
  panel.querySelector('button').onclick=()=>panel.close()
  const trigger=button($('#yardPane'),'换伙伴',()=>{
   const selected=+rabbit.dataset.kind
@@ -3614,6 +3689,7 @@ const pauseGarden=(()=>{
   b.append(portrait(i),name,label)
  })
  function reload(){
+  refreshStyle()
   const i=JSON.parse(demoStore.getItem('taoxi.life.v1')||'{}').animal
   apply(Number.isInteger(i)&&names[i]?i:3)
  }
