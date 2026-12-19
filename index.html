@@ -641,6 +641,53 @@ svg[data-species="13"] .arms>ellipse:last-of-type{transform:translate(16px,-1px)
 svg[data-species="9"] .arms>ellipse:first-of-type{transform-origin:62px 133px;transform:translateX(-14px)}
 svg[data-species="9"] .arms>ellipse:last-of-type{transform-origin:114px 133px;transform:translateX(14px)}
 #rabbit .fineLines,#rabbit .chestDetail{pointer-events:none}
+
+/* 溪山笺 */
+html{background:radial-gradient(ellipse at top,#f4f0e5,#dae3dc);color:#2e4942}
+body{background:linear-gradient(165deg,#d6e5dc,#f4f3ec 52%,#f7f2e8);box-shadow:0 0 60px #253c3212}
+header{filter:saturate(.78);background-position:50% 53%}
+header::before{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,#fffcedab,transparent 52%),linear-gradient(0deg,#dae6d8aa,transparent 25%);z-index:1}
+header h1{position:relative;z-index:2;font-family:"STKaiti","KaiTi","Songti SC",serif;font-size:clamp(24px,7.1vw,36px);letter-spacing:.1em;color:#274d45;font-weight:500;margin-bottom:8px;width:max-content;text-shadow:0 1px 8px #fffcef}
+header h1::after{content:'桃';font:12px/18px SimSun,serif;display:inline-block;vertical-align:middle;margin-left:4px;border-radius:4px;background:#ae5444;color:#fff5db;text-align:center;width:18px;letter-spacing:0;box-shadow:0 0 0 1px #ae5444,inset 0 0 0 1px #ffedcc;transform:rotate(-5deg)}
+#weather{background:#fffcf2b8;border:1px solid #fff9e4;font-size:12px;padding:6px 11px;letter-spacing:1px}
+#gear{background:#fffdf1cb;border:1px solid #fff7df}
+#farm{width:71%;left:14.5%;gap:7px}
+#farm button:before{border:1px solid #edd4a1;background:radial-gradient(ellipse,#eed2a2a1 1px,transparent 1.6px) 1px 3px/16px 9px,linear-gradient(#906043,#b78459 78%,#c69769);box-shadow:0 3px #865739,0 5px 6px #543c2659,inset 0 0 0 2px #fff0ba4d}
+#farm span{font:18px/23px sans-serif;width:23px;background:#5e412652}
+main>section,main>article{border:1px solid #fffcf6;box-shadow:0 6px 22px #3346370c,inset 0 0 0 1px #d0c4a847;background:linear-gradient(125deg,#fffef9,#fdfbf4);border-radius:18px}
+main>section{position:relative;padding-inline:14px}
+nav strong{letter-spacing:.09em;font-size:19px;font-family:"Songti SC",SimSun,serif;color:#2d5247}
+#week{color:#58736a;border-bottom:1px solid #e7e5d9;background:linear-gradient(90deg,transparent,#f3f3e9,transparent);margin-top:3px}
+#days button{font-family:Georgia,"Songti SC",serif;font-size:18px;font-variant-numeric:lining-nums}
+#days button small{font:11px/1.32 "PingFang SC","Microsoft YaHei",sans-serif}
+#days button:not(.selected,.out) small{color:#697b71}
+#days button.selected,#days button.hasPause.selected{background:linear-gradient(143deg,#729486,#335f54 85%);border-radius:44% 44% 14px 14px;box-shadow:inset 0 0 0 1px #61867b,inset 0 0 0 3px #fffcdf25,0 3px 6px #35574722}
+#days .out{opacity:.48}
+#today,#mood{background:#f8ede5;color:#96543e}
+#life{background:linear-gradient(100deg,#e7efe8,#f1f2e9);border-radius:12px;padding:2px 0}
+.heading i{border-color:#d8ccb2}
+.heading strong{letter-spacing:.06em}
+#homeDock{background:#fffdf7f7;border-radius:19px 19px 0 0;border-top:1px solid #ece7d9}
+#homeDock button{letter-spacing:.13em}
+#homeDock button:first-child{background:linear-gradient(120deg,#edf1e7,#e0ebe3);border-radius:14px}
+#animalGrid button{background:radial-gradient(ellipse at 50% 40%,#fffef6 18%,#f0eee3 95%);box-shadow:inset 0 0 0 1px #bfb28b33}
+#animalGrid svg{filter:drop-shadow(0 4px 3px #693b2b1f)}
+#petPicker .jhead strong{font-weight:500;letter-spacing:.14em}
+#petPicker{background:linear-gradient(145deg,#fffdf5,#f4f6ee)}
+.swayGem{transform-origin:137px 59px}
+@media(prefers-reduced-motion:no-preference){.swayGem{animation:pinSway 3.6s ease-in-out infinite alternate}}
+@keyframes pinSway{from{transform:rotate(-7deg)}to{transform:rotate(12deg)}}
+@media(max-width:365px){nav strong{font-size:16px;letter-spacing:0}main>section{padding-inline:9px}#days button{font-size:16px}#days button small{font-size:10px}}
+header[data-period="夜深"]::before{background:radial-gradient(ellipse at 74% 42%,#ffcf8a40,transparent 49%)}
+header[data-period="夜深"] #rabbit svg{filter:drop-shadow(0 0 9px #ffeac164)}
+@media(max-width:365px){header h1{font-size:22px}}
+@media(max-width:375px){
+ article{padding-inline:11px}
+ .heading{gap:4px;white-space:nowrap}
+ .heading strong{font-size:16px;letter-spacing:0}
+ .heading small{font-size:11px}
+ #mood{font-size:12px;padding-inline:7px}
+}
 </style>
 <body>
 <header><div id="light"></div><h1>桃溪小记</h1><span>一日一页，慢慢写。</span></header>
@@ -1832,7 +1879,7 @@ function respond(act,line,pose,celebrate=false){
  hero.dataset.pose=pose
  busy=Date.now()+8500
  say(line)
- if(hero.getBoundingClientRect().bottom<175)tell(line)
+ if(hero.getBoundingClientRect().bottom<hero.offsetHeight*.6)tell(line)
  if(celebrate)bloom(rabbit,true)
  actTimer=setTimeout(()=>{
   delete hero.dataset.pose
@@ -2167,6 +2214,7 @@ if(birthday())respond('gift','生日快乐！今天的第一束花送给你。',
 
 decorate();tick()
 })()
+
 </script><script>(()=>{
 const room=document.createElement('dialog')
 room.id='pastime'
@@ -3451,8 +3499,64 @@ const pauseGarden=(()=>{
 
 
  const noNose=i=>[1,9,11,13].includes(i)
+ // 淡彩晕染，全部尺寸共用一套矢量细节。
+ defs.insertAdjacentHTML('beforeend',`
+ <radialGradient id="iris" cx=".55" cy=".9" r=".84"><stop stop-color="#d79559"/><stop offset=".38" stop-color="#71402f"/><stop offset=".8" stop-color="#372826"/><stop offset="1" stop-color="#251d22"/></radialGradient>
+ <linearGradient id="leafJade" x2=".4" y2="1"><stop stop-color="#c3dbc1"/><stop offset=".5" stop-color="#739e85"/><stop offset="1" stop-color="#325946"/></linearGradient>
+ <linearGradient id="gilt" x2=".35" y2="1"><stop stop-color="#fff9cb"/><stop offset=".45" stop-color="#edbb69"/><stop offset=".8" stop-color="#ad692b"/><stop offset="1" stop-color="#f7dc9a"/></linearGradient>
+ <radialGradient id="petalWash" cx=".5" cy="1" r="1"><stop stop-color="#b65247"/><stop offset=".64" stop-color="#ef9d89"/><stop offset="1" stop-color="#fff3da"/></radialGradient>
+ <radialGradient id="roundWash" cx=".44" cy=".32" r=".66"><stop stop-color="#fff9dc" stop-opacity=".17"/><stop offset=".65" stop-color="#fff1d1" stop-opacity="0"/><stop offset=".92" stop-color="#a66040" stop-opacity=".18"/><stop offset="1" stop-color="#ffdea8" stop-opacity=".38"/></radialGradient>
+ <linearGradient id="silkShade" x2=".22" y2="1"><stop stop-color="#623622" stop-opacity=".38"/><stop offset=".46" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#562916" stop-opacity=".24"/></linearGradient>
+ <g id="bud"><path d="M0 0Q-6 -15 -17 -10Q-15 -1 0 0" fill="url(#leafJade)"/><path d="M-13 -8L0 0" stroke="#f4e4a5" stroke-width=".8"/></g>
+ <g id="hairpin"><use href="#bud"/><use href="#bud" transform="rotate(97) scale(.88)"/><use href="#bud" transform="rotate(165) scale(.8)"/>
+ ${[0,72,144,216,288].map(a=>'<g transform="rotate('+a+')"><path d="M0 1Q-10 -9 -4 -12Q-2 -14 0 -12Q3 -15 5 -11Q8 -6 0 1" fill="url(#petalWash)" stroke="#ffecd3" stroke-width=".65"/><path d="M0 0L-1 -7M1 -2L2 -6" stroke="#ffeaca" stroke-width=".65"/></g>').join('')}
+ <circle r="4" fill="url(#gilt)"/><circle r="1.8" cx="-1" cy="-1" fill="#fffee2"/></g>
+ <g id="pendant"><path d="M0 -8L8 0L0 9L-8 0Z" fill="url(#gilt)" stroke="#fff0b7"/><circle r="4.5" fill="url(#leafJade)" stroke="#fffad6"/><circle cx="-1" cy="-1" r="1.7" fill="#f1fff3"/><path d="M0 8v5" stroke="#a86534" stroke-width="1.4"/><circle cy="13" r="2" fill="#fbce77"/></g>`)
+ defs.querySelector('#eye').innerHTML=oval(0,0,5.65,7.45,'url(#iris)')+stroke('M-5 -3Q-3 -10 4 -6','#422c29',1.4)+oval(-1.85,-2.8,2.15,2.05,'#fffef5')+oval(2.4,.5,.95,1,'#fff7ea')+stroke('M-2 4q2 2 4 0','#f5ca8d',1)
+ const pin=head.querySelector('use[href="#flower"]')
+ const brooches=[
+  '<use href="#bud"/>'+oval(0,0,7,10,'#c5844b')+path('M-9 -2Q-7 -14 7 -7L9 -2Z','url(#gilt)')+hair('M-3 1l1 5',ivory),
+  '<use href="#bud"/>'+tokens[1],
+  '<use href="#pendant" transform="scale(1.3)"/>',
+  '<use href="#hairpin"/>',
+  '<use href="#bud"/><use href="#bud" transform="rotate(90)"/>'+oval(0,0,10,10,'url(#gilt)')+oval(0,0,8,8,'url(#leafJade)')+oval(-3,-3,3,3,ivory),
+  '<use href="#bud"/><use href="#bud" transform="rotate(120)"/>'+oval(-3,4,4,4,'#b55240')+oval(4,2,4,4,'#d17a5a'),
+  '<use href="#bud"/>'+path('M0 0Q-22 -22 -14 5L0 3Q19 16 14 -7Z','#944232')+oval(0,0,4,5,'url(#gilt)'),
+  '<use href="#hairpin" transform="scale(.8)"/><use href="#hairpin" transform="translate(9 6) scale(.51)"/>',
+  '<g transform="scale(.73)">'+tokens[8]+'</g>',
+  '<use href="#bud"/>'+ring(7,0,0,7,7,4,ivory)+oval(0,0,5,5,'url(#gilt)'),
+  '<use href="#bud"/>'+star+oval(0,0,3,3,ivory),
+  path('M0 0Q-19 -19 -13 6Q-9 11 0 2Q15 14 14 -6Q10 -11 0 0','#c64c60')+oval(0,0,4,4,'url(#gilt)'),
+  path('M-12 6L-15 -8L-6 -2L0 -14L7 -2L15 -9L11 6Z','url(#gilt)')+hair('M-10 3H10',ivory)+oval(0,-3,3,4,'#b94338'),
+  '<use href="#bud" transform="rotate(95)"/>'+oval(0,0,5,5,'url(#gilt)')+oval(-7,3,4,4,ivory)
+ ]
+ brooches.forEach((art,i)=>defs.insertAdjacentHTML('beforeend','<g id="pin'+i+'">'+art+'</g>'))
+ const jewels=svgGroup(head,'jewels',pin)
+ const glints=svgGroup(head,'glints',head.querySelector('.eyes'))
+ const accents=['#635972','#796249','#6c3623','#895442','#25705f','#698536','#854230','#b78454','#9b512c','#c88631','#9e522c','#bd605e','#9b4720','#354859']
+ function gild(i){
+  pin.setAttribute('href','#pin'+i)
+  const cool=[0,4,5,7,13].includes(i),c=accents[i]
+  const thread=(d,col,w=1)=>stroke(d,col,w)
+  const gold='url(#gilt)'
+  const strand=thread('M137 59Q146 65 140 77','#b68140',1)+oval(140,76,2.2,2.8,gold)+oval(140,81,2.8,3.6,cool?'url(#leafJade)':'#d56c57')+oval(139,80,1,1,cream)
+  jewels.innerHTML='<g class="swayGem">'+strand+'</g>'
+  const cheeks=pair(thread('M47 95l-2 3m7 -3-2 4m7 -3-2 3','#fff3d9',1.15))
+  const tufts=pair(thread('M40 76q3 -8 8 -11M41 81l4 -6M46 108l6 3m0 -2 5 3',cream,1.2))
+  const scales=Array.from({length:3},(_,j)=>pair(thread('M'+(36+j*5)+' '+(86-j*6)+'q1 6 7 4','#f6eabf',1.5))).join('')
+  const plume=pair(thread('M43 80q8 -11 17 -10M46 79l7 -4M47 103l11 5M55 103l6 3','#fffce5',1.8))
+  const brow=pair(thread('M56 75q6 -5 12 -2',c,1.3))
+  glints.innerHTML=(i===3||i===7?'':oval(89,i===5?84:82,i===5?62:60,i===5?41:43,'url(#roundWash)'))+
+   '<g opacity=".8">'+cheeks+([4,5].includes(i)?scales:[9,13].includes(i)?plume:tufts)+'</g>'+
+   (i===12||i===2?'':'<g opacity=".25">'+brow+'</g>')+pair(thread('M58 82q1 -4 4 -5','#fff3df',1.4))
+  if(i===3)glints.innerHTML+=pair(path('M49 75Q53 62 63 59Q55 66 54 72Z','#f4d6ba'))+thread('M74 49q10 -6 20 -4','#fffef2',2.5)
+  if(i===12)glints.innerHTML+=pair(path('M58 55Q63 50 76 51Q68 58 58 55','#ffe3a9'))
+  if(i===13)glints.innerHTML+=pair(thread('M49 64l12 -10m-5 11 14 -11m-6 10 11 -7','#b7c5c5',1.25))
+  if(i!==5)chest.insertAdjacentHTML('beforeend',path('M53 126Q89 137 125 126Q111 145 88 149Q67 144 53 126','url(#silkShade)')+pair(thread('M59 131l6 2 2 4 5 -1 4 5 6 -1','#ffecc0',1.2))+'<use href="#pendant" x="89" y="144"/>')
+ }
+
  function apply(i){
-  stop();finish(i)
+  stop();finish(i);gild(i)
   const art=design(i)
   rabbit.dataset.kind=i
   rabbit.querySelector('svg').dataset.species=i
@@ -3478,6 +3582,7 @@ const pauseGarden=(()=>{
   el.setAttribute('viewBox','0 0 180 150')
   el.setAttribute('aria-hidden','true')
   el.innerHTML=design(i).face+texture(i)+pair(oval(54,96,19,11,'url(#pink)'))+pair('<use href="#eye" x="66" y="84"/>')+(noNose(i)?'':nose.map(n=>n.outerHTML.replace(/style="[^"]*"/g,'')).join(''))
+  el.insertAdjacentHTML('beforeend','<use href="#pin'+i+'" transform="translate(131 52) scale(.83)"/>')
   return el
  }
  window.petPortrait=()=>{
