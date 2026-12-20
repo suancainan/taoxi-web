@@ -713,7 +713,7 @@ header[data-period="夜深"] #rabbit svg{filter:drop-shadow(0 0 9px #ffeac164)}
 #today{margin-left:2px;margin-right:0;width:52px}
 nav strong{font-size:17px;letter-spacing:0;white-space:nowrap}
 nav>button:not(#today,#openPlan){width:32px}
-#planShortcut{grid-column:1/-1}
+
 #days button:not(.selected){background-color:var(--load,transparent)}
 #days .arranged:after{content:'';position:absolute;bottom:1px;left:35%;width:30%;height:3px;border-radius:3px;background:var(--mark)}
 #plan,body>dialog:first-of-type{max-height:90dvh;overflow:auto;padding:16px}
@@ -759,6 +759,46 @@ nav>button:not(#today,#openPlan){width:32px}
 .dayEditor .actions button{min-height:40px}
 .dayEditor #save{background:#476e60}
 #planEditor button{font-size:13px}
+/* 日程本和快速记录 */
+#planTabs{display:flex;gap:2px;background:#eff1ea;border-radius:14px;padding:3px;margin:12px 0 8px}
+#plan #planTabs button{flex:1;background:transparent;color:#52675d;font-size:14px;white-space:nowrap;padding:0 3px;min-height:38px}
+#plan #planTabs button[aria-pressed=true]{background:#fffef9;color:#285647;box-shadow:0 1px 6px #3357461c;font-weight:600}
+#plan .jhead .findPlan{margin-left:auto;width:auto;font-size:14px;border-radius:13px;padding:0 14px}
+#plan .jhead button:last-child{background:transparent;margin-left:4px}
+#plan .weekBar button{background:none;font-size:13px;padding:0 4px}
+#plan .weekBar button:nth-child(2){font-family:Georgia,serif;font-size:16px;color:#455148}
+#plan .weekLine{grid-template-columns:76px minmax(0,1fr) 36px;align-items:center;padding:6px 0;gap:5px;border-color:#eae8df}
+#plan .weekLine .weekDate{background:transparent;white-space:nowrap;color:#45584d;font-size:14px;padding:0}
+#plan .weekLine .isToday{background:#436c5e;color:white}
+#plan .weekLine .weekAdd{background:none;color:#698573;font-size:20px}
+#plan .weekLine .weekItem{padding:1px 8px;margin:4px 0;line-height:1.45;color:#384f45;font-size:14px}
+#plan .weekItem small{display:block;color:#778175;font:12px/1.6 sans-serif}
+#plan .weekDone{opacity:.7;text-decoration:line-through}
+.clearDay{font-size:13px;color:#85897f;padding-left:10px}
+#plan .recoverLink{display:block;background:none;margin:14px auto 0;color:#746d62;font-size:13px}
+#planEditor summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:8px 3px;list-style:none}
+#planEditor summary::-webkit-details-marker{display:none}
+#planEditor summary::after{content:'›';color:#7b907e;font:22px Georgia}
+#planEditor details[open] summary::after{transform:rotate(90deg)}
+#planEditor details[open]{padding-bottom:10px}
+#planEditor #deadline[hidden],#planEditor #quickParse[hidden]{display:none}
+#planEditor #pickFree{float:right;min-height:32px;margin-bottom:6px}
+#planEditor #planStart{clear:both;display:block}
+#planEditor #alarmOptions small{display:block;margin:5px 0}
+#planEditor .longGoal{font-size:13px}
+.dayEditor h3{margin:4px 0 14px;font-size:18px;font-weight:500}
+.dayEditor .actions{margin:4px 0 0}
+.dayEditor .actions #save{width:96px}
+#yardPane>details,#yardPane>button[aria-label="悄悄话"]{grid-column:1/-1}
+#yardPane>details summary{font-size:13px;text-align:center;padding:8px;cursor:pointer;color:#657467}
+#homeSheet #writePane>button:not(#slowDay){min-height:48px}
+@media(max-width:355px){#plan{padding:12px}#plan .jhead strong{font-size:17px}#plan #planTabs button{font-size:13px}#plan .weekLine{grid-template-columns:65px minmax(0,1fr) 32px}}
+.dayEditor textarea:focus{outline:2px solid #7b9984;outline-offset:1px}
+#planEditor #deadline label{display:inline-block}
+#planEditor #deadline #clearDue{float:right;padding:0 8px;min-height:30px}
+#planEditor #deadline input{clear:both}
+#planEditor details:last-child{border-bottom:0}
+#planEditor #alarmOptions small{font-size:12px}
 </style>
 <body>
 <header><div id="light"></div><h1>桃溪小记</h1><span>一日一页，慢慢写。</span></header>
@@ -869,7 +909,7 @@ function render(){
  row.className='row';row.dataset.field=field;row.dataset.has=!!data[field]
  row.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="'+color+'" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" style="background:'+bg+'"><path d="'+path+'"/></svg>'+title+'<span></span><b>'+(!task&&data[field]?'›':'＋')+'</b>'
  const value=task?(data.tasks.some(t=>!t.parked)?data.tasks.filter(t=>t.done).length+' / '+data.tasks.filter(t=>!t.parked).length:''):data[field]
- row.querySelector('span').textContent=value||hint
+ row.querySelector('span').textContent=value||(task?'':hint)
  if(value)row.querySelector('span').className='filled'
  if(field==='note'&&value){
  row.style.flexWrap='wrap'
@@ -911,7 +951,7 @@ function edit(field,title,index,target=day){
  const data=read(target),task=field==='tasks',input=$('textarea')
  const old=task?data.tasks[index]?.text:data[field]
  const original=demoStore.getItem(key(target))
- $('h3').textContent=target.getFullYear()+'年'+(target.getMonth()+1)+'月'+target.getDate()+'日'+' · '+title
+ $('h3').textContent=(target.getMonth()+1)+'月'+target.getDate()+'日 · '+title
  input.value=old||''
  input.rows=field==='note'?7:2
  input.placeholder=fields.find(f=>f[0]===field)[2]
@@ -3274,11 +3314,13 @@ const pauseGarden=(()=>{
  link(memory,'内心天气',()=>showTrail(0))
  yard.append($('#orchardBtn'),$('#homeShop'),$('#shelf'))
  link(yard,'悄悄话',()=>orchard.open('facts'))
- link(yard,'记忆树',()=>orchard.open('tree'))
+
  const info=document.createElement('p')
  const stars=document.createElement('div')
  stars.id='goalStars'
- yard.append(stars,info)
+ const explain=document.createElement('details')
+ explain.innerHTML='<summary>小院如何跟随生活变化？</summary>'
+ explain.append(info);yard.append(stars,explain)
  function milestones(){
   stars.replaceChildren()
   for(const k of Object.keys(demoStore).filter(k=>/^taoxi:\d+-\d+-\d+$/.test(k))){
@@ -3901,31 +3943,55 @@ const pauseGarden=(()=>{
   anchor=start(d)
   panel.innerHTML='<div class="jhead"><strong>日程本</strong><button aria-label="关闭日程本">×</button></div><div id="planTabs"></div><div id="planBody"></div>'
   panel.querySelector('button').onclick=()=>panel.close()
-  titles.forEach((s,j)=>act($('#planTabs'),s,()=>show(j,anchor)).setAttribute('aria-pressed',i===j))
+  const bar=$('#plan .jhead'),close=bar.lastChild
+  const find=act(bar,'搜索',()=>show(1,anchor),'findPlan')
+  close.before(find)
+  find.setAttribute('aria-pressed',i===1)
+  bar.firstChild.textContent=i===5?'恢复记录':i===1?'日程搜索':'日程本'
+  for(const j of [0,2,3,4]){
+   const b=act($('#planTabs'),titles[j],()=>show(j,anchor))
+   b.setAttribute('aria-pressed',i===j)
+   if(j===4)b.textContent='月负荷'
+  }
   if(!panel.open)panel.showModal()
   panel.scrollTop=0
   ;[week,search,pending,free,pressure,recovery][i]($('#planBody'))
+  if(i!==5){
+   const foot=act(panel,'恢复',()=>show(5,anchor),'recoverLink')
+   foot.textContent='找回误删记录  ›'
+  }
  }
  function jump(d){panel.close();selectDay(d)}
  function week(root){
   const first=plus(anchor,-((anchor.getDay()+6)%7)),list=tasks(),annual=journal.repeats()
   const nav=row(root);act(nav,'‹ 上周',()=>show(0,plus(first,-7)))
-  act(nav,'本周',()=>show(0,new Date()))
+  const center=act(nav,'本周',()=>show(0,new Date()))
+  center.textContent=iso(first).slice(5).replace('-','/')+' — '+iso(plus(first,6)).slice(5).replace('-','/')
+  center.title='回到本周';center.setAttribute('aria-label','回到本周')
   act(nav,'下周 ›',()=>show(0,plus(first,7)))
-  put(root,'h4',iso(first)+' 至 '+iso(plus(first,6)))
+  nav.classList.add('weekBar')
+  $('#plan .jhead strong').textContent=first.getFullYear()+' 年 · 周日程'
   for(let j=0;j<7;j++){
    const d=plus(first,j),box=put(root,'div','','weekLine')
-   const l=load(d,list)
-   const date=act(box,fmt(d),()=>jump(d));date.style.background=tints[l.level]
+   const date=act(box,fmt(d),()=>jump(d))
+   date.textContent='周'+weeks[d.getDay()]+'　'+d.getDate()
+   date.className='weekDate'
+   if(key(d)===key(new Date()))date.classList.add('isToday')
+   if(heat)date.style.background=tints[load(d,list).level]
    const side=put(box,'div','')
    const r=read(d)
    if(r.special)put(side,'small','✿ '+r.special)
    for(const a of journal.matches(annual,d))put(side,'small','✿ '+a.text)
    for(const {t,i,d:source} of visible(list,d)){
-    const b=act(side,(t.done?'✓ ':'')+(t.start?label(t):t.due?time(t.due):'待办')+' '+t.text,()=>{jump(source);edit('tasks','编辑日程',i)})
+    const when=t.start?(t.start<+d?'00:00':time(t.start))+'–'+(t.end>=+plus(d,1)?'24:00':time(t.end)):t.due?time(t.due)+' 截止':''
+    const b=act(side,(t.done?'✓ ':'')+t.text,()=>{jump(source);edit('tasks','编辑日程',i)},'weekItem')
+    if(t.start&&(t.start<+d||t.end>+plus(d,1)))b.prepend('跨天 · ')
+    if(when)b.prepend(put(document.createDocumentFragment(),'small',when))
+    if(t.done)b.classList.add('weekDone')
     b.style.borderLeft='3px solid '+inks[Math.max(0,cats.indexOf(t.cat))]
    }
-   act(side,'＋ 安排',()=>{jump(d);edit('tasks','添加日程');expand()})
+   if(!side.children.length)put(side,'span','暂无日程','clearDay')
+   act(box,fmt(d)+' 添加日程',()=>{jump(d);edit('tasks','添加日程');expand()},'weekAdd').textContent='＋'
   }
  }
  function search(root){
@@ -3955,7 +4021,7 @@ const pauseGarden=(()=>{
  }
  function pending(root){
   const now=start(new Date()),list=tasks().filter(({t,d})=>!t.done&&(t.parked||d<now&&(!t.due||(t.end||t.due)<=Date.now())))
-  put(root,'p','以前未完成的待办和已搁置事项。改期保留时刻，截止时间会一起顺延。')
+  if(list.length)put(root,'small','点开一项即可改期、搁置或取消。')
   if(!list.length)put(root,'p','没有积压的事项。')
   for(const {t,i,d,k} of list){
    const box=put(root,'details','')
@@ -4031,9 +4097,11 @@ const pauseGarden=(()=>{
    if(n===1)b.style.gridColumnStart=d.getDay()+1
   }
   const legend=row(root);levels.forEach((name,i)=>put(legend,'small',name).style.background=tints[i])
-  put(root,'p','排班和日程合并计算，普通待办估算半小时。达到 5、10、12 小时或 3、6、9 项时依次升档。')
+  const explain=put(root,'details','')
+  put(explain,'summary','负荷怎么算？')
+  put(explain,'p','排班和日程合并计算，普通待办估算半小时。达到 5、10、12 小时或 3、6、9 项时依次升档。')
   act(root,heat?'关闭月历底色':'在月历显示负荷',()=>{heat=!heat;try{set('calendar.heat',heat?'1':'0')}catch{}render();show(4,anchor)})
-  balance(root,anchor)
+  act(root,'查看生活平衡月报',()=>{jump(anchor);$('#report').click()})
  }
  function recovery(root){
   put(root,'p','本机最多保留最近 15 次日历修改前的记录，含删除内容。不随备份导出。恢复会覆盖所列操作涉及日期的当前待办、日记和纪念日。')
@@ -4057,8 +4125,8 @@ const pauseGarden=(()=>{
  const editor=$('dialog');editor.classList.add('dayEditor')
  $('#deadline').insertAdjacentHTML('beforebegin',`<div id="planEditor">
  <button type="button" id="quickParse">识别时间</button>
- <button type="button" id="pickFree">找空闲</button>
- <details id="morePlan"><summary>日程时间、分类与重复</summary>
+
+ <details id="morePlan"><summary>时间、分类与重复</summary><button type="button" id="pickFree">帮我找空闲</button>
  <label>开始<input type="datetime-local" id="planStart"></label>
  <label>结束（可跨天）<input type="datetime-local" id="planEnd"></label>
  <div class="planRow"><select aria-label="分类" id="planCat">${cats.map(c=>'<option>'+c+'</option>').join('')}</select>
@@ -4066,8 +4134,15 @@ const pauseGarden=(()=>{
  <div id="repeatOptions"><label id="planInterval">每隔几天<input id="stepDays" type="number" min="1" max="365" value="2"></label>
  <label>重复至（含当天）<input id="planUntil" type="date"></label><small>按当前排班生成，单次最多 366 项、跨度两年。每月遇短月取月末。</small></div>
  <small id="seriesInfo"></small></details>
- <details id="alarmOptions"><summary>多次提醒</summary><div class="planRow">${[1440,60,15,0].map((n,i)=>'<label><input type="checkbox" value="'+n+'">'+['提前一天','1 小时','15 分钟','到点'][i]+'</label>').join('')}</div><small>日程按开始时间，待办按截止时间。网页需保持打开，后台可能延迟。</small></details></div>`)
- const alarms=()=>Array.from(document.querySelectorAll('#alarmOptions input'))
+ <details id="alarmOptions"><summary>截止与提醒</summary><div class="planRow">${[1440,60,15,0].map((n,i)=>'<label><input type="checkbox" value="'+n+'">'+['提前一天','1 小时','15 分钟','到点'][i]+'</label>').join('')}</div><small>日程按开始时间，待办按截止时间。网页需保持打开，后台可能延迟。</small></details></div>`)
+ const goal=$('#deadline .longGoal')
+ $('#morePlan').append(goal)
+ const deadline=$('#deadline')
+ $('#alarmOptions summary').after(deadline)
+ const hint=deadline.querySelector('small')
+ hint.textContent='保存后可点「手机提醒」导入系统日历，后续更改需在系统中同步。'
+ $('#alarmOptions').append(hint)
+ const alarms=()=>Array.from(document.querySelectorAll('#alarmOptions input[type=checkbox]'))
  function expand(){$('#morePlan').open=true}
  function options(){
   const r=$('#planRepeat').value
@@ -4106,7 +4181,17 @@ const pauseGarden=(()=>{
   $('#planRepeat').value='';$('#stepDays').value=2;options()
   $('#planUntil').value=iso(plus(d,90))
   $('#seriesInfo').textContent=t.series?'本次修改只影响这一项。':'只填开始时间时默认安排 1 小时。'
-  $('#morePlan').open=!!t.start;$('#alarmOptions').open=false
+  $('#morePlan').open=!!t.start;$('#alarmOptions').open=!!t.due&&!t.start
+  function summary(){
+   const date=$('#planStart').value,cat=$('#planCat').value,r=$('#planRepeat')
+   const bits=[date?date.slice(5).replace('T',' '):'',cat!=='生活'?cat:'',r.value?r.selectedOptions[0].textContent:t.series?'重复':'',$('#longGoal').checked?'长期目标':''].filter(Boolean)
+   $('#morePlan summary').textContent=bits.join(' · ')||'时间、分类与重复'
+   const due=$('#due').value
+   const selected=alarms().filter(x=>x.checked)
+   $('#alarmOptions summary').textContent=date||due?(due&&!date?due.slice(5).replace('T',' ')+' 截止 · ':'')+(selected.length?selected.length+' 次提醒':'不提醒'):'截止与提醒'
+  }
+  $('#planEditor').onchange=summary
+  $('#clearDue').onclick=()=>{$('#due').value='';summary()}
   alarms().forEach(b=>b.checked=(t.alarms||[0]).includes(+b.value))
   function timing(){
    const timed=!!$('#planStart').value
@@ -4115,6 +4200,7 @@ const pauseGarden=(()=>{
    if(timed)$('#due').value=''
    $('#due').closest('#deadline').querySelector('label[for=due]').textContent=timed?'已按日程开始时间提醒':'截止时间（可选）'
    if(!timed)$('#planEnd').value=''
+   deadline.hidden=timed;summary()
   }
   $('#planStart').onchange=timing;timing()
   $('#pickFree').onclick=()=>show(3,d<start(new Date())?new Date():d)
@@ -4126,10 +4212,11 @@ const pauseGarden=(()=>{
   }
   input.oninput=()=>{
    const match=parseText(input.value.trim(),d)
+   $('#quickParse').hidden=!match
    $('#quickParse').textContent=match?'填入 '+localTime(match.x).slice(5).replace('T',' '):'识别时间'
   }
   input.oninput()
-  if(field==='tasks'&&!t.text)input.placeholder='添加待办，或输入“明天下午三点开会”'
+  if(field==='tasks'&&!t.text)input.placeholder='例如：明天下午三点开会'
  }
  function allow(items,all){
   const busy=all.filter(({t})=>!t.done&&!t.parked&&span(t)).map(({t})=>t)
@@ -4206,8 +4293,7 @@ const pauseGarden=(()=>{
  const open=()=>show(0)
  const entry=act($('nav'),'日程',open)
  entry.id='openPlan';$('#today').before(entry)
- const shortcut=act($('#writePane'),'日程本 · 周视图与搜索',open)
- shortcut.id='planShortcut';$('#newTask').after(shortcut)
+
  function decorate(){
   const list=tasks()
   for(const b of $('#days').children){
@@ -4252,6 +4338,7 @@ const pauseGarden=(()=>{
  decorate()
  return {balance,prepare,saveTask,removeSeries,label,fresh,valid,commit,beforeImport,show,parseText}
 })()
+
 </script></body></html>
 
 
