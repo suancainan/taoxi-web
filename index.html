@@ -612,35 +612,19 @@ nav button,#journalBar button,#homeDock button{color:#526c61}
 #animalGrid svg{display:block;width:100%;height:auto;padding:0;filter:drop-shadow(0 3px 2px #6a4a3218)}
 #animalGrid button:nth-child(13){grid-column:2}
 #animalGrid *{animation:none}
-.animalTail{transform-origin:130px 145px;animation:tailSwing 3s ease-in-out infinite}
-.animalCrown{transform-origin:90px 62px;animation:petWink 5s ease-in-out infinite}
-[data-kind="10"] .animalTail{animation-duration:1s}
-[data-kind="13"] .animalCrown,[data-kind="9"] .animalCrown{animation-duration:2s}
-@keyframes tailSwing{50%{transform:rotate(-15deg)}}
-@keyframes petWink{40%,55%{transform:none}47%{transform:rotate(5deg) scaleY(.93)}}
-@media(prefers-reduced-motion:reduce){.animalTail,.animalCrown{animation:none}}
 #days button.selected:nth-child(n){color:#fff}
 #days button:not(.selected):is(:nth-child(7n+1),:nth-child(7n)),#week :is(:first-child,:last-child){color:#b66b58}
 #days .now:not(.selected){box-shadow:inset 0 0 0 1px #839f8c}
 #homeSheet .jhead button,#timePath button,#petPicker .jhead button{background:#edf1e9;color:#455e51}
 #timePath button[aria-pressed=true],#timePath .mainPath{background:#507669;box-shadow:none}
 #animalGrid button{min-height:62px}
-svg[data-species="5"] .arms>ellipse{display:none}
-svg:is([data-species="9"],[data-species="13"]) .arms>ellipse{ry:14px;rx:10px}
 @media(prefers-reduced-motion:no-preference){#animalGrid button:active{transform:translateY(-3px)}}
 #animalGrid small{display:block;font-size:clamp(10px,2.8vw,12px);color:#66776d;line-height:1.5;margin-top:2px}
 #animalGrid button{font-weight:500;background:radial-gradient(ellipse at 50% 30%,#fffefa,#f1f0e9)}
 #animalGrid button[aria-pressed=true]{background:linear-gradient(#edf6ea,#d7ebdf)}
 #animalGrid svg{transform:scale(1.09)}
 #rabbit .token{pointer-events:none;filter:drop-shadow(0 2px 2px #84552b44)}
-svg[data-species="2"] .arms>ellipse:last-child{transform-origin:114px 133px;transform:rotate(-29deg)}
 #rabbit .arms{transform-origin:88px 132px}
-svg[data-species="13"] .arms>ellipse{rx:13px;ry:21px}
-svg[data-species="13"] .arms>ellipse:first-of-type{transform:translate(-16px,-1px) rotate(34deg);transform-origin:62px 133px}
-svg[data-species="13"] .arms>ellipse:last-of-type{transform:translate(16px,-1px) rotate(-34deg);transform-origin:114px 133px}
-svg[data-species="9"] .arms>ellipse:first-of-type{transform-origin:62px 133px;transform:translateX(-14px)}
-svg[data-species="9"] .arms>ellipse:last-of-type{transform-origin:114px 133px;transform:translateX(14px)}
-#rabbit .fineLines,#rabbit .chestDetail{pointer-events:none}
 
 /* 溪山笺 */
 html{background:radial-gradient(ellipse at top,#f4f0e5,#dae3dc);color:#2e4942}
@@ -674,9 +658,6 @@ nav strong{letter-spacing:.09em;font-size:19px;font-family:"Songti SC",SimSun,se
 #animalGrid svg{filter:drop-shadow(0 4px 3px #693b2b1f)}
 #petPicker .jhead strong{font-weight:500;letter-spacing:.14em}
 #petPicker{background:linear-gradient(145deg,#fffdf5,#f4f6ee)}
-.swayGem{transform-origin:137px 59px}
-@media(prefers-reduced-motion:no-preference){.swayGem{animation:pinSway 3.6s ease-in-out infinite alternate}}
-@keyframes pinSway{from{transform:rotate(-7deg)}to{transform:rotate(12deg)}}
 @media(max-width:365px){nav strong{font-size:16px;letter-spacing:0}main>section{padding-inline:9px}#days button{font-size:16px}#days button small{font-size:10px}}
 header[data-period="夜深"]::before{background:radial-gradient(ellipse at 74% 42%,#ffcf8a40,transparent 49%)}
 header[data-period="夜深"] #rabbit svg{filter:drop-shadow(0 0 9px #ffeac164)}
@@ -688,26 +669,24 @@ header[data-period="夜深"] #rabbit svg{filter:drop-shadow(0 0 9px #ffeac164)}
  .heading small{font-size:11px}
  #mood{font-size:12px;padding-inline:7px}
 }
-.paint,.paintHead,.paintBody{display:none}
-.watercolor .paint.awake,.watercolor .paintHead,.watercolor .paintBody{display:inline}
-.watercolor .inkFallback,.watercolor svg[data-species] .hop>:is(.animalTail,circle,ellipse,use,.chestDetail),.watercolor svg[data-species] .head>:not(.paintHead,.petHat),.watercolor svg[data-species] .arms>ellipse{display:none!important}
-.watercolor svg[data-species] .head{animation:none;transform-origin:90px 104px}
-.watercolor .paintHead{transform-origin:90px 102px}
-.watercolor .petHat{transform:translateY(-22px)}
-.watercolor .arms{transform-origin:90px 146px}
-.watercolor [data-act=sleep] svg:is([data-species="3"],[data-species="12"]) .paint.awake{display:none}
-.watercolor [data-act=sleep] .paint.asleep{display:inline}
-.watercolor #animalGrid svg{transform:scale(1.05);padding:0}
-.watercolor #rabbit svg{filter:drop-shadow(0 4px 3px #693d2252)}
+.paint.asleep{display:none}
+.paint.awake,.paintHead,.paintBody{display:inline}
+svg[data-species] .head{animation:none;transform-origin:90px 104px}
+.paintHead{transform-origin:90px 102px}
+.petHat{transform:translateY(-22px)}
+.arms{transform-origin:90px 146px}
+[data-act=sleep] .paint.asleep{display:inline}
+[data-act=sleep] svg:is([data-species="3"],[data-species="12"]) .paint.awake{display:none}
+#animalGrid svg{transform:scale(1.05);padding:0}
+#rabbit svg{filter:drop-shadow(0 4px 3px #693d2252)}
 @media(prefers-reduced-motion:no-preference){
- .watercolor svg[data-species] .head{animation:listenSoft 7s ease-in-out infinite}
- .watercolor [data-act=sleep] svg[data-species] .head{animation:dreamSoft 5s ease-in-out infinite}
+ svg[data-species] .head{animation:listenSoft 7s ease-in-out infinite}
+ [data-act=sleep] svg[data-species] .head{animation:dreamSoft 5s ease-in-out infinite}
 }
 @keyframes listenSoft{0%,58%,100%{transform:none}31%{transform:rotate(3deg)}74%{transform:rotate(-3deg) translateY(1px)}}
 @keyframes dreamSoft{50%{transform:rotate(3deg) translateY(3px)}}
-#petStyle{display:block;color:#476b5b;border:1px solid #cbd9cd;background:#eff3eb;border-radius:20px;font-size:13px;margin:12px auto 0;padding:9px 18px}
-.watercolor #rabbit svg{filter:drop-shadow(0 3px 2px #603b2438)}
-.watercolor .paintHead{transform-origin:90px 112px}
+#rabbit svg{filter:drop-shadow(0 3px 2px #603b2438)}
+.paintHead{transform-origin:90px 112px}
 @media(max-height:735px){#petPicker{padding:12px}#petPicker p{margin:2px 0 6px;font-size:12px}#animalGrid button{padding:2px 1px 5px}#animalGrid svg{max-height:64px}#animalGrid small{margin-top:0}}
 #openPlan{font:14px sans-serif;width:46px;flex:none}
 #today{margin-left:2px;margin-right:0;width:52px}
@@ -1153,28 +1132,12 @@ schedule()
 </script><script>const hero=$('header')
 rabbit.innerHTML=`<svg viewBox="0 0 180 180" aria-hidden="true">
 <defs>
-<radialGradient id="fur" cx=".38" cy=".26" r=".76"><stop stop-color="#fffef5"/><stop offset=".72" stop-color="#fff3df"/><stop offset=".95" stop-color="#f4d4ba"/><stop offset="1" stop-color="#e9b798"/></radialGradient>
-<radialGradient id="pink"><stop stop-color="#ff9186"/><stop offset="1" stop-color="#ffb09e" stop-opacity="0"/></radialGradient>
 <linearGradient id="silk" x2=".25" y2="1"><stop stop-color="#ffe392"/><stop offset="1" stop-color="#fa776b"/></linearGradient>
-<g id="ear"><ellipse rx="14" ry="36" fill="url(#fur)"/><ellipse rx="8" ry="27" cy="3" fill="#ffb49f"/><ellipse rx="4" ry="19" cy="6" fill="#fa9285"/></g>
-<g id="eye"><ellipse rx="5.1" ry="7" fill="#512e27"/><circle cx="-1.7" cy="-2.7" r="1.8" fill="white"/><circle cx="1.4" cy="3" r="1.1" fill="#ffc08c"/></g>
 <g id="flower">${Array.from({length:5},(_,i)=>'<ellipse fill="url(#silk)" ry="7" rx="5" cy="-6" transform="rotate('+i*72+')"/>').join('')}<circle r="4" fill="#ffdf76"/></g>
-<g id="foot"><ellipse rx="16" ry="20" fill="url(#fur)"/><ellipse rx="8" ry="9" cy="4" fill="#ffb29e"/><circle r="3" cx="-7" cy="-7" fill="#ffb29e"/><circle r="3" cy="-10" fill="#ffb29e"/><circle r="3" cx="7" cy="-7" fill="#ffb29e"/></g>
 </defs>
 <ellipse cx="94" cy="162" rx="60" ry="10" fill="#653713" opacity=".24"/>
 <g class="hop">
-<circle cx="138" cy="140" r="16" fill="url(#fur)"/>
-<ellipse cx="90" cy="129" rx="48" ry="39" fill="url(#fur)"/>
-<use href="#foot" transform="translate(54 149) rotate(-26)"/><use href="#foot" transform="translate(125 149) rotate(26)"/>
 <g class="breath"><g class="head">
-<g class="ear"><use href="#ear" transform="translate(68 43) rotate(-18)"/></g>
-<use href="#ear" transform="translate(113 43) rotate(23)"/>
-<path fill="url(#fur)" d="M35 75Q42 40 84 40Q78 33 73 35Q83 29 93 39Q132 37 144 75C171 120 119 123 90 122C47 125 9 111 35 75Z"/>
-<ellipse cx="53" cy="96" rx="20" ry="12" fill="url(#pink)"/><ellipse cx="122" cy="96" rx="20" ry="12" fill="url(#pink)"/>
-<g class="eyes"><use href="#eye" x="65" y="84"/><use href="#eye" x="110" y="84"/></g>
-<path class="shut" d="M58 85q7 7 14 0M103 85q7 7 14 0" stroke="#653729" stroke-width="3" fill="none" stroke-linecap="round"/>
-<path d="M83 91Q88 88 93 91L88 95Z" fill="#e3796b"/><path d="M81 96q4 5 7-1q3 6 7 1" stroke="#955344" stroke-width="1.7" fill="none"/>
-<use href="#flower" x="129" y="54"/>
 </g>
 <path class="scarf" d="M53 119Q88 135 127 118" stroke="#d95649" fill="none" stroke-width="13" stroke-linecap="round"/>
 <g class="arms">
@@ -1182,7 +1145,6 @@ rabbit.innerHTML=`<svg viewBox="0 0 180 180" aria-hidden="true">
 <g class="book"><path d="M54 115l34 7 34-7v29l-34 8-34-8Z" fill="#649b95" stroke="#fff5cd" stroke-width="3"/><path d="M88 123v27" stroke="#395e5b"/><use href="#flower" transform="translate(104 132) scale(.43)"/></g>
 <g class="gift"><rect x="66" y="115" width="44" height="33" rx="4" fill="#d74b3c"/><path d="M88 115v33M66 125h44M88 115q-24-19-16 0h32q8-19-16 0" stroke="#ffdc76" stroke-width="5" fill="none"/></g>
 <g class="bouquet"><path d="M72 116l23 35 12-37Z" fill="#9ab858"/><use href="#flower" x="80" y="118"/><use href="#flower" x="99" y="113"/></g>
-<ellipse cx="62" cy="133" rx="15" ry="11" fill="url(#fur)" transform="rotate(29 62 133)"/><ellipse cx="114" cy="133" rx="15" ry="11" fill="url(#fur)" transform="rotate(-29 114 133)"/>
 </g></g>
 <g class="umbrella" transform="rotate(15 143 123)"><path d="M143 133V-4" stroke="#8f5236" stroke-width="4"/><path d="M68 41Q143-42 218 41Q195 32 180 45Q162 32 143 45Q125 32 106 45Q90 30 68 41" fill="url(#silk)"/><path d="M106 45Q119 12 143 0V45M143 0Q168 13 180 45" fill="none" stroke="#fff2b9" stroke-width="2"/></g>
 <text class="sleep" x="135" y="56" fill="white" stroke="#7e6885" paint-order="stroke" stroke-width="2" font-size="20">Z z</text>
@@ -1851,7 +1813,7 @@ function backup(){
      valid(Array.isArray(a.intervals)&&a.intervals.length===3&&a.intervals.every(integer))
      valid(object(v.moods)&&Object.values(v.moods).every(n=>integer(n)&&n<6)&&object(v.last))
      valid(Array.isArray(v.earned)&&v.earned.every(text)&&[v.owned,v.placed].every(l=>Array.isArray(l)&&l.every(n=>integer(n)&&n<3)))
-     valid(v.classic==null||typeof v.classic==="boolean")
+     if(Object.hasOwn(v,"classic")){delete v.classic;entries[k]=JSON.stringify(v)}
      valid(v.animal==null||integer(v.animal)&&v.animal<14)
      if(v.profile)valid(text(v.profile.name)&&v.profile.name.length<=6&&text(v.profile.birth))
     }else{
@@ -1960,10 +1922,11 @@ const defaults={start:'09:00',end:'18:00',pay:10,days:[1,2,3,4,5],intervals:[60,
 const load=()=>JSON.parse(demoStore.getItem(storeKey))||{prefs:defaults,moods:{},earned:[],owned:[],placed:[],last:{}}
 let state=load()
 const save=next=>{
+ delete next.classic
  try{demoStore.setItem(storeKey,JSON.stringify(next));state=next;queueMicrotask(journal.refresh);return true}
  catch{alert('存储空间不足，没能保存，请清理空间后再试。');return false}
 }
-window.toggleStyle=()=>{const s=load();return save({...s,classic:!s.classic})}
+
 window.chooseAnimal=animal=>save({...load(),animal})
 const moods=[
  ['开心','😊','bouquet','这份开心，我替你夹进今天的花瓣里！','joy'],
@@ -1980,10 +1943,6 @@ const care=[
 ]
 const decor=[['桃花风铃',5],['溪边花丛',10],['暖灯串',15]]
 const coins=()=>state.earned.length*5-state.owned.reduce((sum,i)=>sum+decor[i][1],0)
-rabbit.querySelector('.head').insertAdjacentHTML('beforeend',`
-<g class="moodFace joyEyes"><path d="M58 86q7-11 14 0M103 86q7-11 14 0" stroke="#653729" stroke-width="3.5" fill="none" stroke-linecap="round"/></g>
-<g class="moodFace angry"><path d="M56 72l14 5M119 72l-14 5" stroke="#955344" stroke-width="3" stroke-linecap="round"/><ellipse cx="52" cy="96" rx="15" ry="9" fill="#ff887669"/><ellipse cx="122" cy="96" rx="15" ry="9" fill="#ff887669"/></g>
-<g class="moodFace tear"><path d="M59 88q-11 14 0 14q10 0 0-14" fill="#88cdf3" stroke="white"/></g>`)
 const bar=document.createElement('div')
 bar.id='life'
 bar.innerHTML=`<button id="shift" aria-label="作息和提醒"><span></span><small></small></button>
@@ -2316,10 +2275,6 @@ function touchTalk(zone){
  if(history.length>9)history.pop()
  const [act,pose]=zone==='hug'?['bouquet','calm']:zone==='ear'?['book','stretch']:zone==='paw'?['tea','joy']:['bouquet','joy']
  respond(zone==='hug'?act:'signature',line,zone==='hug'?pose:'play')
- if(zone==='hug'){
-  const arms=rabbit.querySelectorAll('.arms > ellipse')
-  arms.forEach((el,i)=>motion(el,[{transform:'none'},{transform:'translate('+(i?-15:15)+'px,-9px)',offset:.28},{transform:'translate('+(i?-15:15)+'px,-9px)',offset:.8},{transform:'none'}],1900))
- }
  petPlay.perform(zone)
 }
 rabbit.addEventListener('pointerdown',e=>{
@@ -3097,8 +3052,8 @@ const pauseGarden=(()=>{
  function scene(root,i,kind=''){
   const s=put(root,'div','','pathScene '+kind)
   s.style.setProperty('--tint',palette[i]||'#ffd47826')
-  s.innerHTML='<div class="trailLight"></div><svg viewBox="0 0 100 96" aria-hidden="true"><ellipse cx="51" cy="89" rx="32" ry="5" fill="#53322244"/><g fill="#fff8ee" stroke="#985e45" stroke-width="2"><ellipse cx="50" cy="73" rx="21" ry="16"/><path d="M31 34Q9 2 27 4Q38 4 43 29L57 29Q67 -6 79 7Q85 14 69 35C100 70 51 81 23 65Q5 53 31 34Z"/><path d="M27 13L35 28M73 14L65 28" stroke="#f8aca1" stroke-width="6" stroke-linecap="round"/><path d="M33 66Q48 83 67 66L63 77Q47 87 33 73Z" fill="#eb8063"/></g><path d="M32 49v4m36-4v4" stroke="#582f26" stroke-width="5" stroke-linecap="round"/><path d="M46 55q4 6 8 0" stroke="#733b29" stroke-width="2" fill="none"/><path d="M24 57h6m40 0h6" stroke="#ffb2a1" stroke-width="6" stroke-linecap="round"/></svg>'
-  if(window.petPortrait)s.querySelector('svg').replaceWith(petPortrait())
+  s.innerHTML='<div class="trailLight"></div>'
+  s.append(petPortrait())
   s.dataset.sky=i
   if(kind==='post')put(s,'span','✉')
   for(let j=0;j<15;j++){
@@ -3386,92 +3341,17 @@ const pauseGarden=(()=>{
 })()
 </script><script>;(()=>{
  const names=['小鼠','小牛','小虎','小兔','小龙','小蛇','小马','小羊','小猴','小鸡','小狗','小猪','小狮子','小山雀']
- const tones=['a5a5b1','fff4df','f3b961','fff3df','83c6ac','a5cd79','c68c62','fff8e9','bc805b','ffdc83','e9b475','ffb6ad','f1b766','f1dca8']
  const cream='#ffefd7',ink='#564038',rose='#e89287',gold='#eda547'
  const oval=(x,y,a,b,c)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+a+'" ry="'+b+'" fill="'+c+'"/>'
  const path=(d,c)=>'<path d="'+d+'" fill="'+c+'"/>'
  const stroke=(d,c,w)=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-linecap="round" stroke-linejoin="round" stroke-width="'+w+'"/>'
- const pair=s=>s+'<g transform="translate(178 0) scale(-1 1)">'+s+'</g>'
- const ring=(n,x,y,w,h,r,c)=>Array.from({length:n},(_,j)=>oval(x+w*Math.cos(j*6.283/n),y+h*Math.sin(j*6.283/n),r,r,c)).join('')
  const defs=rabbit.querySelector('defs')
- const light=t=>t.match(/../g).map(v=>Math.round(parseInt(v,16)*.63+94).toString(16).padStart(2,'0')).join('')
- tones.forEach((tone,i)=>defs.insertAdjacentHTML('beforeend','<radialGradient id="coat'+i+'" cx=".4" cy=".3" r=".74"><stop stop-color="#'+light(tone)+'"/><stop offset=".76" stop-color="#'+tone+'"/><stop offset="1" stop-color="#ac6848"/></radialGradient>'))
- const coat=i=>'url(#coat'+i+')'
- defs.insertAdjacentHTML('beforeend','<g id="littleHoof">'+oval(0,0,15,18,cream)+path('M-14 2Q0 -2 14 2Q15 18 0 18Q-15 18 -14 2','#704c43')+stroke('M0 4v9','#be9680',1.8)+'</g>')
  const head=rabbit.querySelector('.head')
- const original=Array.from(head.children).slice(0,3)
- const nose=Array.from(head.children).slice(7,9)
- const base=original.map(n=>n.outerHTML).join('')
  const svgGroup=(el,cls,where)=>{
   const g=document.createElementNS('http://www.w3.org/2000/svg','g')
   g.setAttribute('class',cls);el.insertBefore(g,where);return g
  }
- const face=svgGroup(head,'animalFace',original[0])
  const hop=rabbit.querySelector('.hop')
- const tail=svgGroup(hop,'animalTail',hop.firstElementChild)
- function design(i){
-  const fur='#'+tones[i],dark='#9c573b'
-  let crown='',mark='',back='',snout='',shape=oval(89,82,60,43,fur)+oval(89,82,60,43,coat(i))
-  const ears=(r,c)=>pair(oval(43,49,r,r,c)+oval(43,49,r*.6,r*.6,'#f7b3a1'))
-  const bib=oval(88,101,26,16,cream)
-  const beak=path('M76 95Q88 83 100 95L88 105Z',gold)+stroke('M79 95Q88 98 97 95','#b96839',1.6)
-  switch(i){
-   case 0:
-    crown=ears(30,fur);mark=bib+pair(stroke('M49 95l-25 -4m25 10-22 6','#795955',1.6))
-    back=stroke('M128 149Q176 165 165 121Q161 111 154 118',rose,6);break
-   case 1:
-    crown=pair(path('M59 57Q18 20 19 56Q26 73 53 66Z','#664942')+path('M51 50Q30 47 37 17Q44 34 66 34Z','#deb475'))
-    mark=path('M33 67Q41 45 73 41Q89 49 69 62Q55 82 33 67M104 41Q133 46 140 60Q116 67 104 41','#73524a')
-    snout=oval(88,102,28,15,'#f6b4a3')+pair(oval(79,99,3,4,'#945e52'));break
-   case 2:
-    crown=ears(21,dark);mark=bib+path('M82 40L89 61L96 40M60 46L74 59L70 42M109 42L103 59L119 46',ink)+pair(path('M30 78L48 86L29 88M32 98L49 99L39 107',ink))
-    back=stroke('M126 148Q165 166 159 110',gold,14)+stroke('M159 110v5m-1 13-1 3',ink,14);break
-   case 3:return {face:base,back:''}
-   case 4:
-    crown=pair(stroke('M64 47Q48 33 54 14M53 30L40 22','#d89945',9)+path('M51 55L13 40Q16 70 46 72','#5eae96'))
-    mark=path('M67 44Q74 38 67 27Q81 34 90 18L96 31L112 23L106 44L89 61Z','#438d81')+bib
-    snout=pair(stroke('M76 100Q56 117 30 103T16 87','#be813a',2.5)+oval(80,94,2,2,ink))
-    back=path('M117 150Q153 149 161 106L170 134Q165 163 123 156',fur);break
-   case 5:
-    shape=oval(89,84,62,41,fur)+oval(89,84,62,41,coat(i))
-    crown=path('M68 54Q61 28 88 24Q114 28 111 55Z','#6ba062')
-    mark=oval(89,105,46,19,'#f7ecb5')+pair(oval(79,57,5,7,'#629461'))
-    snout=''
-    back=stroke('M76 147Q155 171 159 106Q176 160 88 160H54Q20 159 42 141',fur,17);break
-   case 6:
-    crown=pair(path('M51 60Q27 31 46 15Q69 34 64 55',dark)+path('M51 48L45 25L59 43',rose))
-    mark=path('M47 59Q58 27 103 30Q132 32 131 59L106 46Q102 63 75 70L81 54Z','#79402e')+oval(88,100,30,20,cream)
-    snout=pair(oval(77,97,2.7,4,ink));back=path('M125 134Q150 99 172 158Q147 167 125 134',dark);break
-   case 7:
-    crown=ring(16,89,78,56,43,17,'#f4e3cb')+pair(oval(30,82,19,11,'#d7ad89'))
-    shape=oval(89,85,53,40,'#f4d2aa')
-    mark=ring(9,88,50,35,9,15,'#fff9ed')+pair(stroke('M42 78Q13 48 43 45Q64 48 47 64Q35 67 39 57','#bb8860',8));break
-   case 8:
-    crown=ears(22,fur)+path('M69 47Q93 39 76 19Q107 24 102 47',dark)
-    mark=pair(oval(66,83,29,27,cream))+bib
-    back=stroke('M128 150Q173 163 167 123Q157 102 148 120Q146 132 155 131',dark,8);break
-   case 9:
-    crown=oval(78,37,11,16,'#e37c62')+oval(91,33,11,20,'#db6951')+oval(103,39,10,13,'#df795b')
-    snout=beak;break
-   case 10:
-    crown=pair(path('M63 49C30 16 0 87 22 105Q39 114 44 77Z','#915438'))
-    mark=path('M85 40L94 40Q90 75 112 99H64Q86 73 85 40',cream)+bib
-    back=stroke('M124 145Q158 160 157 120Q143 115 146 134',fur,13);break
-   case 11:
-    crown=pair(path('M69 50Q20 2 33 68Z','#e78886')+path('M58 49L38 32L41 59Z','#c76570'))
-    snout=oval(88,100,20,14,'#eb8485')+pair(oval(82,100,2.9,5,'#a7505c'));break
-   case 12:
-    crown=ring(14,89,77,59,49,21,'#bd6335')+ring(15,89,77,52,44,17,'#d88143')+ears(16,fur)
-    mark=pair(oval(80,100,16,12,cream))+path('M66 44Q82 40 77 31Q103 26 111 46L90 57Z','#e99341')
-    back=stroke('M133 143Q158 154 160 115',gold,7)+oval(160,112,9,14,dark);break
-   case 13:
-    crown=path('M74 49L59 22L84 36L81 13L110 49','#37495a')
-    mark=path('M29 82C30 22 146 20 149 82L116 71L89 94L65 71Z','#364657')+pair(oval(58,87,24,19,'#fff9e7'))+path('M67 106Q89 95 111 106L90 125Z','#394455')
-    snout=beak;back=path('M116 141L176 105L168 131L145 148Z','#4b6272');break
-  }
-  return {face:'<g class="animalCrown">'+crown+'</g>'+shape+mark+snout,back}
- }
- // 每行依次是性格、招牌动作、登场、摸头、脸颊、手心、拥抱。竖线分隔轮换台词。
  const roles=[
  ['细心收藏家','藏松果','嘘，给你看我的秘密粮仓。','耳朵动一下，就能听见松子落地。|我听见你回来的脚步啦。','左边藏松子，右边留给你的糖。|别挤呀，瓜子要滚出来啦！','摊开手，这颗最大的归你。|我数过两遍啦，一人一半。','口袋虽小，装得下你的烦恼。|挨着我，听听小小的心跳。'],
  ['踏实园丁','点头摇铃','田埂我走过了，路很平。','扶稳我的角，慢慢走。|帽檐上又落了颗露珠。','草尖蹭脸啦，痒不痒？|我嚼得慢，你也不用赶。','叮当，今天这一垄归我。|种子埋下去，就给它一点时间。','我站得很稳，尽管靠。|歇够了，我们再一起走。'],
@@ -3496,42 +3376,9 @@ const pauseGarden=(()=>{
   turns.set(k,n+1)
   return lines[n%lines.length]
  }
- // 脸部细线和材质，图鉴与活动角色共用。
  const goldLine='#d4974c',ivory='#fff7df'
  const hair=(d,c)=>stroke(d,c,1.8)
- const flecks=pair(oval(48,95,2,1.2,ivory)+oval(54,98,1.4,1,ivory))
  const curls=(x,y,c)=>hair('M'+x+' '+y+'q-10 -7 -15 2t9 12q9 0 7 -8t-9 -1',c)
- const faceArt=[
-  pair(hair('M25 47q1 -15 16 -16M41 56q-8 -10 4 -14',ivory))+pair(stroke('M39 69l7 -5m-1 7 5 -4','#69647d',2)),
-  pair(hair('M42 34l8 -4m-4 10 8 -4',ivory))+oval(79,49,6,4,'#694339')+hair('M76 94q9 -4 19 -1',ivory),
-  pair(stroke('M51 73q8 -6 16 -3','#7b4d34',3)+hair('M47 107l-18 6m19 -2-13 8',cream))+hair('M76 48h25M80 55h17',ink),
-  pair(hair('M46 71q5 -9 11 -11M49 73l5 -5',ivory))+pair(hair('M41 99l-17 3m19 2-12 6','#ce9880'))+path('M79 54Q87 44 97 50L90 55L94 50Z','#efcfa6'),
-  pair(hair('M33 52l10 9m-6 -9 10 7M43 74q-5 -6 1 -10m1 13q-3 -6 3 -9',ivory))+path('M89 32L96 42L89 51L82 42Z','#ffda8d')+oval(88,40,2,3,ivory),
-  Array.from({length:7},(_,j)=>hair('M'+(51+j*10)+' '+(55+Math.abs(j-3)*3)+'q5 9 10 0','#eceeac')).join('')+pair(oval(46,82,4,2,'#79a459')),
-  hair('M56 52Q73 30 97 36Q84 39 84 55M97 43l14 -6','#df9567')+pair(hair('M44 69l6 3m-4 -9 7 4',cream))+hair('M73 108q15 7 30 0','#c18a6d'),
-  [44,66,88,110,132].map((x,j)=>curls(x+7,40+Math.abs(j-2)*4,'#dfbf97')).join('')+pair(curls(36,91,'#edcfa4')),
-  pair(hair('M26 47q6 -15 19 -11M45 82q0 -9 10 -14',ivory))+hair('M80 31q16 3 10 15q14 -6 9 -15','#edb778'),
-  pair(hair('M40 72l8 -8m-4 10 9 -7M51 106l6 3',ivory))+hair('M76 33l2 -5m10 0 3 -8m9 12 4 -5','#ffa890'),
-  pair(hair('M30 68q-11 24 -4 28M36 76l-5 13','#d39065'))+pair(oval(64,69,7,3,cream))+oval(89,93,6,4,ink)+oval(87,92,2,1,ivory),
-  pair(hair('M38 43l3 -10 11 7','#ffdec8')+oval(50,88,4,2,ivory))+hair('M75 96q10 -9 24 -3',cream)+hair('M80 116q8 4 16 0','#bc615b'),
-  Array.from({length:18},(_,j)=>'<g transform="rotate('+20*j+' 89 78)">'+hair('M82 14Q75 24 84 32','#f1a45f')+hair('M90 12Q83 18 90 25','#ffcb7e')+'</g>').join('')+pair(hair('M51 73q8 -7 16 -3','#aa6735')),
-  pair(hair('M46 66Q53 54 73 51M55 66Q66 57 74 57M48 90l-9 4m16 0-10 5','#a2b8c1'))+hair('M79 41L69 31L88 41L84 25L96 40','#778c9e')
- ]
- function texture(i){
-  const rim=pair(hair('M38 77q4 -10 10 -15M35 84l2 -4',ivory))
-  const brows=pair(hair('M58 73q4 -4 9 -2','#7d4b3f'))
-  return (i===2||i===12||i===13?'':'<g opacity=".52">'+brows+'</g>')+faceArt[i]+flecks+'<g opacity=".36">'+rim+'</g>'
- }
- const detail=svgGroup(head,'fineLines',head.querySelector('.eyes'))
- const chest=svgGroup(hop,'chestDetail',hop.querySelector('.breath'))
- function finish(i){
-  detail.innerHTML=texture(i)+(i===5?'<g class="flick" style="transform-origin:88px 99px">'+stroke('M88 99v10l-5 6m5-6 5 6','#db665f',3)+'</g>':'')
-  const c=['#697d87','#658274','#537774','#d78085','#387d77','#819245','#a45a41','#a695bd','#d88450','#75a591','#677da3','#c76b82','#9f5840','#526778'][i]
-  chest.innerHTML=oval(89,146,26,18,cream)+path('M53 126Q89 137 125 126Q111 145 88 149Q67 144 53 126',c)+hair('M60 132Q88 153 118 132',ivory)+oval(89,144,5,5,'#dfad59')+oval(88,142,2,1.5,ivory)
-  if(i===5)chest.innerHTML=stroke('M48 144Q60 160 124 149Q149 144 128 135','#87b15b',16)+hair('M49 142Q60 154 115 147','#e3ef9a')
-  if([9,13].includes(i))chest.innerHTML+=pair(hair('M72 150l6 4 7 -4M78 158l5 2',goldLine))
- }
- // 各自的招牌动作：主体、局部关节和道具独立运动。
  const star=path('M0 -10L3 -3L10 0L3 3L0 10L-3 3L-10 0L-3 -3Z','#ffd36a')
  const tokens=[
   oval(0,0,9,12,'#a75630')+path('M-11 -3Q-12 -18 0 -12Q14 -15 11 -3Z',goldLine)+hair('M-4 -1l1 7M0 -11l3 -6',cream),
@@ -3549,22 +3396,7 @@ const pauseGarden=(()=>{
   star+hair('M-12 -4l-8 -6M-14 2h-9M-11 8l-7 7',gold),
   oval(-5,7,6,4,'#486475')+stroke('M0 6V-12L9 -7','#486475',3)
  ]
- const moves=[
-  ['.arms','translate(0,-20px)','translate(-15px,-9px)','rotate(-5deg)'],
-  ['.head','rotate(9deg) translateY(6px)','rotate(-7deg)','translateY(7px)'],
-  ['.arms > ellipse:last-child','translate(12px,-24px) scale(1.28)','translate(12px,-28px)','rotate(-7deg)'],
-  ['.ear','rotate(20deg)','rotate(-18deg)','translateY(-13px)'],
-  ['.animalTail','rotate(-23deg)','rotate(14deg)','translate(10px,-14px) rotate(6deg)'],
-  ['.animalTail','scaleX(.75)','scaleX(1.1)','skewX(-10deg)'],
-  ['.hop > use','translate(-4px,-20px)','translate(8px,-8px)','rotate(-9deg) translateY(-7px)'],
-  ['.head','rotate(-14deg)','rotate(10deg)','scale(.96,1.04)'],
-  ['.arms','translateY(-17px) rotate(-6deg)','translateY(3px)','rotate(9deg)'],
-  ['.head','translateY(16px) rotate(11deg)','translateY(-2px)','scale(1.04,.92)'],
-  ['.animalTail','rotate(-36deg)','rotate(12deg)','rotate(-6deg)'],
-  ['.head','translateY(-7px) rotate(-6deg)','scale(1.06,.97)','translateY(-4px)'],
-  ['.animalCrown','rotate(-12deg) scale(1.05)','rotate(12deg)','scale(1.07)'],
-  ['.arms','translateY(-13px) scaleX(1.36)','translateY(3px)','translateY(-11px) rotate(-6deg)']
- ]
+ const moves=['rotate(-5deg)', 'translateY(7px)', 'rotate(-7deg)', 'translateY(-13px)', 'translate(10px,-14px) rotate(6deg)', 'skewX(-10deg)', 'rotate(-9deg) translateY(-7px)', 'scale(.96,1.04)', 'rotate(9deg)', 'scale(1.04,.92)', 'rotate(-6deg)', 'translateY(-4px)', 'scale(1.07)', 'translateY(-11px) rotate(-6deg)']
  const routes=[
   [90,133,63,94,39,104],[89,145,109,144,72,144],[116,127,148,90,150,81],[70,132,37,77,29,31],
   [38,105,85,26,152,65],[149,131,152,96,127,107],[49,152,29,127,13,140],[124,51,148,68,153,137],
@@ -3583,30 +3415,10 @@ const pauseGarden=(()=>{
   function play(el,frames,duration,iterations=1){
    active.push(el.animate(frames,{duration,iterations,easing:'ease-in-out'}))
   }
-  const [part,a,b,body]=moves[i]
-  if(document.documentElement.classList.contains('watercolor')){
+  const body=moves[i]
    const tilt=[3,3,-3,4,-3,3,-4,3,3,2,-3,-3,3,4][i]
    const nod=[-1,2,1,-1,-2,1,-1,1,-1,3,-2,-2,1,2][i]
    play(paintedHead,[{transform:'none'},{transform:'translateY('+nod+'px) rotate('+tilt+'deg)'},{transform:'rotate('+(-tilt*.55)+'deg)'},{transform:'none'}],zone==='hug'?1800:850,zone==='hug'?1:2)
-  }
-  if(zone==='cheek'||zone==='hello'){
-   const eyes=head.querySelector('.eyes')
-   play(eyes,[{transform:'scaleY(1)'},{transform:'scaleY(.12)'},{transform:'scaleY(1)'}],240)
-  }
-  if(zone!=='hug'&&[9,13].includes(i)){
-   rabbit.querySelectorAll('.arms > ellipse').forEach((el,index)=>{
-    const sign=index?1:-1
-    play(el,[{transform:'translateX('+sign*12+'px)'},{transform:'translate('+sign*26+'px,-18px) rotate('+sign*64+'deg)'},{transform:'translateX('+sign*12+'px)'}],420,4)
-   })
-  }
-  const target=hop.querySelector(part)
-  const repeat=[9,10,12,13].includes(i)?4:2
-  if(i===5){
-   const tongue=head.querySelector('.fineLines .flick')
-   play(tongue,[{transform:'scaleY(.05)'},{transform:'scaleY(1.25)'},{transform:'scaleY(.05)'}],430,4)
-  }
-  if(i===6)play(target,[{transform:'translate(54px,149px) rotate(-26deg)'},{transform:'translate(48px,124px) rotate(-42deg)'},{transform:'translate(54px,149px) rotate(-26deg)'}],780,2)
-  else if(target&&!(zone==='hug'&&part.includes('arms')))play(target,[{transform:'none'},{transform:a},{transform:b},{transform:'none'}],1600/repeat,repeat)
   if(zone!=='hug')play(hop,[{transform:'none'},{transform:body},{transform:'none'}],800,2)
   const [x,y,m,n,u,v]=routes[i]
   for(let j=0;j<([3,6,9,12,13].includes(i)?3:1);j++){
@@ -3634,65 +3446,6 @@ const pauseGarden=(()=>{
   ['这一声高音，专门为你唱的！','今晚改唱摇篮曲，轻轻的。']
  ]
  window.petPlay={perform,reply,daily:n=>daily[+rabbit.dataset.kind][n]}
-
-
- const noNose=i=>[1,9,11,13].includes(i)
- // 淡彩晕染，全部尺寸共用一套矢量细节。
- defs.insertAdjacentHTML('beforeend',`
- <radialGradient id="iris" cx=".55" cy=".9" r=".84"><stop stop-color="#d79559"/><stop offset=".38" stop-color="#71402f"/><stop offset=".8" stop-color="#372826"/><stop offset="1" stop-color="#251d22"/></radialGradient>
- <linearGradient id="leafJade" x2=".4" y2="1"><stop stop-color="#c3dbc1"/><stop offset=".5" stop-color="#739e85"/><stop offset="1" stop-color="#325946"/></linearGradient>
- <linearGradient id="gilt" x2=".35" y2="1"><stop stop-color="#fff9cb"/><stop offset=".45" stop-color="#edbb69"/><stop offset=".8" stop-color="#ad692b"/><stop offset="1" stop-color="#f7dc9a"/></linearGradient>
- <radialGradient id="petalWash" cx=".5" cy="1" r="1"><stop stop-color="#b65247"/><stop offset=".64" stop-color="#ef9d89"/><stop offset="1" stop-color="#fff3da"/></radialGradient>
- <radialGradient id="roundWash" cx=".44" cy=".32" r=".66"><stop stop-color="#fff9dc" stop-opacity=".17"/><stop offset=".65" stop-color="#fff1d1" stop-opacity="0"/><stop offset=".92" stop-color="#a66040" stop-opacity=".18"/><stop offset="1" stop-color="#ffdea8" stop-opacity=".38"/></radialGradient>
- <linearGradient id="silkShade" x2=".22" y2="1"><stop stop-color="#623622" stop-opacity=".38"/><stop offset=".46" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#562916" stop-opacity=".24"/></linearGradient>
- <g id="bud"><path d="M0 0Q-6 -15 -17 -10Q-15 -1 0 0" fill="url(#leafJade)"/><path d="M-13 -8L0 0" stroke="#f4e4a5" stroke-width=".8"/></g>
- <g id="hairpin"><use href="#bud"/><use href="#bud" transform="rotate(97) scale(.88)"/><use href="#bud" transform="rotate(165) scale(.8)"/>
- ${[0,72,144,216,288].map(a=>'<g transform="rotate('+a+')"><path d="M0 1Q-10 -9 -4 -12Q-2 -14 0 -12Q3 -15 5 -11Q8 -6 0 1" fill="url(#petalWash)" stroke="#ffecd3" stroke-width=".65"/><path d="M0 0L-1 -7M1 -2L2 -6" stroke="#ffeaca" stroke-width=".65"/></g>').join('')}
- <circle r="4" fill="url(#gilt)"/><circle r="1.8" cx="-1" cy="-1" fill="#fffee2"/></g>
- <g id="pendant"><path d="M0 -8L8 0L0 9L-8 0Z" fill="url(#gilt)" stroke="#fff0b7"/><circle r="4.5" fill="url(#leafJade)" stroke="#fffad6"/><circle cx="-1" cy="-1" r="1.7" fill="#f1fff3"/><path d="M0 8v5" stroke="#a86534" stroke-width="1.4"/><circle cy="13" r="2" fill="#fbce77"/></g>`)
- defs.querySelector('#eye').innerHTML=oval(0,0,5.65,7.45,'url(#iris)')+stroke('M-5 -3Q-3 -10 4 -6','#422c29',1.4)+oval(-1.85,-2.8,2.15,2.05,'#fffef5')+oval(2.4,.5,.95,1,'#fff7ea')+stroke('M-2 4q2 2 4 0','#f5ca8d',1)
- const pin=head.querySelector('use[href="#flower"]')
- const brooches=[
-  '<use href="#bud"/>'+oval(0,0,7,10,'#c5844b')+path('M-9 -2Q-7 -14 7 -7L9 -2Z','url(#gilt)')+hair('M-3 1l1 5',ivory),
-  '<use href="#bud"/>'+tokens[1],
-  '<use href="#pendant" transform="scale(1.3)"/>',
-  '<use href="#hairpin"/>',
-  '<use href="#bud"/><use href="#bud" transform="rotate(90)"/>'+oval(0,0,10,10,'url(#gilt)')+oval(0,0,8,8,'url(#leafJade)')+oval(-3,-3,3,3,ivory),
-  '<use href="#bud"/><use href="#bud" transform="rotate(120)"/>'+oval(-3,4,4,4,'#b55240')+oval(4,2,4,4,'#d17a5a'),
-  '<use href="#bud"/>'+path('M0 0Q-22 -22 -14 5L0 3Q19 16 14 -7Z','#944232')+oval(0,0,4,5,'url(#gilt)'),
-  '<use href="#hairpin" transform="scale(.8)"/><use href="#hairpin" transform="translate(9 6) scale(.51)"/>',
-  '<g transform="scale(.73)">'+tokens[8]+'</g>',
-  '<use href="#bud"/>'+ring(7,0,0,7,7,4,ivory)+oval(0,0,5,5,'url(#gilt)'),
-  '<use href="#bud"/>'+star+oval(0,0,3,3,ivory),
-  path('M0 0Q-19 -19 -13 6Q-9 11 0 2Q15 14 14 -6Q10 -11 0 0','#c64c60')+oval(0,0,4,4,'url(#gilt)'),
-  path('M-12 6L-15 -8L-6 -2L0 -14L7 -2L15 -9L11 6Z','url(#gilt)')+hair('M-10 3H10',ivory)+oval(0,-3,3,4,'#b94338'),
-  '<use href="#bud" transform="rotate(95)"/>'+oval(0,0,5,5,'url(#gilt)')+oval(-7,3,4,4,ivory)
- ]
- brooches.forEach((art,i)=>defs.insertAdjacentHTML('beforeend','<g id="pin'+i+'">'+art+'</g>'))
- const jewels=svgGroup(head,'jewels',pin)
- const glints=svgGroup(head,'glints',head.querySelector('.eyes'))
- const accents=['#635972','#796249','#6c3623','#895442','#25705f','#698536','#854230','#b78454','#9b512c','#c88631','#9e522c','#bd605e','#9b4720','#354859']
- function gild(i){
-  pin.setAttribute('href','#pin'+i)
-  const cool=[0,4,5,7,13].includes(i),c=accents[i]
-  const thread=(d,col,w=1)=>stroke(d,col,w)
-  const gold='url(#gilt)'
-  const strand=thread('M137 59Q146 65 140 77','#b68140',1)+oval(140,76,2.2,2.8,gold)+oval(140,81,2.8,3.6,cool?'url(#leafJade)':'#d56c57')+oval(139,80,1,1,cream)
-  jewels.innerHTML='<g class="swayGem">'+strand+'</g>'
-  const cheeks=pair(thread('M47 95l-2 3m7 -3-2 4m7 -3-2 3','#fff3d9',1.15))
-  const tufts=pair(thread('M40 76q3 -8 8 -11M41 81l4 -6M46 108l6 3m0 -2 5 3',cream,1.2))
-  const scales=Array.from({length:3},(_,j)=>pair(thread('M'+(36+j*5)+' '+(86-j*6)+'q1 6 7 4','#f6eabf',1.5))).join('')
-  const plume=pair(thread('M43 80q8 -11 17 -10M46 79l7 -4M47 103l11 5M55 103l6 3','#fffce5',1.8))
-  const brow=pair(thread('M56 75q6 -5 12 -2',c,1.3))
-  glints.innerHTML=(i===3||i===7?'':oval(89,i===5?84:82,i===5?62:60,i===5?41:43,'url(#roundWash)'))+
-   '<g opacity=".8">'+cheeks+([4,5].includes(i)?scales:[9,13].includes(i)?plume:tufts)+'</g>'+
-   (i===12||i===2?'':'<g opacity=".25">'+brow+'</g>')+pair(thread('M58 82q1 -4 4 -5','#fff3df',1.4))
-  if(i===3)glints.innerHTML+=pair(path('M49 75Q53 62 63 59Q55 66 54 72Z','#f4d6ba'))+thread('M74 49q10 -6 20 -4','#fffef2',2.5)
-  if(i===12)glints.innerHTML+=pair(path('M58 55Q63 50 76 51Q68 58 58 55','#ffe3a9'))
-  if(i===13)glints.innerHTML+=pair(thread('M49 64l12 -10m-5 11 14 -11m-6 10 11 -7','#b7c5c5',1.25))
-  if(i!==5)chest.insertAdjacentHTML('beforeend',path('M53 126Q89 137 125 126Q111 145 88 149Q67 144 53 126','url(#silkShade)')+pair(thread('M59 131l6 2 2 4 5 -1 4 5 6 -1','#ffecc0',1.2))+'<use href="#pendant" x="89" y="144"/>')
- }
-
  // 图集中的坐标以原画像素为单位，颈部裁线沿着各自的衣领。
  const boxes=[
   [14,29,318,325,193],[320,24,619,325,184],[630,20,929,325,175],[945,0,1226,329,218],
@@ -3701,7 +3454,6 @@ const pauseGarden=(()=>{
   [6,939,305,1248,215],[306,964,619,1249,177],[638,936,915,1252,223],[924,966,1249,1247,205]
  ]
  const imageUrl='spirits.png'
- const source=new Image()
  const sprite=(i,part='all')=>'<use class="paint'+(i>13?' asleep':' awake')+'" href="#art'+i+part+'"/>'
  defs.insertAdjacentHTML('beforeend','<image id="paintAtlas" width="1254" height="1254" href="'+imageUrl+'"/>')
  boxes.forEach(([x,y,right,bottom,neck],i)=>{
@@ -3724,32 +3476,11 @@ const pauseGarden=(()=>{
    el.innerHTML=sprite(i,part)+(sleeping?sprite(sleeping,part):'')
   }
  }
- function refreshStyle(){
-  const classic=JSON.parse(demoStore.getItem('taoxi.life.v1')||'{}').classic
-  document.documentElement.classList.toggle('watercolor',!!source.naturalWidth&&!classic)
-  const btn=$('#petStyle')
-  if(btn)btn.textContent=classic?'切换到手绘版':'切换到简笔版'
- }
- source.onload=refreshStyle
- source.src=imageUrl
-
  function apply(i){
   mountArt(i)
-  stop();finish(i);gild(i)
-  const art=design(i)
+  stop()
   rabbit.dataset.kind=i
   rabbit.querySelector('svg').dataset.species=i
-  original.forEach(n=>n.style.display=i===3?'':'none')
-  nose.forEach(n=>n.style.display=noNose(i)?'none':'')
-  face.innerHTML=i===3?'':art.face
-  tail.innerHTML=art.back+([9,13].includes(i)?pair(stroke('M66 151v13m-8 2 8-4 8 4','#c7823b',4)):'')
-  hop.querySelector(':scope > circle').style.display=i===3?'':'none'
-  hop.querySelector(':scope > ellipse').setAttribute('fill',i===3?'url(#fur)':coat(i))
-  hop.querySelectorAll(':scope > use').forEach(n=>{
-   n.setAttribute('href',[1,6,7,11].includes(i)?'#littleHoof':'#foot')
-   n.style.display=[5,9,13].includes(i)?'none':''
-  })
-  rabbit.querySelectorAll('.arms > ellipse').forEach(n=>n.setAttribute('fill',i===3?'url(#fur)':i===13?'#617787':coat(i)))
   rabbit.setAttribute('aria-description',names[i]+'，'+roles[i][0]+'。轻点'+roles[i][1]+'，长按拥抱。')
   trigger.textContent='换伙伴　·　'+names[i]+'　›'
   const desc=document.createElement('small')
@@ -3758,11 +3489,8 @@ const pauseGarden=(()=>{
  }
  function portrait(i){
   const el=document.createElementNS('http://www.w3.org/2000/svg','svg')
-  el.setAttribute('viewBox','0 0 180 150')
   el.setAttribute('aria-hidden','true')
-  el.innerHTML=design(i).face+texture(i)+pair(oval(54,96,19,11,'url(#pink)'))+pair('<use href="#eye" x="66" y="84"/>')+(noNose(i)?'':nose.map(n=>n.outerHTML.replace(/style="[^"]*"/g,'')).join(''))
-  el.insertAdjacentHTML('beforeend','<use href="#pin'+i+'" transform="translate(131 52) scale(.83)"/>')
-  el.innerHTML='<g class="inkFallback">'+el.innerHTML+'</g>'+sprite(i)
+  el.innerHTML=sprite(i)
   el.setAttribute('viewBox','0 0 180 180')
   return el
  }
@@ -3776,10 +3504,6 @@ const pauseGarden=(()=>{
  panel.id='petPicker'
  panel.innerHTML='<div class="jhead"><strong>选一位小伙伴</strong><button aria-label="关闭选择">×</button></div><p>轻点切换，名字和回忆都保留。摸摸头、脸或手心，长按抱一抱。</p><div id="animalGrid"></div>'
  document.body.append(panel)
- const style=button(panel,'切换画风',()=>{
-  if(window.toggleStyle())refreshStyle()
- })
- style.id='petStyle'
  panel.querySelector('button').onclick=()=>panel.close()
  const trigger=button($('#yardPane'),'换伙伴',()=>{
   const selected=+rabbit.dataset.kind
@@ -3799,7 +3523,6 @@ const pauseGarden=(()=>{
   b.append(portrait(i),name,label)
  })
  function reload(){
-  refreshStyle()
   const i=JSON.parse(demoStore.getItem('taoxi.life.v1')||'{}').animal
   apply(Number.isInteger(i)&&names[i]?i:3)
  }
